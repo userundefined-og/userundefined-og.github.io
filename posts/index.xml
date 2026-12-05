@@ -1,27 +1,17 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
     <channel>
         <title>All Posts - Blog of the Dad</title>
-        <link>http://localhost:1313/posts/</link>
+        <link>https://blog.dawnofthe.dad/posts/</link>
         <description>All Posts | Blog of the Dad</description>
-        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Thu, 03 Dec 2026 22:30:00 -0800</lastBuildDate><atom:link href="http://localhost:1313/posts/" rel="self" type="application/rss+xml" /><item>
-    <title>Building Gantta Claus</title>
-    <link>http://localhost:1313/posts/gantta-claus/</link>
-    <pubDate>Thu, 03 Dec 2026 22:30:00 -0800</pubDate><author>
-        <name>Andrei</name>
-    </author><guid>http://localhost:1313/posts/gantta-claus/</guid>
-    <description><![CDATA[<div class="featured-image">
-                <img src="/gantta-claus-header.svg" referrerpolicy="no-referrer">
-            </div><p>After <a href="http://localhost:1313/posts/anarchy-chess-solver/" rel="">Anarchy Chess</a>, <a href="http://localhost:1313/posts/codeword-solver/" rel="">Codeword</a>, and <a href="http://localhost:1313/posts/solitude-island-and-charter-solver/" rel="">Solitude</a>, I wanted to build a holiday scheduling puzzle. That turned into <a href="https://dawnofthe.dad/gantta-claus" target="_blank" rel="noopener noreferrer">Gantta Claus</a>, where you run a shift of elves building toys on a Gantt chart.</p>
-<p>Each toy is a short chain of steps like carve, paint, and wrap (some with paint-drying gaps). Elves know different subsets of crafts, get a half-hour speedup on their specialty, and take fixed prep or cocoa breaks. Two or three opening tasks start padlocked on the board; finish the rest by sleigh launch for Silver, or match the proven fastest time for Gold.</p>]]></description>
-</item><item>
+        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Thu, 03 Dec 2026 18:30:00 -0800</lastBuildDate><atom:link href="https://blog.dawnofthe.dad/posts/" rel="self" type="application/rss+xml" /><item>
     <title>Building Solitude, Part 3: The Oracle</title>
-    <link>http://localhost:1313/posts/solitude-oracle-and-strategist/</link>
+    <link>https://blog.dawnofthe.dad/posts/solitude-oracle-and-strategist/</link>
     <pubDate>Thu, 03 Dec 2026 18:30:00 -0800</pubDate><author>
         <name>Andrei</name>
-    </author><guid>http://localhost:1313/posts/solitude-oracle-and-strategist/</guid>
+    </author><guid>https://blog.dawnofthe.dad/posts/solitude-oracle-and-strategist/</guid>
     <description><![CDATA[<div class="featured-image">
                 <img src="/solitude-oracle-header.svg" referrerpolicy="no-referrer">
-            </div><p>In <a href="http://localhost:1313/posts/solitude-island-and-charter-solver/" rel="">Part 1</a> and <a href="http://localhost:1313/posts/solitude-diorama-and-ux/" rel="">Part 2</a>, we built the island generator, live hints, and 2.5D canvas for <a href="https://dawnofthe.dad/solitude" target="_blank" rel="noopener noreferrer">Solitude</a>. Rather than a public leaderboard, finishing Day 28 compares your score against two AI bots on the exact same island and weather schedule (with full move-by-move replays):</p>
+            </div><p>In <a href="https://blog.dawnofthe.dad/posts/solitude-island-and-charter-solver/" rel="">Part 1</a> and <a href="https://blog.dawnofthe.dad/posts/solitude-diorama-and-ux/" rel="">Part 2</a>, we built the island generator, live hints, and 2.5D canvas for <a href="https://dawnofthe.dad/solitude" target="_blank" rel="noopener noreferrer">Solitude</a>. Rather than a public leaderboard, finishing Day 28 compares your score against two AI bots on the exact same island and weather schedule (with full move-by-move replays):</p>
 <ul>
 <li><strong>Master Strategist</strong> plays under the same fog of war and short weather forecast as a human.</li>
 <li><strong>Island Oracle</strong> sees the entire 21x19 map and all 28 days of weather from Day 1.</li>
@@ -29,99 +19,99 @@
 <p>At first glance, Oracle sounds like the easy half of that pair: a deterministic, single-player game with zero hidden information. Getting both bots playing well inside a one-to-two-second budget on my shared E2-micro VM turned out to be the hardest search problem in the project.</p>]]></description>
 </item><item>
     <title>Building Solitude, Part 2: 2.5D Canvas</title>
-    <link>http://localhost:1313/posts/solitude-diorama-and-ux/</link>
+    <link>https://blog.dawnofthe.dad/posts/solitude-diorama-and-ux/</link>
     <pubDate>Sun, 29 Nov 2026 19:45:00 -0800</pubDate><author>
         <name>Andrei</name>
-    </author><guid>http://localhost:1313/posts/solitude-diorama-and-ux/</guid>
+    </author><guid>https://blog.dawnofthe.dad/posts/solitude-diorama-and-ux/</guid>
     <description><![CDATA[<div class="featured-image">
                 <img src="/solitude-diorama-closeup.jpg" referrerpolicy="no-referrer">
-            </div><p>In <a href="http://localhost:1313/posts/solitude-island-and-charter-solver/" rel="">Part 1</a>, we covered generating daily hex islands and Charter hints in Go for <a href="https://dawnofthe.dad/solitude" target="_blank" rel="noopener noreferrer">Solitude</a>. This second post is about the TypeScript frontend.</p>
-<p>Like my <a href="http://localhost:1313/posts/building-the-crossword/" rel="">Crossword</a>, <a href="http://localhost:1313/posts/anarchy-chess-solver/" rel="">Anarchy Chess</a>, and <a href="http://localhost:1313/posts/codeword-solver/" rel="">Codeword</a> apps, Solitude skips frontend frameworks and draws straight onto an HTML5 <code>&lt;canvas&gt;</code>. Unlike a flat 8x8 chessboard or 13x13 word grid, though, a 28-day island game lives or dies by how good the gameplay looks.</p>
+            </div><p>In <a href="https://blog.dawnofthe.dad/posts/solitude-island-and-charter-solver/" rel="">Part 1</a>, we covered generating daily hex islands and Charter hints in Go for <a href="https://dawnofthe.dad/solitude" target="_blank" rel="noopener noreferrer">Solitude</a>. This second post is about the TypeScript frontend.</p>
+<p>Like my <a href="https://blog.dawnofthe.dad/posts/building-the-crossword/" rel="">Crossword</a>, <a href="https://blog.dawnofthe.dad/posts/anarchy-chess-solver/" rel="">Anarchy Chess</a>, and <a href="https://blog.dawnofthe.dad/posts/codeword-solver/" rel="">Codeword</a> apps, Solitude skips frontend frameworks and draws straight onto an HTML5 <code>&lt;canvas&gt;</code>. Unlike a flat 8x8 chessboard or 13x13 word grid, though, a 28-day island game lives or dies by how good the gameplay looks.</p>
 <p>Anyone who has built a 2.5D game before already knows the tricks below; I hadn&rsquo;t, so I walked straight into every standard trap one by one, so I&rsquo;ll keep this post short.</p>]]></description>
 </item><item>
     <title>Building Solitude, Part 1: The Island</title>
-    <link>http://localhost:1313/posts/solitude-island-and-charter-solver/</link>
+    <link>https://blog.dawnofthe.dad/posts/solitude-island-and-charter-solver/</link>
     <pubDate>Wed, 25 Nov 2026 20:15:00 -0800</pubDate><author>
         <name>Andrei</name>
-    </author><guid>http://localhost:1313/posts/solitude-island-and-charter-solver/</guid>
+    </author><guid>https://blog.dawnofthe.dad/posts/solitude-island-and-charter-solver/</guid>
     <description><![CDATA[<div class="featured-image">
                 <img src="/solitude-part1-header.svg" referrerpolicy="no-referrer">
-            </div><p>After <a href="http://localhost:1313/posts/anarchy-chess-solver/" rel="">Anarchy Chess</a> and <a href="http://localhost:1313/posts/codeword-solver/" rel="">Codeword</a>, both of which have strict win conditions, I wanted to build something calmer and more open-ended. That turned into <a href="https://dawnofthe.dad/solitude" target="_blank" rel="noopener noreferrer">Solitude</a>, a 28-day island homestead game played across four 7-day seasons. Each day gives you 5 action points (AP) and a 3-slot satchel for carrying wood and food. Pitching a camp creates a home base for storing supplies, and laying stone paths out from camp lets you walk and haul along them for 0 AP as you explore the fog, raise a sheltered cabin, and stock up for winter.</p>
+            </div><p>After <a href="https://blog.dawnofthe.dad/posts/anarchy-chess-solver/" rel="">Anarchy Chess</a> and <a href="https://blog.dawnofthe.dad/posts/codeword-solver/" rel="">Codeword</a>, both of which have strict win conditions, I wanted to build something calmer and more open-ended. That turned into <a href="https://dawnofthe.dad/solitude" target="_blank" rel="noopener noreferrer">Solitude</a>, a 28-day island homestead game played across four 7-day seasons. Each day gives you 5 action points (AP) and a 3-slot satchel for carrying wood and food. Pitching a camp creates a home base for storing supplies, and laying stone paths out from camp lets you walk and haul along them for 0 AP as you explore the fog, raise a sheltered cabin, and stock up for winter.</p>
 <p>Because Solitude has more moving parts than my earlier games, I split this write-up into three short posts:</p>
 <ul>
 <li><strong>Part 1 (this post)</strong>: generating daily hex islands, grading maps for interesting trade-offs, and solving live placement hints.</li>
-<li><strong><a href="http://localhost:1313/posts/solitude-diorama-and-ux/" rel="">Part 2</a></strong>: what I learned the hard way building a 2.5D renderer and mobile UI.</li>
-<li><strong><a href="http://localhost:1313/posts/solitude-oracle-and-strategist/" rel="">Part 3</a></strong>: building the two end-of-year AI bots - and how beating my own Oracle bot exposed its blind spots.</li>
+<li><strong><a href="https://blog.dawnofthe.dad/posts/solitude-diorama-and-ux/" rel="">Part 2</a></strong>: what I learned the hard way building a 2.5D renderer and mobile UI.</li>
+<li><strong><a href="https://blog.dawnofthe.dad/posts/solitude-oracle-and-strategist/" rel="">Part 3</a></strong>: building the two end-of-year AI bots - and how beating my own Oracle bot exposed its blind spots.</li>
 </ul>]]></description>
 </item><item>
     <title>Building Codeword: The Solver</title>
-    <link>http://localhost:1313/posts/codeword-solver/</link>
+    <link>https://blog.dawnofthe.dad/posts/codeword-solver/</link>
     <pubDate>Sat, 21 Nov 2026 12:55:00 -0800</pubDate><author>
         <name>Andrei</name>
-    </author><guid>http://localhost:1313/posts/codeword-solver/</guid>
+    </author><guid>https://blog.dawnofthe.dad/posts/codeword-solver/</guid>
     <description><![CDATA[<div class="featured-image">
                 <img src="/codeword-solver-header.svg" referrerpolicy="no-referrer">
-            </div><p>After building <a href="http://localhost:1313/posts/anarchy-chess-solver/" rel="">Anarchy Chess</a>, I wanted a daily word game to pair with it and landed on <a href="https://dawnofthe.dad/codeword" target="_blank" rel="noopener noreferrer">Codeword</a>. A codeword starts with an open 13x13 crossword grid (around 120 white squares) with all of the clues removed. Instead, every white square carries a number from <code>#1</code> to <code>#26</code>. Those numbers form a 1-to-1 substitution cipher for the alphabet: each number stands for one distinct letter from A to Z, all 26 letters appear somewhere on the grid, and typing L onto <code>#2</code> fills every <code>#2</code> square across the board.</p>
+            </div><p>After building <a href="https://blog.dawnofthe.dad/posts/anarchy-chess-solver/" rel="">Anarchy Chess</a>, I wanted a daily word game to pair with it and landed on <a href="https://dawnofthe.dad/codeword" target="_blank" rel="noopener noreferrer">Codeword</a>. A codeword starts with an open 13x13 crossword grid (around 120 white squares) with all of the clues removed. Instead, every white square carries a number from <code>#1</code> to <code>#26</code>. Those numbers form a 1-to-1 substitution cipher for the alphabet: each number stands for one distinct letter from A to Z, all 26 letters appear somewhere on the grid, and typing L onto <code>#2</code> fills every <code>#2</code> square across the board.</p>
 <p>Only two to four starter letters are revealed at the start, so cracking the rest is all about spotting word patterns and crossing letters. Under the hood, the Go CSP solver builds each day&rsquo;s grids, checks that a human can deduce all 26 letters step by step without guessing, proves no second solution exists, and powers hints.</p>]]></description>
 </item><item>
     <title>Building Anarchy Chess: The Solver</title>
-    <link>http://localhost:1313/posts/anarchy-chess-solver/</link>
+    <link>https://blog.dawnofthe.dad/posts/anarchy-chess-solver/</link>
     <pubDate>Wed, 18 Nov 2026 21:10:00 -0800</pubDate><author>
         <name>Andrei</name>
-    </author><guid>http://localhost:1313/posts/anarchy-chess-solver/</guid>
+    </author><guid>https://blog.dawnofthe.dad/posts/anarchy-chess-solver/</guid>
     <description><![CDATA[<div class="featured-image">
                 <img src="/anarchy-chess-solver-header.svg" referrerpolicy="no-referrer">
-            </div><p>Way back in my <a href="http://localhost:1313/posts/solver-basics/" rel="">first post on the solver</a>, I used N-queens as a warm-up problem: place N queens on an NxN chessboard so none of them attack each other. Recently I turned a generalized version of that puzzle into a daily game called <a href="https://dawnofthe.dad/anarchy-chess" target="_blank" rel="noopener noreferrer">Anarchy Chess</a>.</p>
-<p>Instead of eight queens, each puzzle hands you a mixed tray of queens, rooks, bishops, and knights. In Anarchy mode, the board also comes with five immovable blocks: sliding pieces (queens, rooks, and bishops) stop at blocks, while knights jump right over them. Unlike the <a href="http://localhost:1313/posts/visualizing-search/" rel="">sudoku</a> or <a href="http://localhost:1313/posts/building-the-crossword/" rel="">crossword</a> apps where you watch the solver show off, here you do the solving yourself while the Go CSP engine works backstage: verifying boards, cooking up balanced daily puzzles, and rescuing stuck players with hints.</p>]]></description>
+            </div><p>Way back in my <a href="https://blog.dawnofthe.dad/posts/solver-basics/" rel="">first post on the solver</a>, I used N-queens as a warm-up problem: place N queens on an NxN chessboard so none of them attack each other. Recently I turned a generalized version of that puzzle into a daily game called <a href="https://dawnofthe.dad/anarchy-chess" target="_blank" rel="noopener noreferrer">Anarchy Chess</a>.</p>
+<p>Instead of eight queens, each puzzle hands you a mixed tray of queens, rooks, bishops, and knights. In Anarchy mode, the board also comes with five immovable blocks: sliding pieces (queens, rooks, and bishops) stop at blocks, while knights jump right over them. Unlike the <a href="https://blog.dawnofthe.dad/posts/visualizing-search/" rel="">sudoku</a> or <a href="https://blog.dawnofthe.dad/posts/building-the-crossword/" rel="">crossword</a> apps where you watch the solver show off, here you do the solving yourself while the Go CSP engine works backstage: verifying boards, cooking up balanced daily puzzles, and rescuing stuck players with hints.</p>]]></description>
 </item><item>
     <title>Faster Search: Flattening State and Backjumping</title>
-    <link>http://localhost:1313/posts/flattening-search-state/</link>
+    <link>https://blog.dawnofthe.dad/posts/flattening-search-state/</link>
     <pubDate>Mon, 16 Nov 2026 22:25:00 -0800</pubDate><author>
         <name>Andrei</name>
-    </author><guid>http://localhost:1313/posts/flattening-search-state/</guid>
+    </author><guid>https://blog.dawnofthe.dad/posts/flattening-search-state/</guid>
     <description><![CDATA[<div class="featured-image">
                 <img src="/flattening-search-state-header.png" referrerpolicy="no-referrer">
-            </div><p>In the first two posts of this series, I packed <a href="http://localhost:1313/posts/faster-search/" rel="">live domains into bitsets</a> and moved <a href="http://localhost:1313/posts/bitmask-propagation/" rel="">constraint propagation to bulk bitmasks</a>. Once those stopped dominating the CPU profile, the spotlight moved to everything wrapping the propagation loop: variable map lookups, mutexes, undoing prunings, and backjumping state.</p>]]></description>
+            </div><p>In the first two posts of this series, I packed <a href="https://blog.dawnofthe.dad/posts/faster-search/" rel="">live domains into bitsets</a> and moved <a href="https://blog.dawnofthe.dad/posts/bitmask-propagation/" rel="">constraint propagation to bulk bitmasks</a>. Once those stopped dominating the CPU profile, the spotlight moved to everything wrapping the propagation loop: variable map lookups, mutexes, undoing prunings, and backjumping state.</p>]]></description>
 </item><item>
     <title>Faster Search: Bitmask Constraint Propagation</title>
-    <link>http://localhost:1313/posts/bitmask-propagation/</link>
+    <link>https://blog.dawnofthe.dad/posts/bitmask-propagation/</link>
     <pubDate>Sun, 15 Nov 2026 22:10:00 -0800</pubDate><author>
         <name>Andrei</name>
-    </author><guid>http://localhost:1313/posts/bitmask-propagation/</guid>
+    </author><guid>https://blog.dawnofthe.dad/posts/bitmask-propagation/</guid>
     <description><![CDATA[<div class="featured-image">
                 <img src="/bitmask-propagation-header.png" referrerpolicy="no-referrer">
-            </div><p>In the <a href="http://localhost:1313/posts/faster-search/" rel="">previous post</a>, I replaced map-backed live domains with <code>[]uint64</code> bitsets. That makes checking and flipping individual domain values cheap, which is great, except the <a href="http://localhost:1313/posts/constraint-propagation/" rel="">original propagation loop</a> was still polling <code>Supported()</code> on every single remaining value one at a time.</p>
+            </div><p>In the <a href="https://blog.dawnofthe.dad/posts/faster-search/" rel="">previous post</a>, I replaced map-backed live domains with <code>[]uint64</code> bitsets. That makes checking and flipping individual domain values cheap, which is great, except the <a href="https://blog.dawnofthe.dad/posts/constraint-propagation/" rel="">original propagation loop</a> was still polling <code>Supported()</code> on every single remaining value one at a time.</p>
 <p>When a word has 15,000 candidates, calling <code>Supported()</code> 15,000 times just to cross off a single candidate is a lot of wasted work. In this post I&rsquo;ll flip that around: letting constraints push prunings directly in bulk, and using precomputed <strong>bitmasks</strong> (bit patterns stored in <code>uint64</code> slices) to filter thousands of candidates at once.</p>]]></description>
 </item><item>
     <title>Faster Search: Live Domains as Bitsets</title>
-    <link>http://localhost:1313/posts/faster-search/</link>
+    <link>https://blog.dawnofthe.dad/posts/faster-search/</link>
     <pubDate>Fri, 13 Nov 2026 21:56:29 -0800</pubDate><author>
         <name>Andrei</name>
-    </author><guid>http://localhost:1313/posts/faster-search/</guid>
+    </author><guid>https://blog.dawnofthe.dad/posts/faster-search/</guid>
     <description><![CDATA[<div class="featured-image">
                 <img src="/faster-search-header.png" referrerpolicy="no-referrer">
-            </div><p>For a long time my CSP solver was &ldquo;fast enough&rdquo;, mostly because I threw 9x9 Sudokus and relatively tame crosswords at it. Recently I started pushing the <a href="http://localhost:1313/posts/building-the-crossword/" rel="">crossword builder</a> harder: larger word lists, full arc consistency, and searching for higher-scoring word fills instead of stopping at the first valid grid. My poor free-tier GCE VM was not thrilled.</p>
+            </div><p>For a long time my CSP solver was &ldquo;fast enough&rdquo;, mostly because I threw 9x9 Sudokus and relatively tame crosswords at it. Recently I started pushing the <a href="https://blog.dawnofthe.dad/posts/building-the-crossword/" rel="">crossword builder</a> harder: larger word lists, full arc consistency, and searching for higher-scoring word fills instead of stopping at the first valid grid. My poor free-tier GCE VM was not thrilled.</p>
 <p>Profiling made the bottleneck obvious. The solver was spending more time hashing Go maps, allocating temporary state, and checking words one by one than actually exploring the search tree. Over a series of posts, I&rsquo;ll walk through the recent changes that fixed that:</p>
 <ol>
 <li>Packing live domains into bitsets (this post).</li>
-<li><a href="http://localhost:1313/posts/bitmask-propagation/" rel="">Bitmask constraint propagation</a> instead of checking values one by one.</li>
-<li><a href="http://localhost:1313/posts/flattening-search-state/" rel="">Flattening search state</a> from Go maps into dense slices, and speeding up backjumping along the way.</li>
+<li><a href="https://blog.dawnofthe.dad/posts/bitmask-propagation/" rel="">Bitmask constraint propagation</a> instead of checking values one by one.</li>
+<li><a href="https://blog.dawnofthe.dad/posts/flattening-search-state/" rel="">Flattening search state</a> from Go maps into dense slices, and speeding up backjumping along the way.</li>
 </ol>]]></description>
 </item><item>
-    <title>What and Why Before How</title>
-    <link>http://localhost:1313/posts/what-and-why-before-how/</link>
-    <pubDate>Sat, 16 Nov 2024 23:58:10 -0800</pubDate><author>
+    <title>Building the Crossword Builder</title>
+    <link>https://blog.dawnofthe.dad/posts/building-the-crossword/</link>
+    <pubDate>Mon, 08 Apr 2024 20:42:30 -0700</pubDate><author>
         <name>Andrei</name>
-    </author><guid>http://localhost:1313/posts/what-and-why-before-how/</guid>
-    <description><![CDATA[<p>You all know the feeling - you got a cool idea and you know exactly how to
-implement it, so you jump right in. A while later, it&rsquo;s all done, and you&rsquo;re
-pleased with yourself - what a glorious solution! &hellip; and then it dawns on you.</p>
-<p>Was the problem <em>the right problem to solve in the first place</em>? Sure, the
-solution is great, but how well does it fit into the bigger picture? Speaking
-for myself, both professionally and personally, I&rsquo;ve caught myself multiple
-times throwing out that &ldquo;glorious idea&rdquo; because while it sure was fun to solve,
-it didn&rsquo;t <em>quite</em> address the bigger problem. Or there was a simpler approach
-that was almost as good, but not as &ldquo;clever&rdquo; (and thus far easier to understand
-and maintain), or the business value just wasn&rsquo;t there, etc, etc.</p>]]></description>
+    </author><guid>https://blog.dawnofthe.dad/posts/building-the-crossword/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="/xword.png" referrerpolicy="no-referrer">
+            </div><p>My <a href="https://dawnofthe.dad/crossword" target="_blank" rel="noopener noreferrer">crossword builder</a> is essentially composed of two major parts: the frontend and the backend. The frontend is in JavaScript, while the backend is written in Go. In this post I&rsquo;ll talk about how each side works, and how the two communicate with each other.</p>]]></description>
+</item><item>
+    <title>Testing</title>
+    <link>https://blog.dawnofthe.dad/posts/testing/</link>
+    <pubDate>Sun, 31 Mar 2024 19:38:45 -0800</pubDate><author>
+        <name>Andrei</name>
+    </author><guid>https://blog.dawnofthe.dad/posts/testing/</guid>
+    <description><![CDATA[<p>Testing is almost universal in software development, yet it&rsquo;s common to treat it like a chore, or an after thought. Sure, test-driven development (TDD) is a means to influence what the public interface should look like by having the developer pretend the class already exists, and then implementing it to make the tests pass&hellip; but how often is TDD applied? And how often is it applied <em>consistently</em>? What&rsquo;s the magic test-coverage percentage that you (or your lead) are satisfied with, and why that number, in particular? What the heck is &ldquo;shifting left&rdquo;, and how religiously shoud you stick to the test pyramid? Can automated testing happen in production?</p>]]></description>
 </item></channel>
 </rss>

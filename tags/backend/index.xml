@@ -1,17 +1,17 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
     <channel>
         <title>Backend - Tag - Blog of the Dad</title>
-        <link>http://localhost:1313/tags/backend/</link>
+        <link>https://blog.dawnofthe.dad/tags/backend/</link>
         <description>Backend - Tag - Blog of the Dad</description>
-        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Thu, 03 Dec 2026 18:30:00 -0800</lastBuildDate><atom:link href="http://localhost:1313/tags/backend/" rel="self" type="application/rss+xml" /><item>
+        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Thu, 03 Dec 2026 18:30:00 -0800</lastBuildDate><atom:link href="https://blog.dawnofthe.dad/tags/backend/" rel="self" type="application/rss+xml" /><item>
     <title>Building Solitude, Part 3: The Oracle</title>
-    <link>http://localhost:1313/posts/solitude-oracle-and-strategist/</link>
+    <link>https://blog.dawnofthe.dad/posts/solitude-oracle-and-strategist/</link>
     <pubDate>Thu, 03 Dec 2026 18:30:00 -0800</pubDate><author>
         <name>Andrei</name>
-    </author><guid>http://localhost:1313/posts/solitude-oracle-and-strategist/</guid>
+    </author><guid>https://blog.dawnofthe.dad/posts/solitude-oracle-and-strategist/</guid>
     <description><![CDATA[<div class="featured-image">
                 <img src="/solitude-oracle-header.svg" referrerpolicy="no-referrer">
-            </div><p>In <a href="http://localhost:1313/posts/solitude-island-and-charter-solver/" rel="">Part 1</a> and <a href="http://localhost:1313/posts/solitude-diorama-and-ux/" rel="">Part 2</a>, we built the island generator, live hints, and 2.5D canvas for <a href="https://dawnofthe.dad/solitude" target="_blank" rel="noopener noreferrer">Solitude</a>. Rather than a public leaderboard, finishing Day 28 compares your score against two AI bots on the exact same island and weather schedule (with full move-by-move replays):</p>
+            </div><p>In <a href="https://blog.dawnofthe.dad/posts/solitude-island-and-charter-solver/" rel="">Part 1</a> and <a href="https://blog.dawnofthe.dad/posts/solitude-diorama-and-ux/" rel="">Part 2</a>, we built the island generator, live hints, and 2.5D canvas for <a href="https://dawnofthe.dad/solitude" target="_blank" rel="noopener noreferrer">Solitude</a>. Rather than a public leaderboard, finishing Day 28 compares your score against two AI bots on the exact same island and weather schedule (with full move-by-move replays):</p>
 <ul>
 <li><strong>Master Strategist</strong> plays under the same fog of war and short weather forecast as a human.</li>
 <li><strong>Island Oracle</strong> sees the entire 21x19 map and all 28 days of weather from Day 1.</li>
@@ -19,19 +19,19 @@
 <p>At first glance, Oracle sounds like the easy half of that pair: a deterministic, single-player game with zero hidden information. Getting both bots playing well inside a one-to-two-second budget on my shared E2-micro VM turned out to be the hardest search problem in the project.</p>]]></description>
 </item><item>
     <title>Building the Crossword Builder</title>
-    <link>http://localhost:1313/posts/building-the-crossword/</link>
+    <link>https://blog.dawnofthe.dad/posts/building-the-crossword/</link>
     <pubDate>Mon, 08 Apr 2024 20:42:30 -0700</pubDate><author>
         <name>Andrei</name>
-    </author><guid>http://localhost:1313/posts/building-the-crossword/</guid>
+    </author><guid>https://blog.dawnofthe.dad/posts/building-the-crossword/</guid>
     <description><![CDATA[<div class="featured-image">
                 <img src="/xword.png" referrerpolicy="no-referrer">
             </div><p>My <a href="https://dawnofthe.dad/crossword" target="_blank" rel="noopener noreferrer">crossword builder</a> is essentially composed of two major parts: the frontend and the backend. The frontend is in JavaScript, while the backend is written in Go. In this post I&rsquo;ll talk about how each side works, and how the two communicate with each other.</p>]]></description>
 </item><item>
     <title>Visualizing Search</title>
-    <link>http://localhost:1313/posts/visualizing-search/</link>
+    <link>https://blog.dawnofthe.dad/posts/visualizing-search/</link>
     <pubDate>Sat, 09 Sep 2023 12:50:58 -0700</pubDate><author>
         <name>Andrei</name>
-    </author><guid>http://localhost:1313/posts/visualizing-search/</guid>
+    </author><guid>https://blog.dawnofthe.dad/posts/visualizing-search/</guid>
     <description><![CDATA[<div class="featured-image">
                 <img src="/ndoku-in-progress.png" referrerpolicy="no-referrer">
             </div><p>Part of the appeal of building a solver for the fourth time (?!) for me is that it&rsquo;s fun to watch how it solves the problem. While it&rsquo;s possible and quick to hack something up on command line, the results aren&rsquo;t that pretty and can&rsquo;t be easily shared. In this post I&rsquo;ll talk about building a frontend that talks to the backend via websockets and produces an animated visualization of how the search is solving the problem.</p>

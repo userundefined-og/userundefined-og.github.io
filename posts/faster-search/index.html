@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noodp" /><title>Faster Search: Live Domains as Bitsets - Blog of the Dad</title><meta name="Description" content="Replacing map-backed live domains with uint64 bitsets for faster search"><meta property="og:url" content="http://localhost:1313/posts/faster-search/">
+    <meta name="robots" content="noodp" /><title>Faster Search: Live Domains as Bitsets - Blog of the Dad</title><meta name="Description" content="Replacing map-backed live domains with uint64 bitsets for faster search"><meta property="og:url" content="https://blog.dawnofthe.dad/posts/faster-search/">
 	<meta property="og:site_name" content="Blog of the Dad">
 	<meta property="og:title" content="Faster Search: Live Domains as Bitsets">
 	<meta property="og:description" content="Replacing map-backed live domains with uint64 bitsets for faster search">
@@ -26,15 +26,15 @@
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-<link rel="canonical" href="http://localhost:1313/posts/faster-search/" ><link rel="prev" href="http://localhost:1313/posts/what-and-why-before-how/" ><link rel="next" href="http://localhost:1313/posts/bitmask-propagation/" >
+<link rel="canonical" href="https://blog.dawnofthe.dad/posts/faster-search/" ><link rel="prev" href="https://blog.dawnofthe.dad/posts/building-the-crossword/" ><link rel="next" href="https://blog.dawnofthe.dad/posts/bitmask-propagation/" >
 <link rel="stylesheet" href="/css/main.min.css"><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context": "https://schema.org","@type": "BlogPosting",
         "headline": "Faster Search: Live Domains as Bitsets",
         "inLanguage": "en",
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "http://localhost:1313/posts/faster-search/"
-        },"image": ["http://localhost:1313/faster-search-header.png"],"genre": "posts","keywords":["Algorithms","Go"],"wordcount":  953 ,
-        "url": "http://localhost:1313/posts/faster-search/","datePublished": "2026-11-13T21:56:29-08:00","dateModified": "2026-11-13T21:56:29-08:00","publisher": {
+            "@id": "https://blog.dawnofthe.dad/posts/faster-search/"
+        },"image": ["https://blog.dawnofthe.dad/faster-search-header.png"],"genre": "posts","keywords":["Algorithms","Go"],"wordcount":  953 ,
+        "url": "https://blog.dawnofthe.dad/posts/faster-search/","datePublished": "2026-11-13T21:56:29-08:00","dateModified": "2026-11-13T21:56:29-08:00","publisher": {
             "@type": "Organization",
             "name": "Andrei"},"author": {
                 "@type": "Person",
@@ -159,8 +159,8 @@
     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M497.9 142.1l-46.1 46.1c-4.7 4.7-12.3 4.7-17 0l-111-111c-4.7-4.7-4.7-12.3 0-17l46.1-46.1c18.7-18.7 49.1-18.7 67.9 0l60.1 60.1c18.8 18.7 18.8 49.1 0 67.9zM284.2 99.8L21.6 362.4.4 483.9c-2.9 16.4 11.4 30.6 27.8 27.8l121.5-21.3 262.6-262.6c4.7-4.7 4.7-12.3 0-17l-111-111c-4.8-4.7-12.4-4.7-17.1 0zM124.1 339.9c-5.5-5.5-5.5-14.3 0-19.8l154-154c5.5-5.5 14.3-5.5 19.8 0s5.5 14.3 0 19.8l-154 154c-5.5 5.5-14.3 5.5-19.8 0zM88 424h48v36.3l-64.5 11.3-31.1-31.1L51.7 376H88v48z"/></svg>&nbsp;953 words&nbsp;
                     <svg class="icon"
     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.8-104.4l-84.9-61.7c-3.1-2.3-4.9-5.9-4.9-9.7V116c0-6.6 5.4-12 12-12h32c6.6 0 12 5.4 12 12v141.7l66.8 48.6c5.4 3.9 6.5 11.4 2.6 16.8L334.6 349c-3.9 5.3-11.4 6.5-16.8 2.6z"/></svg>&nbsp;5 minutes&nbsp;</div>
-        </div><div class="featured-image"><a class="lightgallery" href="/faster-search-header.png?v=1794986328" title="Replacing map-backed live domains with uint64 bitsets for faster search" data-thumbnail="/faster-search-header.png?v=1794986328" data-light-src="/faster-search-header.png?v=1794986328" data-dark-src="/faster-search-header-dark.png?v=1794986328"><img class="theme-img-light" loading="eager" src="/faster-search-header.png?v=1794986328" alt="Replacing map-backed live domains with uint64 bitsets for faster search">
-<img class="theme-img-dark" loading="eager" src="/faster-search-header-dark.png?v=1794986328" alt="Replacing map-backed live domains with uint64 bitsets for faster search"></a></div><div class="details toc tw:print:block!" id="toc-static" data-kept="">
+        </div><div class="featured-image"><a class="lightgallery" href="/faster-search-header.png" title="Replacing map-backed live domains with uint64 bitsets for faster search" data-thumbnail="/faster-search-header.png" data-light-src="/faster-search-header.png" data-dark-src="/faster-search-header-dark.png"><img class="theme-img-light" loading="eager" src="/faster-search-header.png" alt="Replacing map-backed live domains with uint64 bitsets for faster search">
+<img class="theme-img-dark" loading="eager" src="/faster-search-header-dark.png" alt="Replacing map-backed live domains with uint64 bitsets for faster search"></a></div><div class="details toc tw:print:block!" id="toc-static" data-kept="">
                 <div class="details-summary toc-title">
                     <span>Contents</span>
                     <span class="details-icon"><svg class="icon"
@@ -177,20 +177,20 @@
     </li>
   </ul>
 </nav></div>
-            </div><div class="content" id="content" data-pagefind-body><p>For a long time my CSP solver was &ldquo;fast enough&rdquo;, mostly because I threw 9x9 Sudokus and relatively tame crosswords at it. Recently I started pushing the <a href="http://localhost:1313/posts/building-the-crossword/" rel="">crossword builder</a> harder: larger word lists, full arc consistency, and searching for higher-scoring word fills instead of stopping at the first valid grid. My poor free-tier GCE VM was not thrilled.</p>
+            </div><div class="content" id="content" data-pagefind-body><p>For a long time my CSP solver was &ldquo;fast enough&rdquo;, mostly because I threw 9x9 Sudokus and relatively tame crosswords at it. Recently I started pushing the <a href="https://blog.dawnofthe.dad/posts/building-the-crossword/" rel="">crossword builder</a> harder: larger word lists, full arc consistency, and searching for higher-scoring word fills instead of stopping at the first valid grid. My poor free-tier GCE VM was not thrilled.</p>
 <p>Profiling made the bottleneck obvious. The solver was spending more time hashing Go maps, allocating temporary state, and checking words one by one than actually exploring the search tree. Over a series of posts, I&rsquo;ll walk through the recent changes that fixed that:</p>
 <ol>
 <li>Packing live domains into bitsets (this post).</li>
-<li><a href="http://localhost:1313/posts/bitmask-propagation/" rel="">Bitmask constraint propagation</a> instead of checking values one by one.</li>
-<li><a href="http://localhost:1313/posts/flattening-search-state/" rel="">Flattening search state</a> from Go maps into dense slices, and speeding up backjumping along the way.</li>
+<li><a href="https://blog.dawnofthe.dad/posts/bitmask-propagation/" rel="">Bitmask constraint propagation</a> instead of checking values one by one.</li>
+<li><a href="https://blog.dawnofthe.dad/posts/flattening-search-state/" rel="">Flattening search state</a> from Go maps into dense slices, and speeding up backjumping along the way.</li>
 </ol>
 <h2 id="maps-maps-everywhere" class="headerLink">
-    <a href="#maps-maps-everywhere" class="header-mark"></a>Maps, maps everywhere</h2><p>When I <a href="http://localhost:1313/posts/search-algo-in-go/" rel="">first wrote the solver in Go</a>, I leaned on Go&rsquo;s built-in maps everywhere to keep the code easy to read. Need a variable&rsquo;s <a href="http://localhost:1313/posts/constraint-propagation/" rel="">live domain</a>? <code>map[int]bool</code>. Need the set of variables awaiting propagation? <code>map[*Variable]bool</code>. Need to remember what propagation pruned at this search node so search can undo it on backtrack? You guessed it - another map.</p>
+    <a href="#maps-maps-everywhere" class="header-mark"></a>Maps, maps everywhere</h2><p>When I <a href="https://blog.dawnofthe.dad/posts/search-algo-in-go/" rel="">first wrote the solver in Go</a>, I leaned on Go&rsquo;s built-in maps everywhere to keep the code easy to read. Need a variable&rsquo;s <a href="https://blog.dawnofthe.dad/posts/constraint-propagation/" rel="">live domain</a>? <code>map[int]bool</code>. Need the set of variables awaiting propagation? <code>map[*Variable]bool</code>. Need to remember what propagation pruned at this search node so search can undo it on backtrack? You guessed it - another map.</p>
 <p>For a 9x9 Sudoku, a variable&rsquo;s domain has 9 values, so map overhead is small enough not to care. For a crossword, a single word in the puzzle can easily have 15,000 candidates (the exact number depends on the word&rsquo;s length and the dictionary). Multiply that by hundreds of thousands of search steps and things get ugly fast:</p>
 <ul>
-<li>Whenever a word was placed, <a href="http://localhost:1313/posts/constraint-propagation/" rel="">constraint propagation</a> looped over related variables and called <code>Supported()</code> on <em>every remaining word</em> in their live domains, one word at a time (&ldquo;how about &lsquo;aardvark&rsquo;? nope. &lsquo;abacus&rsquo;? nope&hellip;&rdquo;). Even crossing off a single duplicate word in <a href="http://localhost:1313/posts/all-different-variants/" rel="">sparse <em>all-different</em></a> meant checking 15,000 candidates just to eliminate one.</li>
+<li>Whenever a word was placed, <a href="https://blog.dawnofthe.dad/posts/constraint-propagation/" rel="">constraint propagation</a> looped over related variables and called <code>Supported()</code> on <em>every remaining word</em> in their live domains, one word at a time (&ldquo;how about &lsquo;aardvark&rsquo;? nope. &lsquo;abacus&rsquo;? nope&hellip;&rdquo;). Even crossing off a single duplicate word in <a href="https://blog.dawnofthe.dad/posts/all-different-variants/" rel="">sparse <em>all-different</em></a> meant checking 15,000 candidates just to eliminate one.</li>
 <li>Stepping deeper into the search tree allocated fresh maps to record pruned values, and every prune or restore acquired a mutex so the websocket UI could safely read progress.</li>
-<li>When a 15,000-word domain finally wiped out, <a href="http://localhost:1313/posts/flattening-search-state/#how-backjumping-works" rel="">backjumping</a> merged thousands of small maps to figure out which earlier decisions were responsible.</li>
+<li>When a 15,000-word domain finally wiped out, <a href="https://blog.dawnofthe.dad/posts/flattening-search-state/#how-backjumping-works" rel="">backjumping</a> merged thousands of small maps to figure out which earlier decisions were responsible.</li>
 </ul>
 <p>Most of the speedup came from two closely related representations: a <strong>bitset</strong> (storing a set of integers as individual bits inside 64-bit <code>uint64</code> integers, where bit <em>i</em> is 1 if value <em>i</em> is present) and a <strong>bitmask</strong> (a precomputed bit pattern used to test or filter 64 values at once with bitwise operations like AND and OR).</p>
 <p>Everything else builds on the domain representation, so let&rsquo;s start there.</p>
@@ -293,8 +293,8 @@
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre>
 </div>
 <p>Checking whether a value is live, pruning it, or restoring it becomes a single bit operation on that bucket, updating the live count only when that bit actually flips.</p>
-<p><a class="lightgallery" href="/bitset-domain.svg?v=1794970654" title="Packing a live domain into uint64 buckets" data-thumbnail="/bitset-domain.svg?v=1794970654" data-light-src="/bitset-domain.svg?v=1794970654" data-dark-src="/bitset-domain-dark.svg?v=1794970655" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/bitset-domain.svg?v=1794970654" alt="Packing a live domain into uint64 buckets">
-<img class="tw:inline theme-img-dark" loading="lazy" src="/bitset-domain-dark.svg?v=1794970655" alt="Packing a live domain into uint64 buckets"></a></p>
+<p><a class="lightgallery" href="/bitset-domain.svg" title="Packing a live domain into uint64 buckets" data-thumbnail="/bitset-domain.svg" data-light-src="/bitset-domain.svg" data-dark-src="/bitset-domain-dark.svg" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/bitset-domain.svg" alt="Packing a live domain into uint64 buckets">
+<img class="tw:inline theme-img-dark" loading="lazy" src="/bitset-domain-dark.svg" alt="Packing a live domain into uint64 buckets"></a></p>
 <h3 id="scanning-bits-in-hardware" class="headerLink">
     <a href="#scanning-bits-in-hardware" class="header-mark"></a>Scanning bits in hardware</h3><p>Packing domains into 64-bit buckets also lets me use Go&rsquo;s <code>math/bits</code> package, which compiles down to single CPU instructions:</p>
 <ul>
@@ -398,7 +398,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre>
 </div>
 </li>
-<li>Picking a random live value for the <a href="http://localhost:1313/posts/heuristics/" rel="">random value heuristic</a> used to require walking values one by one. Now it hops over whole buckets using <code>OnesCount64</code> to count how many live values are in each bucket, stopping at the one that contains the target index. Across 15,000 words, that takes around 235 bit-counts instead of thousands of loop iterations.</li>
+<li>Picking a random live value for the <a href="https://blog.dawnofthe.dad/posts/heuristics/" rel="">random value heuristic</a> used to require walking values one by one. Now it hops over whole buckets using <code>OnesCount64</code> to count how many live values are in each bucket, stopping at the one that contains the target index. Across 15,000 words, that takes around 235 bit-counts instead of thousands of loop iterations.</li>
 </ul>
 <h3 id="subtle-bits" class="headerLink">
     <a href="#subtle-bits" class="header-mark"></a>Subtle bits</h3><p>Simple enough on paper, right? Sorta. Getting bitset domains right had a few non-obvious wrinkles:</p>
@@ -408,7 +408,7 @@
 <li>An already-assigned variable can still have its value pruned, for example when an objective function tightens its cost bound right after an assignment. A separate boolean flag records whether the assigned value itself was pruned so the variable reports 0 live values left (a wipeout) without touching the bitset, and restores cleanly on backtrack.</li>
 <li>Pruning values while iterating over a domain is safe without copying the slice: ranging over the bucket slice copies each 64-bit bucket by value before visiting its bits, so clearing bits in the underlying slice inside the callback doesn&rsquo;t disturb the bucket currently being scanned.</li>
 </ul>
-<p>With live domains packed into contiguous <code>uint64</code> slices, constraints can now filter thousands of candidates at once instead of polling them one by one. I&rsquo;ll look at how that works next in <a href="http://localhost:1313/posts/bitmask-propagation/" rel="">bitmask constraint propagation</a>.</p></div>
+<p>With live domains packed into contiguous <code>uint64</code> slices, constraints can now filter thousands of candidates at once instead of polling them one by one. I&rsquo;ll look at how that works next in <a href="https://blog.dawnofthe.dad/posts/bitmask-propagation/" rel="">bitmask constraint propagation</a>.</p></div>
 
         <div class="post-footer" id="post-footer">
     <div class="post-info">
@@ -432,8 +432,8 @@
         </div>
     </div>
 
-    <div class="post-nav tw:print:hidden"><a href="/posts/what-and-why-before-how/" class="prev" rel="prev" title="What and Why Before How"><svg class="icon"
-    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M31.7 239l136-136c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9L127.9 256l96.4 96.4c9.4 9.4 9.4 24.6 0 33.9L201.7 409c-9.4 9.4-24.6 9.4-33.9 0l-136-136c-9.5-9.4-9.5-24.6-.1-34z"/></svg>What and Why Before How</a>
+    <div class="post-nav tw:print:hidden"><a href="/posts/building-the-crossword/" class="prev" rel="prev" title="Building the Crossword Builder"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M31.7 239l136-136c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9L127.9 256l96.4 96.4c9.4 9.4 9.4 24.6 0 33.9L201.7 409c-9.4 9.4-24.6 9.4-33.9 0l-136-136c-9.5-9.4-9.5-24.6-.1-34z"/></svg>Building the Crossword Builder</a>
             <a href="/posts/bitmask-propagation/" class="next" rel="next" title="Faster Search: Bitmask Constraint Propagation">Faster Search: Bitmask Constraint Propagation<svg class="icon"
     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"/></svg></a></div>
 </div>
@@ -479,6 +479,12 @@
     
       defer
     
+  ></script><script>
+            window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());
+            gtag('config', 'G-WS2FCBYJLF');
+        </script><script
+    src="https://www.googletagmanager.com/gtag/js?id=G-WS2FCBYJLF"
+    async
   ></script><script type="speculationrules">
         {
           "prerender": [

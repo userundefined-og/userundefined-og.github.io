@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noodp" /><title>Faster Search: Bitmask Constraint Propagation - Blog of the Dad</title><meta name="Description" content="Pruning large crossword domains in bulk with precomputed bitmasks and custom propagators"><meta property="og:url" content="http://localhost:1313/posts/bitmask-propagation/">
+    <meta name="robots" content="noodp" /><title>Faster Search: Bitmask Constraint Propagation - Blog of the Dad</title><meta name="Description" content="Pruning large crossword domains in bulk with precomputed bitmasks and custom propagators"><meta property="og:url" content="https://blog.dawnofthe.dad/posts/bitmask-propagation/">
 	<meta property="og:site_name" content="Blog of the Dad">
 	<meta property="og:title" content="Faster Search: Bitmask Constraint Propagation">
 	<meta property="og:description" content="Pruning large crossword domains in bulk with precomputed bitmasks and custom propagators">
@@ -26,15 +26,15 @@
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-<link rel="canonical" href="http://localhost:1313/posts/bitmask-propagation/" ><link rel="prev" href="http://localhost:1313/posts/faster-search/" ><link rel="next" href="http://localhost:1313/posts/flattening-search-state/" >
+<link rel="canonical" href="https://blog.dawnofthe.dad/posts/bitmask-propagation/" ><link rel="prev" href="https://blog.dawnofthe.dad/posts/faster-search/" ><link rel="next" href="https://blog.dawnofthe.dad/posts/flattening-search-state/" >
 <link rel="stylesheet" href="/css/main.min.css"><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context": "https://schema.org","@type": "BlogPosting",
         "headline": "Faster Search: Bitmask Constraint Propagation",
         "inLanguage": "en",
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "http://localhost:1313/posts/bitmask-propagation/"
-        },"image": ["http://localhost:1313/bitmask-propagation-header.png"],"genre": "posts","keywords":["Algorithms","Go"],"wordcount":  1849 ,
-        "url": "http://localhost:1313/posts/bitmask-propagation/","datePublished": "2026-11-15T22:10:00-08:00","dateModified": "2026-11-15T22:10:00-08:00","publisher": {
+            "@id": "https://blog.dawnofthe.dad/posts/bitmask-propagation/"
+        },"image": ["https://blog.dawnofthe.dad/bitmask-propagation-header.png"],"genre": "posts","keywords":["Algorithms","Go"],"wordcount":  1849 ,
+        "url": "https://blog.dawnofthe.dad/posts/bitmask-propagation/","datePublished": "2026-11-15T22:10:00-08:00","dateModified": "2026-11-15T22:10:00-08:00","publisher": {
             "@type": "Organization",
             "name": "Andrei"},"author": {
                 "@type": "Person",
@@ -163,8 +163,8 @@
     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M497.9 142.1l-46.1 46.1c-4.7 4.7-12.3 4.7-17 0l-111-111c-4.7-4.7-4.7-12.3 0-17l46.1-46.1c18.7-18.7 49.1-18.7 67.9 0l60.1 60.1c18.8 18.7 18.8 49.1 0 67.9zM284.2 99.8L21.6 362.4.4 483.9c-2.9 16.4 11.4 30.6 27.8 27.8l121.5-21.3 262.6-262.6c4.7-4.7 4.7-12.3 0-17l-111-111c-4.8-4.7-12.4-4.7-17.1 0zM124.1 339.9c-5.5-5.5-5.5-14.3 0-19.8l154-154c5.5-5.5 14.3-5.5 19.8 0s5.5 14.3 0 19.8l-154 154c-5.5 5.5-14.3 5.5-19.8 0zM88 424h48v36.3l-64.5 11.3-31.1-31.1L51.7 376H88v48z"/></svg>&nbsp;1849 words&nbsp;
                     <svg class="icon"
     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.8-104.4l-84.9-61.7c-3.1-2.3-4.9-5.9-4.9-9.7V116c0-6.6 5.4-12 12-12h32c6.6 0 12 5.4 12 12v141.7l66.8 48.6c5.4 3.9 6.5 11.4 2.6 16.8L334.6 349c-3.9 5.3-11.4 6.5-16.8 2.6z"/></svg>&nbsp;9 minutes&nbsp;</div>
-        </div><div class="featured-image"><a class="lightgallery" href="/bitmask-propagation-header.png?v=1794986328" title="Pruning large crossword domains in bulk with precomputed bitmasks and custom propagators" data-thumbnail="/bitmask-propagation-header.png?v=1794986328" data-light-src="/bitmask-propagation-header.png?v=1794986328" data-dark-src="/bitmask-propagation-header-dark.png?v=1794986328"><img class="theme-img-light" loading="eager" src="/bitmask-propagation-header.png?v=1794986328" alt="Pruning large crossword domains in bulk with precomputed bitmasks and custom propagators">
-<img class="theme-img-dark" loading="eager" src="/bitmask-propagation-header-dark.png?v=1794986328" alt="Pruning large crossword domains in bulk with precomputed bitmasks and custom propagators"></a></div><div class="details toc tw:print:block!" id="toc-static" data-kept="">
+        </div><div class="featured-image"><a class="lightgallery" href="/bitmask-propagation-header.png" title="Pruning large crossword domains in bulk with precomputed bitmasks and custom propagators" data-thumbnail="/bitmask-propagation-header.png" data-light-src="/bitmask-propagation-header.png" data-dark-src="/bitmask-propagation-header-dark.png"><img class="theme-img-light" loading="eager" src="/bitmask-propagation-header.png" alt="Pruning large crossword domains in bulk with precomputed bitmasks and custom propagators">
+<img class="theme-img-dark" loading="eager" src="/bitmask-propagation-header-dark.png" alt="Pruning large crossword domains in bulk with precomputed bitmasks and custom propagators"></a></div><div class="details toc tw:print:block!" id="toc-static" data-kept="">
                 <div class="details-summary toc-title">
                     <span>Contents</span>
                     <span class="details-icon"><svg class="icon"
@@ -183,12 +183,12 @@
     <li><a href="#sparse-all-different-and-word-score-costs">Sparse all-different and word-score costs</a></li>
   </ul>
 </nav></div>
-            </div><div class="content" id="content" data-pagefind-body><p>In the <a href="http://localhost:1313/posts/faster-search/" rel="">previous post</a>, I replaced map-backed live domains with <code>[]uint64</code> bitsets. That makes checking and flipping individual domain values cheap, which is great, except the <a href="http://localhost:1313/posts/constraint-propagation/" rel="">original propagation loop</a> was still polling <code>Supported()</code> on every single remaining value one at a time.</p>
+            </div><div class="content" id="content" data-pagefind-body><p>In the <a href="https://blog.dawnofthe.dad/posts/faster-search/" rel="">previous post</a>, I replaced map-backed live domains with <code>[]uint64</code> bitsets. That makes checking and flipping individual domain values cheap, which is great, except the <a href="https://blog.dawnofthe.dad/posts/constraint-propagation/" rel="">original propagation loop</a> was still polling <code>Supported()</code> on every single remaining value one at a time.</p>
 <p>When a word has 15,000 candidates, calling <code>Supported()</code> 15,000 times just to cross off a single candidate is a lot of wasted work. In this post I&rsquo;ll flip that around: letting constraints push prunings directly in bulk, and using precomputed <strong>bitmasks</strong> (bit patterns stored in <code>uint64</code> slices) to filter thousands of candidates at once.</p>
 <h2 id="polling-vs-pushing-prunings" class="headerLink">
     <a href="#polling-vs-pushing-prunings" class="header-mark"></a>Polling vs. pushing prunings</h2><p>In the original propagator, whenever a variable changed, the solver looped over every constraint on that variable, every other unassigned variable in the constraint, and every live value in that variable&rsquo;s domain, pruning values where <code>Supported()</code> returned false.</p>
-<p><a class="lightgallery" href="/propagation-overview.svg?v=1794982901" title="Polling candidates vs. pushing prunings directly" data-thumbnail="/propagation-overview.svg?v=1794982901" data-light-src="/propagation-overview.svg?v=1794982901" data-dark-src="/propagation-overview-dark.svg?v=1794982901" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/propagation-overview.svg?v=1794982901" alt="Polling candidates vs. pushing prunings directly">
-<img class="tw:inline theme-img-dark" loading="lazy" src="/propagation-overview-dark.svg?v=1794982901" alt="Polling candidates vs. pushing prunings directly"></a></p>
+<p><a class="lightgallery" href="/propagation-overview.svg" title="Polling candidates vs. pushing prunings directly" data-thumbnail="/propagation-overview.svg" data-light-src="/propagation-overview.svg" data-dark-src="/propagation-overview-dark.svg" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/propagation-overview.svg" alt="Polling candidates vs. pushing prunings directly">
+<img class="tw:inline theme-img-dark" loading="lazy" src="/propagation-overview-dark.svg" alt="Polling candidates vs. pushing prunings directly"></a></p>
 <p>That interface is tough to beat for simplicity, so it stays around as a fallback. On large domains, though, constraints usually know <em>much</em> faster which values just became invalid. Constraints can now implement an optional <code>Propagate</code> method to prune unsupported values directly through a small helper interface provided by search:</p>
 <div class="code-block highlight is-open show-line-numbers  tw:group tw:my-2">
   <div class="
@@ -284,7 +284,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="nf">PruneWithConstraintReason</span><span class="p">(</span><span class="nx">v</span><span class="w"> </span><span class="o">*</span><span class="nx">Variable</span><span class="p">,</span><span class="w"> </span><span class="nx">val</span><span class="w"> </span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="w"> </span><span class="nx">Constraint</span><span class="p">)</span><span class="w"> </span><span class="kt">bool</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre>
 </div>
-<p>Routing prunings through <code>ValuePruner</code> instead of mutating variables directly keeps search in charge of three things: logging pruned values so they can be restored on backtrack, queuing affected variables when arc consistency is enabled, and recording why each value was pruned for <a href="http://localhost:1313/posts/flattening-search-state/#how-backjumping-works" rel="">backjumping</a>.</p>
+<p>Routing prunings through <code>ValuePruner</code> instead of mutating variables directly keeps search in charge of three things: logging pruned values so they can be restored on backtrack, queuing affected variables when arc consistency is enabled, and recording why each value was pruned for <a href="https://blog.dawnofthe.dad/posts/flattening-search-state/#how-backjumping-works" rel="">backjumping</a>.</p>
 <p>Notice the two methods on that interface:</p>
 <ul>
 <li><code>PruneFromVar</code> blames a single variable. If a sparse <em>all-different</em> constraint covers 20 words and assigning one of them to &ldquo;crane&rdquo; removes &ldquo;crane&rdquo; from another, only that newly assigned variable is to blame, not the other 18 variables in the constraint. Keeping blame narrow matters a lot for backjumping.</li>
@@ -292,7 +292,7 @@
 <li>In both cases, if a single constraint check prunes 4,000 candidates at once, they all share the exact same reason, so the pruner builds that explanation once and reuses it across the batch.</li>
 </ul>
 <h2 id="crossword-overlaps" class="headerLink">
-    <a href="#crossword-overlaps" class="header-mark"></a>Crossword overlaps</h2><p>In the <a href="http://localhost:1313/posts/building-the-crossword/" rel="">crossword model</a>, each word in the crossword puzzle (like 2-Across or 1-Down) is a variable. The number of candidates depends on the word&rsquo;s length and the dictionary; say the dictionary has 15,000 5-letter words. Then every 5-letter word in the grid has domain <code>[0, 14999]</code>, where each integer is an index into that 5-letter word list (0 for &ldquo;aback&rdquo;, 1 for &ldquo;abase&rdquo;, 2 for &ldquo;abate&rdquo;, and so on). So a 5-letter variable&rsquo;s live domain bitset has 15,000 bits - one bit per 5-letter candidate in the dictionary. Wherever two words cross, an overlap constraint requires both chosen words to put the same letter in their shared cell.</p>
+    <a href="#crossword-overlaps" class="header-mark"></a>Crossword overlaps</h2><p>In the <a href="https://blog.dawnofthe.dad/posts/building-the-crossword/" rel="">crossword model</a>, each word in the crossword puzzle (like 2-Across or 1-Down) is a variable. The number of candidates depends on the word&rsquo;s length and the dictionary; say the dictionary has 15,000 5-letter words. Then every 5-letter word in the grid has domain <code>[0, 14999]</code>, where each integer is an index into that 5-letter word list (0 for &ldquo;aback&rdquo;, 1 for &ldquo;abase&rdquo;, 2 for &ldquo;abate&rdquo;, and so on). So a 5-letter variable&rsquo;s live domain bitset has 15,000 bits - one bit per 5-letter candidate in the dictionary. Wherever two words cross, an overlap constraint requires both chosen words to put the same letter in their shared cell.</p>
 <h3 id="precomputing-letter-bitmasks" class="headerLink">
     <a href="#precomputing-letter-bitmasks" class="header-mark"></a>Precomputing letter bitmasks</h3><p>With live domains stored as bitsets, I didn&rsquo;t want overlap checks looking up strings and comparing characters one candidate at a time. Instead, when the dictionary loads all words of a given length (say length 5), it precomputes a lookup table of bitmasks (<code>ByPosAndLetter[pos][letter]</code>) shared by every 5-letter word in the grid:</p>
 <ul>
@@ -303,15 +303,15 @@
 <h3 id="when-one-of-the-crossing-words-is-assigned" class="headerLink">
     <a href="#when-one-of-the-crossing-words-is-assigned" class="header-mark"></a>When one of the crossing words is assigned</h3><p>Suppose 2-Across and 1-Down cross at position 2 of each word, and search assigns a word to 1-Down that puts &lsquo;a&rsquo; into that shared cell. Now 2-Across can only keep candidates that also have &lsquo;a&rsquo; at position 2.</p>
 <p>The overlap constraint grabs the precomputed <code>ByPosAndLetter[2]['a']</code> bitmask for 2-Across&rsquo;s word length - call it <code>allowedBits</code> - and scans <code>liveBits &amp; ^allowedBits</code> bucket by bucket across 2-Across&rsquo;s live domain:</p>
-<p><a class="lightgallery" href="/bitset-mask-prune.svg?v=1794982900" title="Bitmask domain pruning" data-thumbnail="/bitset-mask-prune.svg?v=1794982900" data-light-src="/bitset-mask-prune.svg?v=1794982900" data-dark-src="/bitset-mask-prune-dark.svg?v=1794982900" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/bitset-mask-prune.svg?v=1794982900" alt="Bitmask domain pruning">
-<img class="tw:inline theme-img-dark" loading="lazy" src="/bitset-mask-prune-dark.svg?v=1794982900" alt="Bitmask domain pruning"></a></p>
+<p><a class="lightgallery" href="/bitset-mask-prune.svg" title="Bitmask domain pruning" data-thumbnail="/bitset-mask-prune.svg" data-light-src="/bitset-mask-prune.svg" data-dark-src="/bitset-mask-prune-dark.svg" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/bitset-mask-prune.svg" alt="Bitmask domain pruning">
+<img class="tw:inline theme-img-dark" loading="lazy" src="/bitset-mask-prune-dark.svg" alt="Bitmask domain pruning"></a></p>
 <p>Candidates with &lsquo;a&rsquo; at position 2 (<code>allowedBits</code> is 1) and candidates that were already pruned earlier (<code>liveBits</code> is 0) both evaluate to 0 and are skipped in a single instruction per 64-candidate bucket. Only live candidates with some other letter evaluate to 1 and get visited for pruning.</p>
 <h3 id="when-neither-word-is-assigned-arc-consistency" class="headerLink">
     <a href="#when-neither-word-is-assigned-arc-consistency" class="header-mark"></a>When neither word is assigned (arc consistency)</h3><p>Previously, crossword overlaps relied on a listener that updated string patterns like <code>&quot;__a_e&quot;</code> whenever a word was assigned or cleared, and ignored individual candidate prunings. Aside from allocating strings on every assignment, that meant pruning candidates from an <em>unassigned</em> word never propagated across its crossings until a word was actually placed. Put differently, &ldquo;arc consistency&rdquo; on crosswords was quietly slacking off, and poking closely at this code made me feel bad enough to fix it properly.</p>
 <p>Now suppose <em>neither</em> 2-Across nor 1-Down is assigned yet, and some other constraint just pruned a batch of candidates from 2-Across. Under arc consistency, propagation needs to prune any candidates in 1-Down that no longer have a valid crossing partner in 2-Across.</p>
 <p>Comparing thousands of remaining candidates in 2-Across against thousands in 1-Down sounds expensive, until you remember that the two words only interact through their one shared cell (here position 2 of both words, though in general each word uses the table for its own length and crossing position). A candidate in 1-Down with letter <em>c</em> at that cell is still valid if and only if 2-Across still has at least one live candidate with <em>c</em> at that cell:</p>
-<p><a class="lightgallery" href="/crossword-overlap-ac.svg?v=1794976171" title="Arc consistency across an unassigned overlap" data-thumbnail="/crossword-overlap-ac.svg?v=1794976171" data-light-src="/crossword-overlap-ac.svg?v=1794976171" data-dark-src="/crossword-overlap-ac-dark.svg?v=1794976195" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/crossword-overlap-ac.svg?v=1794976171" alt="Arc consistency across an unassigned overlap">
-<img class="tw:inline theme-img-dark" loading="lazy" src="/crossword-overlap-ac-dark.svg?v=1794976195" alt="Arc consistency across an unassigned overlap"></a></p>
+<p><a class="lightgallery" href="/crossword-overlap-ac.svg" title="Arc consistency across an unassigned overlap" data-thumbnail="/crossword-overlap-ac.svg" data-light-src="/crossword-overlap-ac.svg" data-dark-src="/crossword-overlap-ac-dark.svg" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/crossword-overlap-ac.svg" alt="Arc consistency across an unassigned overlap">
+<img class="tw:inline theme-img-dark" loading="lazy" src="/crossword-overlap-ac-dark.svg" alt="Arc consistency across an unassigned overlap"></a></p>
 <p>That breaks propagation into two steps:</p>
 <ol>
 <li>
@@ -334,11 +334,11 @@
 <h2 id="sparse-all-different-and-word-score-costs" class="headerLink">
     <a href="#sparse-all-different-and-word-score-costs" class="header-mark"></a>Sparse all-different and word-score costs</h2><p>The same pattern paid off in a couple of other constraints:</p>
 <ul>
-<li><a href="http://localhost:1313/posts/all-different-variants/" rel="">Sparse <em>all-different</em></a> swapped its map of claimed values for a flat count slice and now prunes only the newly assigned value from each peer variable (a single bit check and clear per peer), instead of scanning all their live values.</li>
+<li><a href="https://blog.dawnofthe.dad/posts/all-different-variants/" rel="">Sparse <em>all-different</em></a> swapped its map of claimed values for a flat count slice and now prunes only the newly assigned value from each peer variable (a single bit check and clear per peer), instead of scanning all their live values.</li>
 <li>Scored crosswords use an objective function to prefer higher-scoring words from the dictionary, converting each word&rsquo;s score into a non-negative cost (maximum score minus word score) so total cost only goes up as words are placed. Because dictionary scores fall into a small number of distinct values, I precomputed a bitmask for each cost threshold. Whenever the remaining cost budget shrinks, binary search finds the lowest cost tier that busts the budget, and one bitmask pass prunes every too-expensive word at once (or exits immediately if even the worst word still fits).</li>
 <li>Wiring up objective pruning exposed a subtle backtracking edge case: normally total cost only changes when a variable is assigned. Right after search finds a better solution and lowers its best-cost bound, though, it backtracks and <em>unassigns</em> variables, leaving an unassigned variable whose restored values may already exceed the tighter bound. Objective propagation therefore also has to filter the changed variable&rsquo;s own domain when woken up unassigned.</li>
 </ul>
-<p>With constraint propagation doing bulk bitmask filtering, performance bottlenecks shifted to the bookkeeping around search itself: map lookups, locks, undo tracking, and backjumping. I&rsquo;ll tackle those in <a href="http://localhost:1313/posts/flattening-search-state/" rel="">the final post of the series</a>.</p></div>
+<p>With constraint propagation doing bulk bitmask filtering, performance bottlenecks shifted to the bookkeeping around search itself: map lookups, locks, undo tracking, and backjumping. I&rsquo;ll tackle those in <a href="https://blog.dawnofthe.dad/posts/flattening-search-state/" rel="">the final post of the series</a>.</p></div>
 
         <div class="post-footer" id="post-footer">
     <div class="post-info">
@@ -409,6 +409,12 @@
     
       defer
     
+  ></script><script>
+            window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());
+            gtag('config', 'G-WS2FCBYJLF');
+        </script><script
+    src="https://www.googletagmanager.com/gtag/js?id=G-WS2FCBYJLF"
+    async
   ></script><script type="speculationrules">
         {
           "prerender": [

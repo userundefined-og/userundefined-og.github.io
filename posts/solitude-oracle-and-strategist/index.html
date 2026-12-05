@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noodp" /><title>Building Solitude, Part 3: The Oracle - Blog of the Dad</title><meta name="Description" content="How beating my own omniscient AI bot exposed its blind spots - and how CSP layouts and rolling beam search got both bots playing well"><meta property="og:url" content="http://localhost:1313/posts/solitude-oracle-and-strategist/">
+    <meta name="robots" content="noodp" /><title>Building Solitude, Part 3: The Oracle - Blog of the Dad</title><meta name="Description" content="How beating my own omniscient AI bot exposed its blind spots - and how CSP layouts and rolling beam search got both bots playing well"><meta property="og:url" content="https://blog.dawnofthe.dad/posts/solitude-oracle-and-strategist/">
 	<meta property="og:site_name" content="Blog of the Dad">
 	<meta property="og:title" content="Building Solitude, Part 3: The Oracle">
 	<meta property="og:description" content="How beating my own omniscient AI bot exposed its blind spots - and how CSP layouts and rolling beam search got both bots playing well">
@@ -27,15 +27,15 @@
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-<link rel="canonical" href="http://localhost:1313/posts/solitude-oracle-and-strategist/" ><link rel="prev" href="http://localhost:1313/posts/solitude-diorama-and-ux/" ><link rel="next" href="http://localhost:1313/posts/gantta-claus/" >
+<link rel="canonical" href="https://blog.dawnofthe.dad/posts/solitude-oracle-and-strategist/" ><link rel="prev" href="https://blog.dawnofthe.dad/posts/solitude-diorama-and-ux/" >
 <link rel="stylesheet" href="/css/main.min.css"><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context": "https://schema.org","@type": "BlogPosting",
         "headline": "Building Solitude, Part 3: The Oracle",
         "inLanguage": "en",
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "http://localhost:1313/posts/solitude-oracle-and-strategist/"
-        },"image": ["http://localhost:1313/solitude-oracle-header.svg"],"genre": "posts","keywords":["Algorithms","Go","Backend"],"wordcount":  845 ,
-        "url": "http://localhost:1313/posts/solitude-oracle-and-strategist/","datePublished": "2026-12-03T18:30:00-08:00","dateModified": "2026-12-03T18:30:00-08:00","publisher": {
+            "@id": "https://blog.dawnofthe.dad/posts/solitude-oracle-and-strategist/"
+        },"image": ["https://blog.dawnofthe.dad/solitude-oracle-header.svg"],"genre": "posts","keywords":["Algorithms","Go","Backend"],"wordcount":  845 ,
+        "url": "https://blog.dawnofthe.dad/posts/solitude-oracle-and-strategist/","datePublished": "2026-12-03T18:30:00-08:00","dateModified": "2026-12-03T18:30:00-08:00","publisher": {
             "@type": "Organization",
             "name": "Andrei"},"author": {
                 "@type": "Person",
@@ -152,8 +152,8 @@
     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M497.9 142.1l-46.1 46.1c-4.7 4.7-12.3 4.7-17 0l-111-111c-4.7-4.7-4.7-12.3 0-17l46.1-46.1c18.7-18.7 49.1-18.7 67.9 0l60.1 60.1c18.8 18.7 18.8 49.1 0 67.9zM284.2 99.8L21.6 362.4.4 483.9c-2.9 16.4 11.4 30.6 27.8 27.8l121.5-21.3 262.6-262.6c4.7-4.7 4.7-12.3 0-17l-111-111c-4.8-4.7-12.4-4.7-17.1 0zM124.1 339.9c-5.5-5.5-5.5-14.3 0-19.8l154-154c5.5-5.5 14.3-5.5 19.8 0s5.5 14.3 0 19.8l-154 154c-5.5 5.5-14.3 5.5-19.8 0zM88 424h48v36.3l-64.5 11.3-31.1-31.1L51.7 376H88v48z"/></svg>&nbsp;845 words&nbsp;
                     <svg class="icon"
     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.8-104.4l-84.9-61.7c-3.1-2.3-4.9-5.9-4.9-9.7V116c0-6.6 5.4-12 12-12h32c6.6 0 12 5.4 12 12v141.7l66.8 48.6c5.4 3.9 6.5 11.4 2.6 16.8L334.6 349c-3.9 5.3-11.4 6.5-16.8 2.6z"/></svg>&nbsp;4 minutes&nbsp;</div>
-        </div><div class="featured-image"><a class="lightgallery" href="/solitude-oracle-header.svg?v=1796417751" title="How beating my own omniscient AI bot exposed its blind spots - and how CSP layouts and rolling beam search got both bots playing well" data-thumbnail="/solitude-oracle-header.svg?v=1796417751" data-light-src="/solitude-oracle-header.svg?v=1796417751" data-dark-src="/solitude-oracle-header-dark.svg?v=1796417751" data-width="2400"><img class="theme-img-light" loading="eager" src="/solitude-oracle-header.svg?v=1796417751" alt="How beating my own omniscient AI bot exposed its blind spots - and how CSP layouts and rolling beam search got both bots playing well">
-<img class="theme-img-dark" loading="eager" src="/solitude-oracle-header-dark.svg?v=1796417751" alt="How beating my own omniscient AI bot exposed its blind spots - and how CSP layouts and rolling beam search got both bots playing well"></a></div><div class="details toc tw:print:block!" id="toc-static" data-kept="">
+        </div><div class="featured-image"><a class="lightgallery" href="/solitude-oracle-header.svg" title="How beating my own omniscient AI bot exposed its blind spots - and how CSP layouts and rolling beam search got both bots playing well" data-thumbnail="/solitude-oracle-header.svg" data-light-src="/solitude-oracle-header.svg" data-dark-src="/solitude-oracle-header-dark.svg" data-width="2400"><img class="theme-img-light" loading="eager" src="/solitude-oracle-header.svg" alt="How beating my own omniscient AI bot exposed its blind spots - and how CSP layouts and rolling beam search got both bots playing well">
+<img class="theme-img-dark" loading="eager" src="/solitude-oracle-header-dark.svg" alt="How beating my own omniscient AI bot exposed its blind spots - and how CSP layouts and rolling beam search got both bots playing well"></a></div><div class="details toc tw:print:block!" id="toc-static" data-kept="">
                 <div class="details-summary toc-title">
                     <span>Contents</span>
                     <span class="details-icon"><svg class="icon"
@@ -166,7 +166,7 @@
     <li><a href="#keeping-replays-in-sync-and-beating-the-oracle">Keeping replays in sync (and beating the Oracle)</a></li>
   </ul>
 </nav></div>
-            </div><div class="content" id="content" data-pagefind-body><p>In <a href="http://localhost:1313/posts/solitude-island-and-charter-solver/" rel="">Part 1</a> and <a href="http://localhost:1313/posts/solitude-diorama-and-ux/" rel="">Part 2</a>, we built the island generator, live hints, and 2.5D canvas for <a href="https://dawnofthe.dad/solitude" target="_blank" rel="noopener noreferrer">Solitude</a>. Rather than a public leaderboard, finishing Day 28 compares your score against two AI bots on the exact same island and weather schedule (with full move-by-move replays):</p>
+            </div><div class="content" id="content" data-pagefind-body><p>In <a href="https://blog.dawnofthe.dad/posts/solitude-island-and-charter-solver/" rel="">Part 1</a> and <a href="https://blog.dawnofthe.dad/posts/solitude-diorama-and-ux/" rel="">Part 2</a>, we built the island generator, live hints, and 2.5D canvas for <a href="https://dawnofthe.dad/solitude" target="_blank" rel="noopener noreferrer">Solitude</a>. Rather than a public leaderboard, finishing Day 28 compares your score against two AI bots on the exact same island and weather schedule (with full move-by-move replays):</p>
 <ul>
 <li><strong>Master Strategist</strong> plays under the same fog of war and short weather forecast as a human.</li>
 <li><strong>Island Oracle</strong> sees the entire 21x19 map and all 28 days of weather from Day 1.</li>
@@ -181,7 +181,7 @@
     <a href="#four-lessons-that-got-both-bots-playing-well" class="header-mark"></a>Four lessons that got both bots playing well</h2><p>Getting Island Oracle and Master Strategist past traps like December 3 came down to four lessons:</p>
 <ol>
 <li><strong>Beam width mattered far more than depth</strong>: Gathering shore berries and driftwood in different orders creates half a dozen near-duplicate states with high immediate scores that crowd slower inland cabin plans off a narrow beam. Across 7 Medium test islands, looking 5 days ahead instead of 3 at width 12 barely moved Oracle&rsquo;s average final score (2,489 to 2,513), while keeping a 3-day window and widening the beam from 6 to 192 states lifted that average nearly 600 points (2,239 to 2,830).</li>
-<li><strong>CSP for <em>where</em>, rolling beam for <em>when</em></strong>: A wide beam was too slow on a tiny VM, so both bots reuse <a href="http://localhost:1313/posts/solitude-island-and-charter-solver/#catching-future-mistakes-in-live-charter-hints" rel="">Part 1&rsquo;s Charter solver</a> to pick building tiles up front while a small rolling beam orders daily moves. Because Oracle sees the whole map and the game is deterministic, it runs both opening plans from above - hiking to an <strong>inland camp</strong> vs. pitching a Day-1 <strong>beach camp</strong> - and keeps whichever 28-day run scores higher.</li>
+<li><strong>CSP for <em>where</em>, rolling beam for <em>when</em></strong>: A wide beam was too slow on a tiny VM, so both bots reuse <a href="https://blog.dawnofthe.dad/posts/solitude-island-and-charter-solver/#catching-future-mistakes-in-live-charter-hints" rel="">Part 1&rsquo;s Charter solver</a> to pick building tiles up front while a small rolling beam orders daily moves. Because Oracle sees the whole map and the game is deterministic, it runs both opening plans from above - hiking to an <strong>inland camp</strong> vs. pitching a Day-1 <strong>beach camp</strong> - and keeps whichever 28-day run scores higher.</li>
 <li><strong>Scrubbing fog triggered a 36-tree panic</strong>: Overwriting Strategist&rsquo;s unrevealed tiles with plain grass to hide the real tile contents from the Strategist triggered my favorite bug of the project. Because Solitude penalizes clear-cutting relative to starting forest count, overwriting 36 hidden forests on Day 1 made the scorer think Strategist had chopped down 36 woods before taking a step, sending it on a frantic tree-planting spree until we tracked only the player&rsquo;s own felled-vs-planted count.</li>
 <li><strong>Checking local wood, bridge roads, and true road distance</strong>: Closing the gap from my December 3 run took three fixes: counting trees within walking reach (saving 3 wood for a bridge before optional 2-wood builds), keeping the last road tile beside every bridge open, and checking actual road distance around obstacles before building a wind vane. Previously, distance from a mountain vane to the cabin was measured in straight hexes right through impassable peaks and rivers - making <code>(12,4)</code> behind the ridge look 4 steps from <code>(12,8)</code> when a real road around the peaks was over 10 tiles long.</li>
 </ol>
@@ -216,9 +216,7 @@
     </div>
 
     <div class="post-nav tw:print:hidden"><a href="/posts/solitude-diorama-and-ux/" class="prev" rel="prev" title="Building Solitude, Part 2: 2.5D Canvas"><svg class="icon"
-    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M31.7 239l136-136c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9L127.9 256l96.4 96.4c9.4 9.4 9.4 24.6 0 33.9L201.7 409c-9.4 9.4-24.6 9.4-33.9 0l-136-136c-9.5-9.4-9.5-24.6-.1-34z"/></svg>Building Solitude, Part 2: 2.5D Canvas</a>
-            <a href="/posts/gantta-claus/" class="next" rel="next" title="Building Gantta Claus">Building Gantta Claus<svg class="icon"
-    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"/></svg></a></div>
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M31.7 239l136-136c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9L127.9 256l96.4 96.4c9.4 9.4 9.4 24.6 0 33.9L201.7 409c-9.4 9.4-24.6 9.4-33.9 0l-136-136c-9.5-9.4-9.5-24.6-.1-34z"/></svg>Building Solitude, Part 2: 2.5D Canvas</a></div>
 </div>
 </article></div>
         </main><footer class="footer">
@@ -262,6 +260,12 @@
     
       defer
     
+  ></script><script>
+            window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());
+            gtag('config', 'G-WS2FCBYJLF');
+        </script><script
+    src="https://www.googletagmanager.com/gtag/js?id=G-WS2FCBYJLF"
+    async
   ></script><script type="speculationrules">
         {
           "prerender": [

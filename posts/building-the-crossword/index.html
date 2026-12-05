@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noodp" /><title>Building the Crossword Builder - Blog of the Dad</title><meta name="Description" content="Technical website about dawnofthe.dad and the like"><meta property="og:url" content="http://localhost:1313/posts/building-the-crossword/">
+    <meta name="robots" content="noodp" /><title>Building the Crossword Builder - Blog of the Dad</title><meta name="Description" content="Technical website about dawnofthe.dad and the like"><meta property="og:url" content="https://blog.dawnofthe.dad/posts/building-the-crossword/">
 	<meta property="og:site_name" content="Blog of the Dad">
 	<meta property="og:title" content="Building the Crossword Builder">
 	<meta property="og:description" content="My crossword builder is essentially composed of two major parts: the frontend and the backend. The frontend is in JavaScript, while the backend is written in Go. In this post I’ll talk about how each side works, and how the two communicate with each other.">
@@ -27,15 +27,15 @@
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-<link rel="canonical" href="http://localhost:1313/posts/building-the-crossword/" ><link rel="prev" href="http://localhost:1313/posts/testing/" ><link rel="next" href="http://localhost:1313/posts/what-and-why-before-how/" >
+<link rel="canonical" href="https://blog.dawnofthe.dad/posts/building-the-crossword/" ><link rel="prev" href="https://blog.dawnofthe.dad/posts/testing/" ><link rel="next" href="https://blog.dawnofthe.dad/posts/faster-search/" >
 <link rel="stylesheet" href="/css/main.min.css"><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context": "https://schema.org","@type": "BlogPosting",
         "headline": "Building the Crossword Builder",
         "inLanguage": "en",
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "http://localhost:1313/posts/building-the-crossword/"
-        },"image": ["http://localhost:1313/xword.png"],"genre": "posts","keywords":["Backend","Frontend","Visualization"],"wordcount":  2748 ,
-        "url": "http://localhost:1313/posts/building-the-crossword/","datePublished": "2024-04-08T20:42:30-07:00","dateModified": "2024-04-08T20:42:30-07:00","publisher": {
+            "@id": "https://blog.dawnofthe.dad/posts/building-the-crossword/"
+        },"image": ["https://blog.dawnofthe.dad/xword.png"],"genre": "posts","keywords":["Backend","Frontend","Visualization"],"wordcount":  2748 ,
+        "url": "https://blog.dawnofthe.dad/posts/building-the-crossword/","datePublished": "2024-04-08T20:42:30-07:00","dateModified": "2024-04-08T20:42:30-07:00","publisher": {
             "@type": "Organization",
             "name": "Andrei"},"author": {
                 "@type": "Person",
@@ -200,7 +200,7 @@
 </nav></div>
             </div><div class="content" id="content" data-pagefind-body><p>My <a href="https://dawnofthe.dad/crossword" target="_blank" rel="noopener noreferrer">crossword builder</a> is essentially composed of two major parts: the frontend and the backend. The frontend is in JavaScript, while the backend is written in Go. In this post I&rsquo;ll talk about how each side works, and how the two communicate with each other.</p>
 <h2 id="overview" class="headerLink">
-    <a href="#overview" class="header-mark"></a>Overview</h2><p>The high level view of the system is fairly straight-forward, with the user interacting with the frontend via the browser, and the frontend, running in the browser, interacting with the backend over a websocket. The overall flow is basically the same as for the <a href="https://dawnofthe.dad/sudoku" target="_blank" rel="noopener noreferrer">sudoku solver</a>, which I have covered in an <a href="http://localhost:1313/posts/visualizing-search/" rel="">earlier post</a>:
+    <a href="#overview" class="header-mark"></a>Overview</h2><p>The high level view of the system is fairly straight-forward, with the user interacting with the frontend via the browser, and the frontend, running in the browser, interacting with the backend over a websocket. The overall flow is basically the same as for the <a href="https://dawnofthe.dad/sudoku" target="_blank" rel="noopener noreferrer">sudoku solver</a>, which I have covered in an <a href="https://blog.dawnofthe.dad/posts/visualizing-search/" rel="">earlier post</a>:
 <pre class="mermaid">
 sequenceDiagram
     participant User
@@ -599,7 +599,7 @@ sequenceDiagram
 <li><code>longer</code> to tell us which dictionary to use, which will inform the variables&rsquo; domains,</li>
 <li><code>state</code> to lock a few of the variables in to the values that the user provided (we won&rsquo;t check if these belong to the dictionary and take them for granted).</li>
 </ul>
-<p>The trickiest bit is making this efficient, because solving a CSP may mean visiting millions of states, and so we need to ensure that constraint evaluation is quick. I&rsquo;ve <a href="http://localhost:1313/posts/all-different-variants/" rel="">written</a> at some length about <strong>all-different constraints</strong> and its different implementations, so here I&rsquo;ll just mention that the <code>Sparse</code> implementation tends to be the best fit for crosswords, because it is fast to evaluate and works well when there are few variables with large domains, which is exactly the case for crossword puzzles. The <strong>overlap constraint</strong> is more interesting here, in that, unlike all-different constraint which is generic, this one is special-purpose. So let&rsquo;s dig into this one.</p>
+<p>The trickiest bit is making this efficient, because solving a CSP may mean visiting millions of states, and so we need to ensure that constraint evaluation is quick. I&rsquo;ve <a href="https://blog.dawnofthe.dad/posts/all-different-variants/" rel="">written</a> at some length about <strong>all-different constraints</strong> and its different implementations, so here I&rsquo;ll just mention that the <code>Sparse</code> implementation tends to be the best fit for crosswords, because it is fast to evaluate and works well when there are few variables with large domains, which is exactly the case for crossword puzzles. The <strong>overlap constraint</strong> is more interesting here, in that, unlike all-different constraint which is generic, this one is special-purpose. So let&rsquo;s dig into this one.</p>
 <h3 id="overlap-constraint" class="headerLink">
     <a href="#overlap-constraint" class="header-mark"></a>Overlap constraint</h3><p>An overlap constraint will apply to a specific overlap between a pair of words, and its structure is basically this:</p>
 <div class="code-block highlight is-open show-line-numbers  tw:group tw:my-2">
@@ -939,7 +939,7 @@ sequenceDiagram
 </div>
 <p>The above is computationally cheap, but uses a bit more bandwidth than a more condensed/compressed solution might. That being said, 15x15=225, so we&rsquo;re looking at only 2.25KB/s, which is small enough not to care.</p>
 <h2 id="summary" class="headerLink">
-    <a href="#summary" class="header-mark"></a>Summary</h2><p>In this post I&rsquo;ve described how I&rsquo;ve bolted together a frontend and a backend to create the crossword builder, along with they requirements and responsibilities that I&rsquo;ve assigned to each, and the basic protocol between the two. I&rsquo;ve spoken at some length about what the frontend is like, and in a bit of detail about how the backend solves these problems by modeling them as CSPs. If you&rsquo;re interested in learning more about the CSP solver itself, check out my other <a href="http://localhost:1313/categories/constructive-search/" rel="">posts on the subject</a>.</p>
+    <a href="#summary" class="header-mark"></a>Summary</h2><p>In this post I&rsquo;ve described how I&rsquo;ve bolted together a frontend and a backend to create the crossword builder, along with they requirements and responsibilities that I&rsquo;ve assigned to each, and the basic protocol between the two. I&rsquo;ve spoken at some length about what the frontend is like, and in a bit of detail about how the backend solves these problems by modeling them as CSPs. If you&rsquo;re interested in learning more about the CSP solver itself, check out my other <a href="https://blog.dawnofthe.dad/categories/constructive-search/" rel="">posts on the subject</a>.</p>
 <p>This post ended up rather long, so I&rsquo;ve left out a few important, but separable things, relating to the backend and keeping it reliable, plus a few tidbits about how the site is deployed. I might write more about those another time, and, if you&rsquo;ve made it this far, thanks for reading!</p>
 <div class="footnotes" role="doc-endnotes">
 <hr>
@@ -974,7 +974,7 @@ sequenceDiagram
 
     <div class="post-nav tw:print:hidden"><a href="/posts/testing/" class="prev" rel="prev" title="Testing"><svg class="icon"
     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M31.7 239l136-136c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9L127.9 256l96.4 96.4c9.4 9.4 9.4 24.6 0 33.9L201.7 409c-9.4 9.4-24.6 9.4-33.9 0l-136-136c-9.5-9.4-9.5-24.6-.1-34z"/></svg>Testing</a>
-            <a href="/posts/what-and-why-before-how/" class="next" rel="next" title="What and Why Before How">What and Why Before How<svg class="icon"
+            <a href="/posts/faster-search/" class="next" rel="next" title="Faster Search: Live Domains as Bitsets">Faster Search: Live Domains as Bitsets<svg class="icon"
     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"/></svg></a></div>
 </div>
 </article></div>
@@ -1022,6 +1022,12 @@ sequenceDiagram
     
       defer
     
+  ></script><script>
+            window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());
+            gtag('config', 'G-WS2FCBYJLF');
+        </script><script
+    src="https://www.googletagmanager.com/gtag/js?id=G-WS2FCBYJLF"
+    async
   ></script><script type="speculationrules">
         {
           "prerender": [

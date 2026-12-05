@@ -53,6 +53,42 @@
     var prevBodyStyle = null;
     var mouseDownOutside = false;
 
+    function syncOverlayViewport() {
+      if (!overlay) return;
+      var vv = window.visualViewport;
+      if (vv && vv.height > 0 && vv.width > 0) {
+        overlay.style.top = Math.round(vv.offsetTop) + "px";
+        overlay.style.left = Math.round(vv.offsetLeft) + "px";
+        overlay.style.width = Math.round(vv.width) + "px";
+        overlay.style.height = Math.round(vv.height) + "px";
+        overlay.style.right = "auto";
+        overlay.style.bottom = "auto";
+      } else {
+        overlay.style.top = "0";
+        overlay.style.left = "0";
+        overlay.style.right = "0";
+        overlay.style.bottom = "0";
+        overlay.style.width = "";
+        overlay.style.height = "";
+      }
+    }
+
+    function bindViewportSync() {
+      window.addEventListener("resize", syncOverlayViewport);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncOverlayViewport);
+        window.visualViewport.addEventListener("scroll", syncOverlayViewport);
+      }
+    }
+
+    function unbindViewportSync() {
+      window.removeEventListener("resize", syncOverlayViewport);
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener("resize", syncOverlayViewport);
+        window.visualViewport.removeEventListener("scroll", syncOverlayViewport);
+      }
+    }
+
     function syncToggleButtons(widget, isOpen) {
       var btns = widget.querySelectorAll("[data-lightbox-toggle]");
       for (var i = 0; i < btns.length; i++) {
@@ -113,6 +149,8 @@
       var trigger = lastTrigger;
       var oldBackdrop = backdrop;
       var oldOverlay = overlay;
+
+      unbindViewportSync();
 
       activeWidget = null;
       backdrop = null;
@@ -197,6 +235,10 @@
       widget.classList.add("is-lightbox");
       widget.setAttribute("data-lightbox-open", "true");
       syncToggleButtons(widget, true);
+      syncOverlayViewport();
+      bindViewportSync();
+      overlay.scrollTop = 0;
+      widget.scrollTop = 0;
 
       overlay.addEventListener("mousedown", function (e) {
         mouseDownOutside = !widget.contains(e.target);
@@ -209,6 +251,7 @@
       });
 
       requestAnimationFrame(function () {
+        syncOverlayViewport();
         if (backdrop) backdrop.classList.add("in");
         if (overlay) overlay.classList.add("is-visible");
       });

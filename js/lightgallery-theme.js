@@ -43,8 +43,215 @@
     });
   }
 
+  function initWidgetLightbox() {
+    var activeWidget = null;
+    var placeholder = null;
+    var backdrop = null;
+    var overlay = null;
+    var lastTrigger = null;
+    var savedScrollY = 0;
+    var prevBodyStyle = null;
+    var mouseDownOutside = false;
+
+    function syncToggleButtons(widget, isOpen) {
+      var btns = widget.querySelectorAll("[data-lightbox-toggle]");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute("aria-expanded", isOpen ? "true" : "false");
+        btns[i].setAttribute("aria-label", isOpen ? "Zoom out" : "Zoom in");
+        btns[i].setAttribute("title", isOpen ? "Zoom out (Esc)" : "Zoom in");
+      }
+    }
+
+    function lockDocumentScroll() {
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
+      var scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      prevBodyStyle = {
+        position: document.body.style.position,
+        top: document.body.style.top,
+        left: document.body.style.left,
+        right: document.body.style.right,
+        width: document.body.style.width,
+        paddingRight: document.body.style.paddingRight
+      };
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = scrollbarWidth + "px";
+      }
+      document.documentElement.classList.add("lg-widget-open");
+      document.body.classList.add("lg-widget-open");
+      document.body.style.position = "fixed";
+      document.body.style.top = -savedScrollY + "px";
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+    }
+
+    function unlockDocumentScroll() {
+      var htmlEl = document.documentElement;
+      var prevScrollBehavior = htmlEl.style.scrollBehavior;
+      htmlEl.style.scrollBehavior = "auto";
+
+      htmlEl.classList.remove("lg-widget-open");
+      document.body.classList.remove("lg-widget-open");
+      if (prevBodyStyle) {
+        document.body.style.position = prevBodyStyle.position;
+        document.body.style.top = prevBodyStyle.top;
+        document.body.style.left = prevBodyStyle.left;
+        document.body.style.right = prevBodyStyle.right;
+        document.body.style.width = prevBodyStyle.width;
+        document.body.style.paddingRight = prevBodyStyle.paddingRight;
+        prevBodyStyle = null;
+      }
+      window.scrollTo(0, savedScrollY);
+      requestAnimationFrame(function () {
+        htmlEl.style.scrollBehavior = prevScrollBehavior;
+      });
+    }
+
+    function closeWidgetLightbox() {
+      if (!activeWidget) return;
+      var widget = activeWidget;
+      var trigger = lastTrigger;
+      var oldBackdrop = backdrop;
+      var oldOverlay = overlay;
+
+      activeWidget = null;
+      backdrop = null;
+      overlay = null;
+      lastTrigger = null;
+
+      widget.classList.remove("is-lightbox");
+      widget.removeAttribute("data-lightbox-open");
+      syncToggleButtons(widget, false);
+
+      if (placeholder && placeholder.parentNode) {
+        placeholder.parentNode.insertBefore(widget, placeholder);
+        placeholder.parentNode.removeChild(placeholder);
+      }
+      placeholder = null;
+
+      unlockDocumentScroll();
+
+      if (oldBackdrop) oldBackdrop.classList.remove("in");
+      if (oldOverlay) oldOverlay.classList.remove("is-visible");
+      setTimeout(function () {
+        if (oldBackdrop && oldBackdrop.parentNode) {
+          oldBackdrop.parentNode.removeChild(oldBackdrop);
+        }
+        if (oldOverlay && oldOverlay.parentNode) {
+          oldOverlay.parentNode.removeChild(oldOverlay);
+        }
+      }, 180);
+
+      if (trigger && typeof trigger.focus === "function") {
+        try {
+          trigger.focus({ preventScroll: true });
+        } catch (err) {
+          trigger.focus();
+        }
+      }
+    }
+
+    function openWidgetLightbox(widget, trigger) {
+      if (!widget || document.body.classList.contains("lg-on")) return;
+      if (activeWidget === widget) {
+        closeWidgetLightbox();
+        return;
+      }
+      if (activeWidget) closeWidgetLightbox();
+
+      var rect = widget.getBoundingClientRect();
+      var computed = window.getComputedStyle(widget);
+      placeholder = document.createElement("div");
+      placeholder.className = "lg-widget-placeholder";
+      placeholder.setAttribute("aria-hidden", "true");
+      placeholder.style.height = rect.height + "px";
+      placeholder.style.marginTop = computed.marginTop;
+      placeholder.style.marginBottom = computed.marginBottom;
+      widget.parentNode.insertBefore(placeholder, widget);
+
+      lockDocumentScroll();
+
+      backdrop = document.createElement("div");
+      backdrop.className = "lg-backdrop lg-widget-backdrop";
+      backdrop.addEventListener("touchmove", function (e) {
+        e.preventDefault();
+      }, { passive: false });
+
+      overlay = document.createElement("div");
+      overlay.className = "lg-widget-overlay";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      var label = widget.getAttribute("aria-label");
+      if (label) overlay.setAttribute("aria-label", label);
+
+      var stage = document.createElement("div");
+      stage.className = "lg-widget-stage";
+      overlay.appendChild(stage);
+
+      document.body.appendChild(backdrop);
+      document.body.appendChild(overlay);
+      stage.appendChild(widget);
+
+      activeWidget = widget;
+      lastTrigger = trigger || null;
+      widget.classList.add("is-lightbox");
+      widget.setAttribute("data-lightbox-open", "true");
+      syncToggleButtons(widget, true);
+
+      overlay.addEventListener("mousedown", function (e) {
+        mouseDownOutside = !widget.contains(e.target);
+      });
+      overlay.addEventListener("click", function (e) {
+        if (mouseDownOutside && !widget.contains(e.target)) {
+          closeWidgetLightbox();
+        }
+        mouseDownOutside = false;
+      });
+
+      requestAnimationFrame(function () {
+        if (backdrop) backdrop.classList.add("in");
+        if (overlay) overlay.classList.add("is-visible");
+      });
+
+      if (typeof widget.focus === "function") {
+        try {
+          widget.focus({ preventScroll: true });
+        } catch (err) {
+          widget.focus();
+        }
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest && e.target.closest("[data-lightbox-toggle]");
+      if (!btn) return;
+      var widget = btn.closest("[data-lightbox-widget], .stp-deck");
+      if (!widget) return;
+      e.preventDefault();
+      if (activeWidget === widget) {
+        closeWidgetLightbox();
+      } else {
+        openWidgetLightbox(widget, btn);
+      }
+    });
+
+    window.addEventListener("keydown", function (e) {
+      if (!activeWidget) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeWidgetLightbox();
+      } else if (
+        (e.key === "ArrowLeft" || e.key === "ArrowRight") &&
+        !activeWidget.contains(e.target)
+      ) {
+        activeWidget.dispatchEvent(new KeyboardEvent("keydown", { key: e.key }));
+      }
+    });
+  }
+
   syncLightGalleryTheme();
   initScalableSvgHook();
+  initWidgetLightbox();
 
   if (window.switchThemeEventSet) {
     window.switchThemeEventSet.add(syncLightGalleryTheme);

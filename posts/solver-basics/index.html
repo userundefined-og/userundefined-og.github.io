@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noodp" /><title>Solver basics - Blog of the Dad</title><meta name="Description" content="Solving N-queens and NP-complete problems with constructive search"><meta property="og:url" content="https://blog.dawnofthe.dad/posts/solver-basics/">
+    <meta name="robots" content="noodp" /><title>Solver basics - Blog of the Dad</title><meta name="Description" content="Solving N-queens and NP-complete problems with constructive search"><meta property="og:url" content="http://localhost:1313/posts/solver-basics/">
 	<meta property="og:site_name" content="Blog of the Dad">
 	<meta property="og:title" content="Solver basics">
 	<meta property="og:description" content="Solving N-queens and NP-complete problems with constructive search">
@@ -25,15 +25,15 @@
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-<link rel="canonical" href="https://blog.dawnofthe.dad/posts/solver-basics/" ><link rel="prev" href="https://blog.dawnofthe.dad/posts/solver-intro/" ><link rel="next" href="https://blog.dawnofthe.dad/posts/search-algo-in-go/" >
+<link rel="canonical" href="http://localhost:1313/posts/solver-basics/" ><link rel="prev" href="http://localhost:1313/posts/solver-intro/" ><link rel="next" href="http://localhost:1313/posts/search-algo-in-go/" >
 <link rel="stylesheet" href="/css/main.min.css"><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context": "https://schema.org","@type": "BlogPosting",
         "headline": "Solver basics",
         "inLanguage": "en",
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https://blog.dawnofthe.dad/posts/solver-basics/"
-        },"image": ["https://blog.dawnofthe.dad/thinking.png"],"genre": "posts","keywords":["Backtracking"],"wordcount":  1371 ,
-        "url": "https://blog.dawnofthe.dad/posts/solver-basics/","datePublished": "2023-09-02T12:49:25-07:00","dateModified": "2023-09-02T12:49:25-07:00","publisher": {
+            "@id": "http://localhost:1313/posts/solver-basics/"
+        },"image": ["http://localhost:1313/thinking.png"],"genre": "posts","keywords":["Backtracking"],"wordcount":  1371 ,
+        "url": "http://localhost:1313/posts/solver-basics/","datePublished": "2023-09-02T12:49:25-07:00","dateModified": "2023-09-02T12:49:25-07:00","publisher": {
             "@type": "Organization",
             "name": "Andrei"},"author": {
                 "@type": "Person",
@@ -175,7 +175,7 @@
     <li><a href="#summary">Summary</a></li>
   </ul>
 </nav></div>
-            </div><div class="content" id="content" data-pagefind-body><p>In the <a href="https://blog.dawnofthe.dad/posts/solver-intro/" rel="">previous post</a> I&rsquo;ve given a quick overview of what the solver is about, and in this post I&rsquo;ll dive a little bit deeper into the subject, using N-queens with just 4 queens as an example problem. More specifically, I&rsquo;ll fully specify the problem by defining the variables and constraints, and then walk through what a simple search would do, ultimately finding a solution.</p>
+            </div><div class="content" id="content" data-pagefind-body><p>In the <a href="http://localhost:1313/posts/solver-intro/" rel="">previous post</a> I&rsquo;ve given a quick overview of what the solver is about, and in this post I&rsquo;ll dive a little bit deeper into the subject, using N-queens with just 4 queens as an example problem. More specifically, I&rsquo;ll fully specify the problem by defining the variables and constraints, and then walk through what a simple search would do, ultimately finding a solution.</p>
 <h2 id="closer-look-at-n-queens-problem" class="headerLink">
     <a href="#closer-look-at-n-queens-problem" class="header-mark"></a>Closer look at N-queens problem</h2><p>To recap the previous post, the goal of solving the N-queens problem is to find a way to place N queens on an NxN chessboard in a way that the queens are not attacking each other. I also mentioned that a common way of modeling this problem is by having over variable per queen, where variable M represents the queen in column M, and this model choice effectively ensures that no pair of queens share the same column. One thing I omitted earlier is that each variable is also associated with its <em>domain</em>, which is basically the set of values that could be assigned to the variable. For N-queens the domain of all variables is {1, &hellip;, N}. A value from this domain simply represents the row, from 1 to N, that a particular queen is assigned to.</p>
 <p>Constraints for N-queens get a little bit more interesting: by the definition of variables we know that no pair of queens will attack each other vertically, since they cannot share the same column, but we still need to make sure they will not attack each other horizontally and diagonally.</p>
@@ -298,12 +298,6 @@
     
       defer
     
-  ></script><script>
-            window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());
-            gtag('config', 'G-WS2FCBYJLF');
-        </script><script
-    src="https://www.googletagmanager.com/gtag/js?id=G-WS2FCBYJLF"
-    async
   ></script><script type="speculationrules">
         {
           "prerender": [

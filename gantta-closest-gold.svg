@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 316" width="780" height="316" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="776" height="312" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="22" y="28" font-size="15" font-weight="700" fill="#0f172a">Closest-Gold planner for Mrs. Claus &amp; Ganttalf</text>
+  <text x="22" y="47" font-size="12" fill="#64748b">Finds the Gold schedule closest to the player's board, then emits legal single-task moves</text>
+
+  <!-- Stage 1: Player Board -->
+  <rect x="22" y="70" width="206" height="202" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="36" y="92" font-size="12" font-weight="700" fill="#0f172a">1. Player's current board</text>
+  <text x="36" y="111" font-size="10.5" fill="#334155">Partial or overtime queues,</text>
+  <text x="36" y="126" font-size="10.5" fill="#334155">plus locked opening anchors</text>
+
+  <rect x="36" y="140" width="178" height="58" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="46" y="158" font-size="10" font-weight="700" fill="#1d4ed8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">preferred elf   = curElf</text>
+  <text x="46" y="174" font-size="10" font-weight="700" fill="#1d4ed8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">preferred start = curTick</text>
+  <text x="46" y="190" font-size="9.5" fill="#64748b">Tries player's choices first</text>
+
+  <text x="36" y="220" font-size="10.5" fill="#64748b">Edit distance penalizes</text>
+  <text x="36" y="235" font-size="10.5" fill="#64748b">changing an elf heavily and</text>
+  <text x="36" y="250" font-size="10.5" fill="#64748b">start shifts lightly</text>
+
+  <line x1="228" y1="171" x2="256" y2="171" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrowGray)"/>
+
+  <!-- Stage 2: Two-Pass Closest Gold Search -->
+  <rect x="260" y="70" width="248" height="92" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.4"/>
+  <text x="274" y="91" font-size="11.5" font-weight="700" fill="#15803d">2a. Fast path: 0 elf changes</text>
+  <text x="274" y="109" font-size="10" fill="#334155">Locks placed tasks to their current elves;</text>
+  <text x="274" y="124" font-size="10" fill="#334155">reorders lanes &amp; places backlog (<tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">120ms</tspan>).</text>
+  <text x="274" y="144" font-size="10" font-weight="600" fill="#14532d">Hit -&gt; keeps 100% of player elf picks!</text>
+
+  <line x1="384" y1="162" x2="384" y2="178" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+
+  <rect x="260" y="180" width="248" height="92" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="274" y="201" font-size="11.5" font-weight="700" fill="#1d4ed8">2b. Fallback: min-edit search</text>
+  <text x="274" y="219" font-size="10" fill="#334155">Branch-and-bound over Gold schedules,</text>
+  <text x="274" y="234" font-size="10" fill="#334155">pruning branches above best edit cost.</text>
+  <text x="274" y="254" font-size="10" font-weight="600" fill="#64748b">Deterministic tie-break prevents loops</text>
+
+  <line x1="508" y1="171" x2="536" y2="171" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrowGray)"/>
+
+  <!-- Stage 3: Mrs. Claus vs Ganttalf Output -->
+  <rect x="540" y="70" width="218" height="92" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="554" y="91" font-size="11.5" font-weight="700" fill="#92400e">3a. Mrs. Claus (single nudge)</text>
+  <text x="554" y="109" font-size="10" fill="#334155">Probes CSP for a <tspan font-weight="700">forced</tspan> backlog</text>
+  <text x="554" y="124" font-size="10" fill="#334155">elf first; otherwise highlights step 1</text>
+  <text x="554" y="144" font-size="10" font-weight="600" fill="#78350f">Draws target slot + dashed arrow</text>
+
+  <rect x="540" y="180" width="218" height="92" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="554" y="201" font-size="11.5" font-weight="700" fill="#1d4ed8">3b. Ganttalf (full walkthrough)</text>
+  <text x="554" y="219" font-size="10" fill="#334155">Places prerequisites before later</text>
+  <text x="554" y="234" font-size="10" fill="#334155">steps; parks only to break cycles.</text>
+  <text x="554" y="254" font-size="10" font-weight="600" fill="#64748b">Every intermediate step verified</text>
+
+  <text x="390" y="297" font-size="11.5" fill="#64748b" text-anchor="middle">
+    Repeatedly applying Mrs. Claus's suggested move steps steadily to Gold without undoing prior moves
+  </text>
+</svg>

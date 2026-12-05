@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <pattern id="dotGrid" x="4" y="4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#e2e8f0"/>
+    </pattern>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="476" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="16" y="16" width="928" height="448" fill="url(#dotGrid)"/>
+
+  <text x="54" y="62" font-size="23" font-weight="700" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">elf[task] + uint64(startMask) &lt;= deadline</text>
+  <text x="54" y="92" font-size="14.5" fill="#64748b">Ordered toy steps, elf specialties (-0.5h), drying time, and cocoa breaks fit inside 64-bit masks.</text>
+  <text x="54" y="114" font-size="14.5" fill="#64748b">Binary search proves Gold, while min-edit branch-and-bound powers Mrs. Claus and Ganttalf.</text>
+
+  <!-- Left Mini Gantt Card -->
+  <rect x="54" y="142" width="444" height="304" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Gold & Silver Flags -->
+  <rect x="385" y="156" width="38" height="19" rx="9.5" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="404" y="169" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">Gold</text>
+  <rect x="425" y="156" width="40" height="19" rx="9.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="445" y="169" font-size="10" font-weight="700" fill="#991b1b" text-anchor="middle">Silver</text>
+
+  <text x="138" y="191" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">0h</text><text x="176" y="191" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">0.5</text><line x1="176" y1="198" x2="176" y2="406" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/><text x="214" y="191" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1h</text><line x1="214" y1="198" x2="214" y2="406" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/><text x="252" y="191" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1.5</text><line x1="252" y1="198" x2="252" y2="406" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/><text x="290" y="191" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">2h</text><line x1="290" y1="198" x2="290" y2="406" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/><text x="328" y="191" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">2.5</text><line x1="328" y1="198" x2="328" y2="406" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/><text x="366" y="191" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">3h</text><line x1="366" y1="198" x2="366" y2="406" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/><text x="404" y="191" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">3.5h</text><text x="442" y="191" font-size="10" font-weight="700" fill="#991b1b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">4h</text>
+
+  <!-- Elf Lanes -->
+  <rect x="68" y="204" width="414" height="54" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="78" y="227" font-size="12" font-weight="700" fill="#0f172a">Pip</text>
+  <text x="78" y="243" font-size="9.5" font-weight="600" fill="#64748b">carve* · paint</text>
+  <line x1="138" y1="204" x2="138" y2="258" stroke="#cbd5e1" stroke-width="1"/>
+
+  <rect x="68" y="276" width="414" height="54" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="78" y="299" font-size="12" font-weight="700" fill="#0f172a">Tinsel</text>
+  <text x="78" y="315" font-size="9.5" font-weight="600" fill="#64748b">paint* · wrap</text>
+  <line x1="138" y1="276" x2="138" y2="330" stroke="#cbd5e1" stroke-width="1"/>
+
+  <rect x="68" y="348" width="414" height="54" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="78" y="371" font-size="12" font-weight="700" fill="#0f172a">Bramble</text>
+  <text x="78" y="387" font-size="9.5" font-weight="600" fill="#64748b">wrap* · carve</text>
+  <line x1="138" y1="348" x2="138" y2="402" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Vertical Gold & Silver Guide Lines -->
+  <line x1="404" y1="198" x2="404" y2="408" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <line x1="442" y1="198" x2="442" y2="408" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 4"/>
+
+  <!-- Pip Blocks: train carve [0..2] (locked, spec), cocoa [2..3], sled carve [3..5] -->
+  <rect x="140" y="211" width="72" height="40" rx="6" fill="#c94848"/>
+  <text x="176" y="228" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">train carve</text>
+  <text x="176" y="242" font-size="9" font-weight="600" fill="#fde68a" text-anchor="middle">locked · 1h*</text>
+
+  <rect x="216" y="211" width="34" height="40" rx="5" fill="#f5ebe0" stroke="#b08968" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="233" y="235" font-size="9.5" font-weight="700" fill="#6f462c" text-anchor="middle">cocoa</text>
+
+  <rect x="254" y="211" width="72" height="40" rx="6" fill="#2f855a"/>
+  <text x="290" y="228" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">sled carve</text>
+  <text x="290" y="242" font-size="9" font-weight="600" fill="#dcfce7" text-anchor="middle">1h* (-0.5h)</text>
+
+  <!-- Tinsel Blocks: prep [0..1], train paint [2..4] + dry [4..5], sled paint [5..7] -->
+  <rect x="140" y="283" width="34" height="40" rx="5" fill="#f5ebe0" stroke="#b08968" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="157" y="307" font-size="9.5" font-weight="700" fill="#6f462c" text-anchor="middle">prep</text>
+
+  <rect x="216" y="283" width="72" height="40" rx="6" fill="#c94848"/>
+  <text x="252" y="300" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">train paint</text>
+  <text x="252" y="314" font-size="9" font-weight="600" fill="#fde68a" text-anchor="middle">1h* (-0.5h)</text>
+  <rect x="292" y="306" width="34" height="17" rx="3.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.1"/>
+  <text x="309" y="317" font-size="7" font-weight="700" fill="#991b1b" text-anchor="middle">0.5h dry</text>
+
+  <rect x="330" y="283" width="72" height="40" rx="6" fill="#2f855a"/>
+  <text x="366" y="300" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">sled paint</text>
+  <text x="366" y="314" font-size="9" font-weight="600" fill="#dcfce7" text-anchor="middle">1h* (-0.5h)</text>
+
+  <!-- Bramble Blocks: drum wrap [0..2] (locked), train wrap [5..7] -->
+  <rect x="140" y="355" width="72" height="40" rx="6" fill="#933b5c"/>
+  <text x="176" y="372" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">drum wrap</text>
+  <text x="176" y="386" font-size="9" font-weight="600" fill="#fce7f3" text-anchor="middle">locked · 1h*</text>
+
+  <rect x="330" y="355" width="72" height="40" rx="6" fill="#c94848"/>
+  <text x="366" y="372" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">train wrap</text>
+  <text x="366" y="386" font-size="9" font-weight="600" fill="#fde68a" text-anchor="middle">1h* -&gt; Gold!</text>
+
+  <!-- Dependency Chain Arrows on Train -->
+  <path d="M 212 231 C 226 231, 202 298, 216 298" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+  <path d="M 326 319 C 338 319, 318 375, 330 375" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+
+  <text x="276" y="431" font-size="11.5" font-weight="600" fill="#64748b" text-anchor="middle">The train chain (carve -&gt; paint + 0.5h dry -&gt; wrap) hits Gold at 3.5h</text>
+
+  <!-- Connector Arrow -->
+  <line x1="506" y1="294" x2="542" y2="294" stroke="#d97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+  <!-- Right 3 Summary Pillars -->
+  <rect x="554" y="146" width="352" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="572" y="170" font-size="13" font-weight="700" fill="#0f172a">1. 64-bit decision CSP + binary search</text>
+  <text x="572" y="191" font-size="11.5" fill="#334155">Two variables per task: assigned elf and <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">uint64</tspan> start mask.</text>
+  <text x="572" y="209" font-size="11.5" fill="#334155">Binary search between lower bound and greedy upper</text>
+  <text x="572" y="227" font-size="11.5" fill="#334155">bound proves Gold; Silver sits 0.5h later.</text>
+
+  <rect x="554" y="249" width="352" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="572" y="273" font-size="13" font-weight="700" fill="#0f172a">2. Queue-only live left-packing</text>
+  <text x="572" y="294" font-size="11.5" fill="#334155">Players order tasks per elf instead of placing timestamps.</text>
+  <text x="572" y="312" font-size="11.5" fill="#334155">Identical Go &amp; TypeScript packers ripple blocks past</text>
+  <text x="572" y="330" font-size="11.5" fill="#334155">toy steps, drying gaps, and cocoa breaks in real time.</text>
+
+  <rect x="554" y="352" width="352" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="572" y="376" font-size="13" font-weight="700" fill="#0f172a">3. Closest-Gold hints &amp; walkthroughs</text>
+  <text x="572" y="397" font-size="11.5" fill="#334155">Min-edit branch-and-bound preserves player placements.</text>
+  <text x="572" y="415" font-size="11.5" fill="#334155">Mrs. Claus spots forced elves; Ganttalf animates a</text>
+  <text x="572" y="433" font-size="11.5" fill="#334155">cycle-free path from your current queues to Gold.</text>
+</svg>

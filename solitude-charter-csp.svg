@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="shadeRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="stepDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="778" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+
+  <!-- Left: Hex Micro-Climate Collision (terrain + semantic conflict red only) -->
+  <text x="26" y="30" font-size="13.5" font-weight="700" fill="#0f172a">Cross-tile shade collision</text>
+  <text x="26" y="48" font-size="11" fill="#334155">NE windbreak sapling sits south of the watered garden</text>
+
+  <!-- NW Pine -->
+  <polygon points="135,175.4 119.5,202.3 88.5,202.3 73,175.4 88.5,148.6 119.5,148.6" fill="#c7df83" stroke="#84a644" stroke-width="1.3"/>
+  <g transform="translate(104.0,171.0) scale(0.9)">
+    <rect x="-1.6" y="3" width="3.2" height="5" rx="0.8" fill="#8b5a2b"/>
+    <polygon points="0,-9 -8,3 8,3" fill="#2f6839"/>
+    <polygon points="0,-12.5 -6,-1.5 6,-1.5" fill="#498b4c"/>
+  </g>
+  <text x="104" y="194" font-size="8.8" font-weight="700" fill="#0f172a" text-anchor="middle">NW pine</text>
+
+  <!-- N Pine -->
+  <polygon points="183,147.7 167.5,174.6 136.5,174.6 121,147.7 136.5,120.9 167.5,120.9" fill="#c7df83" stroke="#84a644" stroke-width="1.3"/>
+  <g transform="translate(152.0,143.0) scale(0.9)">
+    <rect x="-1.6" y="3" width="3.2" height="5" rx="0.8" fill="#8b5a2b"/>
+    <polygon points="0,-9 -8,3 8,3" fill="#2f6839"/>
+    <polygon points="0,-12.5 -6,-1.5 6,-1.5" fill="#498b4c"/>
+  </g>
+  <text x="152" y="166" font-size="8.8" font-weight="700" fill="#0f172a" text-anchor="middle">N pine</text>
+
+  <!-- Cabin -->
+  <polygon points="183,203.1 167.5,230.0 136.5,230.0 121,203.1 136.5,176.3 167.5,176.3" fill="#c7df83" stroke="#2563eb" stroke-width="2"/>
+  <g transform="translate(152.0,200.0) scale(0.95)">
+    <rect x="-8.5" y="-2" width="17" height="10" rx="1.4" fill="#8b5a2b" stroke="#1e293b" stroke-width="0.9"/>
+    <polygon points="-10,-2 0,-10.5 10,-2" fill="#b4532a" stroke="#1e293b" stroke-width="0.9"/>
+    <rect x="-2.2" y="2.2" width="4.4" height="5.8" rx="0.8" fill="#fef3c7"/>
+  </g>
+  <text x="152" y="221" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle">cabin</text>
+
+  <!-- S Doorway -->
+  <polygon points="183,258.6 167.5,285.4 136.5,285.4 121,258.6 136.5,231.7 167.5,231.7" fill="#f8fafc" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 2"/>
+  <text x="152" y="256" font-size="8.8" font-weight="700" fill="#15803d" text-anchor="middle">doorway</text>
+  <text x="152" y="268" font-size="8.4" fill="#334155" text-anchor="middle">edge 3</text>
+
+  <!-- River -->
+  <polygon points="279,147.7 263.5,174.6 232.5,174.6 217,147.7 232.5,120.9 263.5,120.9" fill="#c7df83" stroke="#84a644" stroke-width="1.3"/>
+  <line x1="240" y1="122" x2="240" y2="173" stroke="#0284c7" stroke-width="5.5" stroke-linecap="round"/>
+  <text x="258" y="151" font-size="8.8" font-weight="700" fill="#0f172a" text-anchor="middle">river</text>
+
+  <!-- Garden -->
+  <polygon points="231,120 215.5,146.9 184.5,146.9 169,120 184.5,93.1 215.5,93.1" fill="#f5dfa9" stroke="#cfa863" stroke-width="1.5"/>
+  <text x="200" y="118" font-size="9.2" font-weight="700" fill="#0f172a" text-anchor="middle">garden</text>
+  <text x="200" y="130" font-size="8.5" fill="#334155" text-anchor="middle">watered</text>
+
+  <!-- NE Sapling Conflict -->
+  <polygon points="231,175.4 215.5,202.3 184.5,202.3 169,175.4 184.5,148.6 215.5,148.6" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2"/>
+  <text x="200" y="173" font-size="8.6" font-weight="700" fill="#991b1b" text-anchor="middle">sapling</text>
+  <text x="200" y="185" font-size="8.2" font-weight="600" fill="#991b1b" text-anchor="middle">shades gdn</text>
+  <line x1="200" y1="160" x2="200" y2="139" stroke="#dc2626" stroke-width="2" marker-end="url(#shadeRed)"/>
+
+  <line x1="364" y1="22" x2="364" y2="308" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Right: Clean Monochrome Progressive Relaxation Ladder -->
+  <text x="388" y="30" font-size="13.5" font-weight="700" fill="#0f172a">6-building live Charter hint search</text>
+  <text x="388" y="48" font-size="11" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">cabin, dock/bridge, vane, garden1, garden2, pond</text>
+
+  <rect x="388" y="66" width="366" height="48" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="402" y="85" font-size="11" font-weight="700" fill="#0f172a">Pass 1 · Open meadows &amp; existing shelter</text>
+  <text x="402" y="102" font-size="10.2" fill="#334155">Uses only open grass/clover and natural pine or mountain windbreaks</text>
+
+  <line x1="571" y1="114" x2="571" y2="128" stroke="#64748b" stroke-width="1.3" marker-end="url(#stepDown)"/>
+
+  <rect x="388" y="130" width="366" height="48" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="402" y="149" font-size="11" font-weight="700" fill="#0f172a">Pass 2 · Allow brush clearing &amp; pine saplings</text>
+  <text x="402" y="166" font-size="10.2" fill="#334155">Minimizes wood + clearing + road tiles; prunes garden-shading saplings</text>
+
+  <line x1="571" y1="178" x2="571" y2="192" stroke="#64748b" stroke-width="1.3" marker-end="url(#stepDown)"/>
+
+  <rect x="388" y="194" width="366" height="48" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="402" y="213" font-size="11" font-weight="700" fill="#0f172a">Pass 3 · Flag blocking build or shade tree to remodel</text>
+  <text x="402" y="230" font-size="10.2" fill="#334155">Finds single-tile fixes when an earlier build boxed off a valid layout</text>
+
+  <line x1="571" y1="242" x2="571" y2="256" stroke="#64748b" stroke-width="1.3" marker-end="url(#stepDown)"/>
+
+  <rect x="388" y="258" width="366" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="402" y="277" font-size="11" font-weight="700" fill="#2563eb">Mist fallback · non-spoilery frontier explore pins</text>
+  <text x="402" y="294" font-size="10.2" fill="#334155">Reads revealed border edges to point inland toward woods/peaks or coast</text>
+</svg>

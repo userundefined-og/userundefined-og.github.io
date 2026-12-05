@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="pinGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="446" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="44" y="46" font-size="21" font-weight="700" fill="#0f172a">December 3 Medium: 28-day score trajectories</text>
+  <text x="44" y="70" font-size="13.5" fill="#334155">Conserving 3 starting logs to bridge the river on Day 4 turns a 1,838 road-blocked stall into a 2,631 (12/12) clear</text>
+
+  <rect x="76" y="128" width="650" height="270" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="76.0" y="128" width="156.5" height="270" fill="#f8fafc"/>
+      <text x="154.2" y="420" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.04em">SPRING (D1-7)</text>
+<rect x="232.5" y="128" width="168.5" height="270" fill="#ffffff"/>
+      <text x="316.7" y="420" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.04em">SUMMER (D8-14)</text>
+<rect x="401.0" y="128" width="168.5" height="270" fill="#f8fafc"/>
+      <text x="485.3" y="420" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.04em">AUTUMN (D15-21)</text>
+<rect x="569.5" y="128" width="156.5" height="270" fill="#ffffff"/>
+      <text x="647.8" y="420" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.04em">WINTER (D22-28)</text>
+
+  
+    <line x1="76" y1="398.0" x2="726" y2="398.0" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="66" y="402.0" font-size="11" fill="#64748b" text-anchor="end">0</text>
+  
+    <line x1="76" y1="304.9" x2="726" y2="304.9" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="66" y="308.9" font-size="11" fill="#64748b" text-anchor="end">1k</text>
+  
+    <line x1="76" y1="211.8" x2="726" y2="211.8" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="66" y="215.8" font-size="11" fill="#64748b" text-anchor="end">2k</text>
+  
+    <line x1="76" y1="165.2" x2="726" y2="165.2" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="66" y="169.2" font-size="11" fill="#64748b" text-anchor="end">2.5k</text>
+  
+  <line x1="232.5" y1="128" x2="232.5" y2="398" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="401.0" y1="128" x2="401.0" y2="398" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="569.5" y1="128" x2="569.5" y2="398" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- Human reference line -->
+  <line x1="76" y1="165.6" x2="726" y2="165.6" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6 4"/>
+
+  <!-- Curves -->
+  <polyline fill="none" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="6 4" points="76.0,380.8 100.1,372.9 124.1,371.0 148.2,369.9 172.3,362.7 196.4,349.7 220.4,331.8 244.5,307.1 268.6,307.4 292.7,298.0 316.7,278.7 340.8,275.8 364.9,273.1 389.0,266.7 413.0,262.3 437.1,258.2 461.2,256.0 485.3,248.8 509.3,249.6 533.4,251.5 557.5,245.2 581.6,242.9 605.6,239.6 629.7,237.3 653.8,236.4 677.9,233.1 701.9,227.5 726.0,226.9"/>
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.3" points="76.0,392.4 100.1,390.2 124.1,391.9 148.2,373.2 172.3,357.9 196.4,355.2 220.4,348.4 244.5,348.3 268.6,352.8 292.7,347.2 316.7,330.8 340.8,286.4 364.9,260.2 389.0,251.4 413.0,243.6 437.1,238.1 461.2,228.2 485.3,225.7 509.3,224.1 533.4,231.8 557.5,225.1 581.6,221.2 605.6,217.2 629.7,207.6 653.8,204.3 677.9,200.2 701.9,196.8 726.0,180.4"/>
+  <polyline fill="none" stroke="#16a34a" stroke-width="3" points="76.0,379.8 100.1,377.3 124.1,366.6 148.2,351.5 172.3,347.3 196.4,324.4 220.4,317.2 244.5,296.8 268.6,290.8 292.7,293.2 316.7,283.4 340.8,278.5 364.9,271.1 389.0,264.8 413.0,259.4 437.1,223.2 461.2,219.1 485.3,224.7 509.3,213.7 533.4,203.8 557.5,205.4 581.6,202.9 605.6,199.1 629.7,194.0 653.8,190.3 677.9,189.8 701.9,159.1 726.0,153.0"/>
+
+  <!-- Milestone callouts on Updated Oracle (v3) -->
+  <circle cx="148.2" cy="351.5" r="4.2" fill="#16a34a"/>
+  <line x1="148.2" y1="309.5" x2="148.2" y2="344.5" stroke="#16a34a" stroke-width="1.3" marker-end="url(#pinGreen)"/>
+  <rect x="92.2" y="285.5" width="138" height="22" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="161.2" y="300.5" font-size="10.5" font-weight="700" fill="#15803d" text-anchor="middle">D4: saves 3 wood -&gt; bridge</text>
+
+  <circle cx="244.5" cy="296.8" r="4.2" fill="#16a34a"/>
+  <line x1="244.5" y1="258.8" x2="244.5" y2="289.8" stroke="#16a34a" stroke-width="1.3" marker-end="url(#pinGreen)"/>
+  <rect x="180.5" y="234.8" width="144" height="22" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="252.5" y="249.8" font-size="10.5" font-weight="700" fill="#15803d" text-anchor="middle">D8: 0-AP road crosses river</text>
+
+  <circle cx="437.1" cy="223.2" r="4.4" fill="#16a34a"/>
+  <line x1="437.1" y1="187.2" x2="437.1" y2="216.2" stroke="#16a34a" stroke-width="1.3" marker-end="url(#pinGreen)"/>
+  <rect x="369.1" y="163.2" width="136" height="22" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="437.1" y="178.2" font-size="10.5" font-weight="700" fill="#15803d" text-anchor="middle">D16: 5-wood cabin (12,8)</text>
+
+  <circle cx="701.9" cy="159.1" r="4.2" fill="#16a34a"/>
+  <rect x="567.9" y="127.1" width="136" height="22" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="635.9" y="142.1" font-size="10.5" font-weight="700" fill="#15803d" text-anchor="middle">D27: 12/12 full Charter</text>
+
+  <!-- Direct end-of-line labels on right margin (no legend box needed) -->
+  <circle cx="726" cy="153.0" r="4.5" fill="#16a34a"/>
+  <text x="738" y="138.0" font-size="12" font-weight="700" fill="#15803d">2,631 · Updated Oracle (v3)</text>
+  <text x="738" y="152.0" font-size="10.5" fill="#334155">12/12 Charter · ~2s on VM</text>
+
+  <text x="738" y="170.6" font-size="11.5" font-weight="700" fill="#92400e">2,496 · My run</text>
+
+  <circle cx="726" cy="180.4" r="4" fill="#2563eb"/>
+  <polyline fill="none" stroke="#2563eb" stroke-width="1.2" points="726,180.4 734,195.4"/>
+  <text x="738" y="199.4" font-size="11.5" font-weight="700" fill="#2563eb">2,337 · Old Oracle (inland camp)</text>
+  <text x="738" y="213.4" font-size="10.5" fill="#334155">10/12 (wind vane out of reach)</text>
+
+  <circle cx="726" cy="226.9" r="4" fill="#dc2626"/>
+  <text x="738" y="230.9" font-size="11.5" font-weight="700" fill="#991b1b">1,838 · Old Oracle (beach camp)</text>
+  <text x="738" y="244.9" font-size="10.5" fill="#334155">Bridge road blocked</text>
+</svg>

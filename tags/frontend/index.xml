@@ -1,23 +1,34 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
     <channel>
         <title>Frontend - Tag - Blog of the Dad</title>
-        <link>https://blog.dawnofthe.dad/tags/frontend/</link>
+        <link>http://localhost:1313/tags/frontend/</link>
         <description>Frontend - Tag - Blog of the Dad</description>
-        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Mon, 08 Apr 2024 20:42:30 -0700</lastBuildDate><atom:link href="https://blog.dawnofthe.dad/tags/frontend/" rel="self" type="application/rss+xml" /><item>
+        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Sun, 29 Nov 2026 19:45:00 -0800</lastBuildDate><atom:link href="http://localhost:1313/tags/frontend/" rel="self" type="application/rss+xml" /><item>
+    <title>Building Solitude, Part 2: 2.5D Canvas</title>
+    <link>http://localhost:1313/posts/solitude-diorama-and-ux/</link>
+    <pubDate>Sun, 29 Nov 2026 19:45:00 -0800</pubDate><author>
+        <name>Andrei</name>
+    </author><guid>http://localhost:1313/posts/solitude-diorama-and-ux/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="/solitude-diorama-closeup.jpg" referrerpolicy="no-referrer">
+            </div><p>In <a href="http://localhost:1313/posts/solitude-island-and-charter-solver/" rel="">Part 1</a>, we covered generating daily hex islands and Charter hints in Go for <a href="https://dawnofthe.dad/solitude" target="_blank" rel="noopener noreferrer">Solitude</a>. This second post is about the TypeScript frontend.</p>
+<p>Like my <a href="http://localhost:1313/posts/building-the-crossword/" rel="">Crossword</a>, <a href="http://localhost:1313/posts/anarchy-chess-solver/" rel="">Anarchy Chess</a>, and <a href="http://localhost:1313/posts/codeword-solver/" rel="">Codeword</a> apps, Solitude skips frontend frameworks and draws straight onto an HTML5 <code>&lt;canvas&gt;</code>. Unlike a flat 8x8 chessboard or 13x13 word grid, though, a 28-day island game lives or dies by how good the gameplay looks.</p>
+<p>Anyone who has built a 2.5D game before already knows the tricks below; I hadn&rsquo;t, so I walked straight into every standard trap one by one, so I&rsquo;ll keep this post short.</p>]]></description>
+</item><item>
     <title>Building the Crossword Builder</title>
-    <link>https://blog.dawnofthe.dad/posts/building-the-crossword/</link>
+    <link>http://localhost:1313/posts/building-the-crossword/</link>
     <pubDate>Mon, 08 Apr 2024 20:42:30 -0700</pubDate><author>
         <name>Andrei</name>
-    </author><guid>https://blog.dawnofthe.dad/posts/building-the-crossword/</guid>
+    </author><guid>http://localhost:1313/posts/building-the-crossword/</guid>
     <description><![CDATA[<div class="featured-image">
                 <img src="/xword.png" referrerpolicy="no-referrer">
             </div><p>My <a href="https://dawnofthe.dad/crossword" target="_blank" rel="noopener noreferrer">crossword builder</a> is essentially composed of two major parts: the frontend and the backend. The frontend is in JavaScript, while the backend is written in Go. In this post I&rsquo;ll talk about how each side works, and how the two communicate with each other.</p>]]></description>
 </item><item>
     <title>Visualizing Search</title>
-    <link>https://blog.dawnofthe.dad/posts/visualizing-search/</link>
+    <link>http://localhost:1313/posts/visualizing-search/</link>
     <pubDate>Sat, 09 Sep 2023 12:50:58 -0700</pubDate><author>
         <name>Andrei</name>
-    </author><guid>https://blog.dawnofthe.dad/posts/visualizing-search/</guid>
+    </author><guid>http://localhost:1313/posts/visualizing-search/</guid>
     <description><![CDATA[<div class="featured-image">
                 <img src="/ndoku-in-progress.png" referrerpolicy="no-referrer">
             </div><p>Part of the appeal of building a solver for the fourth time (?!) for me is that it&rsquo;s fun to watch how it solves the problem. While it&rsquo;s possible and quick to hack something up on command line, the results aren&rsquo;t that pretty and can&rsquo;t be easily shared. In this post I&rsquo;ll talk about building a frontend that talks to the backend via websockets and produces an animated visualization of how the search is solving the problem.</p>

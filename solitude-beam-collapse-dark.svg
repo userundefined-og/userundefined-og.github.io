@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="780" height="390" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b949e"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d29922"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f85149"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="776" height="386" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+
+  <text x="22" y="27" font-size="15" font-weight="700" fill="#e6edf3">Why widening the beam beats looking further ahead</text>
+  <text x="22" y="46" font-size="11.5" fill="#8b949e">Near-identical foraging permutations monopolize a narrow frontier, pruning slow structural investments before they pay off</text>
+
+  <!-- Left Panel: Narrow Beam Shore Reorderings -->
+  <rect x="22" y="60" width="326" height="312" rx="8" fill="#21262d" stroke="#30363d" stroke-width="1.4"/>
+  <text x="36" y="80" font-size="12" font-weight="700" fill="#e6edf3">Shore reorderings fill a narrow beam (W = 6)</text>
+  <text x="36" y="96" font-size="9.8" fill="#8b949e">All 6 slots fill with orderings of the same shore haul:</text>
+
+  <!-- Root node -->
+  <rect x="34" y="156" width="34" height="24" rx="5" fill="#13233a" stroke="#388bfd" stroke-width="1.3"/>
+  <text x="51" y="171.5" font-size="9.5" font-weight="700" fill="#79c0ff" text-anchor="middle">D1</text>
+
+  <line x1="68" y1="168" x2="104" y2="117" stroke="#d29922" stroke-width="1.2"/>
+  <rect x="106" y="108" width="224" height="19" rx="4" fill="#2b2111" stroke="#d29922" stroke-width="1"/>
+  <text x="114" y="121" font-size="9" fill="#c9d1d9">berries -> driftwood -> garden</text>
+  <text x="323" y="121" font-size="9" font-weight="700" fill="#f2cc60" text-anchor="end">+142</text>
+  <line x1="68" y1="168" x2="104" y2="141" stroke="#d29922" stroke-width="1.2"/>
+  <rect x="106" y="132" width="224" height="19" rx="4" fill="#2b2111" stroke="#d29922" stroke-width="1"/>
+  <text x="114" y="145" font-size="9" fill="#c9d1d9">driftwood -> berries -> garden</text>
+  <text x="323" y="145" font-size="9" font-weight="700" fill="#f2cc60" text-anchor="end">+140</text>
+  <line x1="68" y1="168" x2="104" y2="165" stroke="#d29922" stroke-width="1.2"/>
+  <rect x="106" y="156" width="224" height="19" rx="4" fill="#2b2111" stroke="#d29922" stroke-width="1"/>
+  <text x="114" y="169" font-size="9" fill="#c9d1d9">berries -> garden -> driftwood</text>
+  <text x="323" y="169" font-size="9" font-weight="700" fill="#f2cc60" text-anchor="end">+139</text>
+  <line x1="68" y1="168" x2="104" y2="189" stroke="#d29922" stroke-width="1.2"/>
+  <rect x="106" y="180" width="224" height="19" rx="4" fill="#2b2111" stroke="#d29922" stroke-width="1"/>
+  <text x="114" y="193" font-size="9" fill="#c9d1d9">berries -> driftwood -> tidepool</text>
+  <text x="323" y="193" font-size="9" font-weight="700" fill="#f2cc60" text-anchor="end">+138</text>
+  <line x1="68" y1="168" x2="104" y2="213" stroke="#d29922" stroke-width="1.2"/>
+  <rect x="106" y="204" width="224" height="19" rx="4" fill="#2b2111" stroke="#d29922" stroke-width="1"/>
+  <text x="114" y="217" font-size="9" fill="#c9d1d9">tidepool -> berries -> garden</text>
+  <text x="323" y="217" font-size="9" font-weight="700" fill="#f2cc60" text-anchor="end">+137</text>
+  <line x1="68" y1="168" x2="104" y2="237" stroke="#d29922" stroke-width="1.2"/>
+  <rect x="106" y="228" width="224" height="19" rx="4" fill="#2b2111" stroke="#d29922" stroke-width="1"/>
+  <text x="114" y="241" font-size="9" fill="#c9d1d9">driftwood -> tidepool -> berries</text>
+  <text x="323" y="241" font-size="9" font-weight="700" fill="#f2cc60" text-anchor="end">+136</text>
+
+  <!-- Pruned structural branch -->
+  <line x1="51" y1="180" x2="51" y2="274" stroke="#f85149" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="51" y1="274" x2="104" y2="274" stroke="#f85149" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <rect x="106" y="261" width="224" height="26" rx="4" fill="#311719" stroke="#f85149" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <text x="113" y="277" font-size="8.6" font-weight="600" fill="#ffa198">walk inland -&gt; clear -&gt; (12,8)</text>
+  <text x="323" y="277" font-size="8.5" font-weight="700" fill="#ffa198" text-anchor="end">+38 · PRUNED</text>
+
+  <!-- Dec 1 Medium example -->
+  <rect x="34" y="298" width="296" height="62" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="44" y="315" font-size="9.8" font-weight="700" fill="#e6edf3">Example on Dec 1 Medium:</text>
+  <text x="44" y="331" font-size="9.3" fill="#c9d1d9">At 3d, W=6, all 6 slots chased shore food into a</text>
+  <text x="44" y="345" font-size="9.3" fill="#c9d1d9">corner -&gt; <tspan font-weight="700" fill="#ffa198">595 pts (3/12)</tspan> vs. <tspan font-weight="700" fill="#56d364">2,850 (12/12)</tspan> at W=48.</text>
+
+  <!-- Right Panel: 7-Island Empirical Sweep -->
+  <rect x="362" y="60" width="396" height="312" rx="8" fill="#21262d" stroke="#30363d" stroke-width="1.4"/>
+
+  <!-- Top subchart: Varying Depth @ W=12 -->
+  <text x="378" y="80" font-size="11.5" font-weight="700" fill="#f2cc60">1. Adding Depth at Fixed Width (W=12, 7-day Med avg)</text>
+  <line x1="434" y1="175.2" x2="732" y2="175.2" stroke="#30363d" stroke-width="1"/>
+  <line x1="434" y1="146.4" x2="732" y2="146.4" stroke="#30363d" stroke-width="1"/>
+  <line x1="434" y1="117.6" x2="732" y2="117.6" stroke="#30363d" stroke-width="1"/>
+  <text x="418" y="178.2" font-size="8.8" fill="#8b949e" text-anchor="end">2.2k</text>
+  <text x="418" y="149.4" font-size="8.8" fill="#8b949e" text-anchor="end">2.5k</text>
+  <text x="418" y="120.6" font-size="8.8" fill="#8b949e" text-anchor="end">2.8k</text>
+
+  <polyline fill="none" stroke="#d29922" stroke-width="2.3" points="434.0,161.7 508.5,154.7 583.0,147.5 657.5,142.9 732.0,145.2"/>
+  <circle cx="434.0" cy="161.7" r="3.5" fill="#d29922"/>
+  <text x="434.0" y="153.7" font-size="9.2" font-weight="700" fill="#f2cc60" text-anchor="middle">2341</text>
+  <text x="434.0" y="196" font-size="9" font-weight="600" fill="#c9d1d9" text-anchor="middle">1d</text>
+  <text x="434.0" y="207" font-size="8.2" fill="#8b949e" text-anchor="middle">0.25s</text>
+  <circle cx="508.5" cy="154.7" r="3.5" fill="#d29922"/>
+  <text x="508.5" y="146.7" font-size="9.2" font-weight="700" fill="#f2cc60" text-anchor="middle">2414</text>
+  <text x="508.5" y="196" font-size="9" font-weight="600" fill="#c9d1d9" text-anchor="middle">2d</text>
+  <text x="508.5" y="207" font-size="8.2" fill="#8b949e" text-anchor="middle">0.56s</text>
+  <circle cx="583.0" cy="147.5" r="3.5" fill="#d29922"/>
+  <text x="583.0" y="139.5" font-size="9.2" font-weight="700" fill="#f2cc60" text-anchor="middle">2489</text>
+  <text x="583.0" y="196" font-size="9" font-weight="600" fill="#c9d1d9" text-anchor="middle">3d</text>
+  <text x="583.0" y="207" font-size="8.2" fill="#8b949e" text-anchor="middle">0.85s</text>
+  <circle cx="657.5" cy="142.9" r="3.5" fill="#d29922"/>
+  <text x="657.5" y="134.9" font-size="9.2" font-weight="700" fill="#f2cc60" text-anchor="middle">2536</text>
+  <text x="657.5" y="196" font-size="9" font-weight="600" fill="#c9d1d9" text-anchor="middle">4d</text>
+  <text x="657.5" y="207" font-size="8.2" fill="#8b949e" text-anchor="middle">1.17s</text>
+  <circle cx="732.0" cy="145.2" r="3.5" fill="#d29922"/>
+  <text x="732.0" y="137.2" font-size="9.2" font-weight="700" fill="#f2cc60" text-anchor="middle">2513</text>
+  <text x="732.0" y="196" font-size="9" font-weight="600" fill="#c9d1d9" text-anchor="middle">5d</text>
+  <text x="732.0" y="207" font-size="8.2" fill="#8b949e" text-anchor="middle">1.36s</text>
+  <text x="742" y="103" font-size="8.8" font-weight="600" fill="#f2cc60" text-anchor="end">Plateaus &amp; dips at 5d (-23 pts)</text>
+
+  <line x1="378" y1="215" x2="742" y2="215" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Bottom subchart: Varying Width @ 3d -->
+  <text x="378" y="232" font-size="11.5" font-weight="700" fill="#7ee787">2. Adding Width at Fixed 3-Day Depth (+591 pts W=6 -&gt; W=192)</text>
+  <line x1="434" y1="320.9" x2="732" y2="320.9" stroke="#30363d" stroke-width="1"/>
+  <line x1="434" y1="290.5" x2="732" y2="290.5" stroke="#30363d" stroke-width="1"/>
+  <line x1="434" y1="260.1" x2="732" y2="260.1" stroke="#30363d" stroke-width="1"/>
+  <text x="418" y="323.9" font-size="8.8" fill="#8b949e" text-anchor="end">2.2k</text>
+  <text x="418" y="293.5" font-size="8.8" fill="#8b949e" text-anchor="end">2.5k</text>
+  <text x="418" y="263.1" font-size="8.8" fill="#8b949e" text-anchor="end">2.8k</text>
+
+  <!-- Live budget highlight pill around W=12 -->
+  <rect x="512.3" y="246" width="42" height="110" rx="5" fill="#13233a" fill-opacity="0.7" stroke="#388bfd" stroke-width="1" stroke-dasharray="3 2"/>
+
+  <polyline fill="none" stroke="#3fb950" stroke-width="2.4" points="434.0,297.6 483.7,317.0 533.3,291.6 583.0,274.3 632.7,260.8 682.3,267.9 732.0,257.1"/>
+  <circle cx="434.0" cy="297.6" r="3.5" fill="#3fb950"/>
+  <text x="434.0" y="291.6" font-size="9" font-weight="700" fill="#7ee787" text-anchor="middle">2430</text>
+  <text x="434.0" y="341" font-size="8.8" font-weight="600" fill="#c9d1d9" text-anchor="middle">W=3</text>
+  <text x="434.0" y="352" font-size="8" fill="#8b949e" text-anchor="middle">0.37s</text>
+  <circle cx="483.7" cy="317.0" r="3.5" fill="#f85149"/>
+  <text x="483.7" y="329.0" font-size="9" font-weight="700" fill="#ffa198" text-anchor="middle">2239</text>
+  <text x="483.7" y="341" font-size="8.8" font-weight="600" fill="#c9d1d9" text-anchor="middle">W=6</text>
+  <text x="483.7" y="352" font-size="8" fill="#8b949e" text-anchor="middle">0.53s</text>
+  <circle cx="533.3" cy="291.6" r="4.5" fill="#58a6ff"/>
+  <text x="533.3" y="285.6" font-size="9" font-weight="700" fill="#79c0ff" text-anchor="middle">2489</text>
+  <text x="533.3" y="341" font-size="8.8" font-weight="700" fill="#79c0ff" text-anchor="middle">W=12*</text>
+  <text x="533.3" y="352" font-size="8" fill="#8b949e" text-anchor="middle">0.85s</text>
+  <circle cx="583.0" cy="274.3" r="3.5" fill="#3fb950"/>
+  <text x="583.0" y="268.3" font-size="9" font-weight="700" fill="#7ee787" text-anchor="middle">2660</text>
+  <text x="583.0" y="341" font-size="8.8" font-weight="600" fill="#c9d1d9" text-anchor="middle">W=24</text>
+  <text x="583.0" y="352" font-size="8" fill="#8b949e" text-anchor="middle">1.24s</text>
+  <circle cx="632.7" cy="260.8" r="3.5" fill="#3fb950"/>
+  <text x="632.7" y="254.8" font-size="9" font-weight="700" fill="#7ee787" text-anchor="middle">2793</text>
+  <text x="632.7" y="341" font-size="8.8" font-weight="600" fill="#c9d1d9" text-anchor="middle">W=48</text>
+  <text x="632.7" y="352" font-size="8" fill="#8b949e" text-anchor="middle">1.86s</text>
+  <circle cx="682.3" cy="267.9" r="3.5" fill="#3fb950"/>
+  <text x="682.3" y="261.9" font-size="9" font-weight="700" fill="#7ee787" text-anchor="middle">2723</text>
+  <text x="682.3" y="341" font-size="8.8" font-weight="600" fill="#c9d1d9" text-anchor="middle">W=96</text>
+  <text x="682.3" y="352" font-size="8" fill="#8b949e" text-anchor="middle">3.0s</text>
+  <circle cx="732.0" cy="257.1" r="3.5" fill="#3fb950"/>
+  <text x="732.0" y="251.1" font-size="9" font-weight="700" fill="#7ee787" text-anchor="middle">2830</text>
+  <text x="732.0" y="341" font-size="8.8" font-weight="600" fill="#c9d1d9" text-anchor="middle">W=192</text>
+  <text x="732.0" y="352" font-size="8" fill="#8b949e" text-anchor="middle">5.5s</text>
+  <text x="560" y="366" font-size="8.6" fill="#8b949e" text-anchor="middle">*Live Oracle: W=12 × 2 lines (~1.6s on VM) · 1d @ W=48 = 2,375 (depth + width both required)</text>
+</svg>

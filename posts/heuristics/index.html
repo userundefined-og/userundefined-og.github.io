@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noodp" /><title>Heuristics - Blog of the Dad</title><meta name="Description" content="Using heuristics to speed up solving of NP-complete CSPs"><meta property="og:url" content="https://blog.dawnofthe.dad/posts/heuristics/">
+    <meta name="robots" content="noodp" /><title>Heuristics - Blog of the Dad</title><meta name="Description" content="Using heuristics to speed up solving of NP-complete CSPs"><meta property="og:url" content="http://localhost:1313/posts/heuristics/">
 	<meta property="og:site_name" content="Blog of the Dad">
 	<meta property="og:title" content="Heuristics">
 	<meta property="og:description" content="Using heuristics to speed up solving of NP-complete CSPs">
@@ -25,15 +25,15 @@
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-<link rel="canonical" href="https://blog.dawnofthe.dad/posts/heuristics/" ><link rel="prev" href="https://blog.dawnofthe.dad/posts/constraint-propagation/" ><link rel="next" href="https://blog.dawnofthe.dad/posts/visualizing-search/" >
+<link rel="canonical" href="http://localhost:1313/posts/heuristics/" ><link rel="prev" href="http://localhost:1313/posts/constraint-propagation/" ><link rel="next" href="http://localhost:1313/posts/visualizing-search/" >
 <link rel="stylesheet" href="/css/main.min.css"><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context": "https://schema.org","@type": "BlogPosting",
         "headline": "Heuristics",
         "inLanguage": "en",
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https://blog.dawnofthe.dad/posts/heuristics/"
+            "@id": "http://localhost:1313/posts/heuristics/"
         },"genre": "posts","keywords":["Algorithms"],"wordcount":  1361 ,
-        "url": "https://blog.dawnofthe.dad/posts/heuristics/","datePublished": "2023-09-07T17:23:19-07:00","dateModified": "2023-09-07T17:23:19-07:00","publisher": {
+        "url": "http://localhost:1313/posts/heuristics/","datePublished": "2023-09-07T17:23:19-07:00","dateModified": "2023-09-07T17:23:19-07:00","publisher": {
             "@type": "Organization",
             "name": "Andrei"},"author": {
                 "@type": "Person",
@@ -172,7 +172,7 @@
             </div><div class="content" id="content" data-pagefind-body><p>Constructive search needs to explore an exponentially large search space. In order to have any hope to find a solution, or prove that none exist, it is crucial that this exploration is done in a smart way. Problems that constructive search is applied to are NP-complete, so we don&rsquo;t have an exact way of making smart decisions about this exploration. Instead, we rely on heuristics to make <em>generally good</em> decisions, that will hopefully help us either find a solution, or prove that one does not exist quickly.</p>
 <p>There are two categories of these heuristics - variable ordering heuristics, and value ordering heuristics. Let&rsquo;s take a closer look at how they work.</p>
 <h2 id="decisions-decisions-" class="headerLink">
-    <a href="#decisions-decisions-" class="header-mark"></a>Decisions, decisions &hellip;</h2><p>You may recall this little bit of code from an <a href="https://blog.dawnofthe.dad/posts/search-algo-in-go/" rel="">earlier post</a> where we covered the search algorithm:</p>
+    <a href="#decisions-decisions-" class="header-mark"></a>Decisions, decisions &hellip;</h2><p>You may recall this little bit of code from an <a href="http://localhost:1313/posts/search-algo-in-go/" rel="">earlier post</a> where we covered the search algorithm:</p>
 <div class="code-block highlight is-open show-line-numbers  tw:group tw:my-2">
   <div class="
     
@@ -264,7 +264,7 @@
       tw:scrollbar-thin
       "><span class="line"><span class="cl"><span class="nx">s</span><span class="p">.</span><span class="nx">current</span><span class="p">.</span><span class="nx">decision</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nf">makeNextDecision</span><span class="p">()</span></span></span></code></pre>
 </div>
-<p>This call to <code>makeNextDecision()</code> is made whenever we enter a new node in the search tree. To give a quick reminder, at this point we may have made other decisions at the ancestor nodes in the search tree and are exploring some subspace of the overall search space. We&rsquo;ll keep making decisions until we either find a solution, or exhaust the possibilities. Also, as another quick reminder, when I say &ldquo;make a decision&rdquo;, I am referring to picking an unassigned variable and a value from its live domain to try next. You can check out the older posts if you need a refresher on <a href="https://blog.dawnofthe.dad/posts/constraint-propagation/" rel="">live domains, constraint propagation</a> and <a href="https://blog.dawnofthe.dad/posts/solver-basics/" rel="">solver basics in general</a>.</p>
+<p>This call to <code>makeNextDecision()</code> is made whenever we enter a new node in the search tree. To give a quick reminder, at this point we may have made other decisions at the ancestor nodes in the search tree and are exploring some subspace of the overall search space. We&rsquo;ll keep making decisions until we either find a solution, or exhaust the possibilities. Also, as another quick reminder, when I say &ldquo;make a decision&rdquo;, I am referring to picking an unassigned variable and a value from its live domain to try next. You can check out the older posts if you need a refresher on <a href="http://localhost:1313/posts/constraint-propagation/" rel="">live domains, constraint propagation</a> and <a href="http://localhost:1313/posts/solver-basics/" rel="">solver basics in general</a>.</p>
 <p><a class="lightgallery" href="/decisions.jpg#float-right" title="Oblig meme" data-thumbnail="/decisions.jpg#float-right"><img class="tw:inline" loading="lazy" src="/decisions.jpg#float-right" alt="Oblig meme"></a>
 For most non-trivial problems it becomes important to make good decisions, or our search can run exponentially long trying to find a solution, while also thrashing and unable to prove that no solutions exist. A quick observation is that at any point during the search we are either in a search space that contains a solution, or does not. This distinction, while obvious, can be useful when talking about decision making; i.e., heuristics:</p>
 <ul>
@@ -300,7 +300,7 @@ For most non-trivial problems it becomes important to make good decisions, or ou
 </ul>
 <p>I&rsquo;ve not seen this done in CSPs, but I wouldn&rsquo;t be surprised if that happened more recently, or was done with other optimization approaches, like MIP or SAT. If you&rsquo;re familiar with this, drop me a note (see social links at the top)!</p>
 <h2 id="lexicographic-ordering" class="headerLink">
-    <a href="#lexicographic-ordering" class="header-mark"></a>Lexicographic ordering</h2><p>For both kinds of heuristics lexicographic ordering is primarily used to get a predictable and easy to understand run of the solver. That can be nice for basic sanity checking or toy problems, like the 4-queens problem from the <a href="https://blog.dawnofthe.dad/posts/solver-basics/" rel="">earlier post</a>. It can also lead to some fun visualizations, like the 100x100 sudoku below, but typically are of little use for hard problems.</p>
+    <a href="#lexicographic-ordering" class="header-mark"></a>Lexicographic ordering</h2><p>For both kinds of heuristics lexicographic ordering is primarily used to get a predictable and easy to understand run of the solver. That can be nice for basic sanity checking or toy problems, like the 4-queens problem from the <a href="http://localhost:1313/posts/solver-basics/" rel="">earlier post</a>. It can also lead to some fun visualizations, like the 100x100 sudoku below, but typically are of little use for hard problems.</p>
 <p><a class="lightgallery" href="/100x100-sudoku.png" title="100x100 lexicographically first sudoku" data-thumbnail="/100x100-sudoku.png"><img class="tw:inline" loading="lazy" src="/100x100-sudoku.png" alt="100x100 lexicographically first sudoku"></a>
 This took about 1 hour to generate on my home machine. You can make a smaller one with lexicographic ordering using the <a href="https://dawnofthe.dad/ndoku" target="_blank" rel="noopener noreferrer">the online version</a>, in about a second.</p></div>
 
@@ -373,12 +373,6 @@ This took about 1 hour to generate on my home machine. You can make a smaller on
     
       defer
     
-  ></script><script>
-            window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());
-            gtag('config', 'G-WS2FCBYJLF');
-        </script><script
-    src="https://www.googletagmanager.com/gtag/js?id=G-WS2FCBYJLF"
-    async
   ></script><script type="speculationrules">
         {
           "prerender": [

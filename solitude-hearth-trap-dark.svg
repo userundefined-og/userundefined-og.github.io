@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="780" height="390" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b949e"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d29922"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f85149"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="776" height="386" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+
+  <text x="22" y="27" font-size="15" font-weight="700" fill="#e6edf3">Anatomy of a 10-day road trap (Dec 3 Medium daily)</text>
+  <text x="22" y="46" font-size="11.5" fill="#8b949e">Two eager mid-game builds seal both eastern banks of the river bridge, stranding 11 banked wood away from the cabin site</text>
+
+  <!-- Left Panel: Actual Hex Neighborhood cols 11..17, rows 6..11 -->
+  <rect x="22" y="60" width="446" height="312" rx="8" fill="#21262d" stroke="#30363d" stroke-width="1.4"/>
+  <text x="36" y="80" font-size="12" font-weight="700" fill="#e6edf3">Old early-camp line: hex patch (cols 11–17, rows 6–11)</text>
+
+  <polygon points="104.4,131.2 94.2,148.9 73.8,148.9 63.6,131.2 73.8,113.5 94.2,113.5" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <rect x="82.5" y="135.2" width="3" height="4.5" fill="#a8703a"/>
+  <polygon points="84.0,121.2 76.5,135.2 91.5,135.2" fill="#2ea043"/>
+  <polygon points="84.0,118.7 78.5,130.2 89.5,130.2" fill="#56d364"/>
+  <polygon points="135.9,113.0 125.7,130.7 105.3,130.7 95.1,113.0 105.3,95.3 125.7,95.3" fill="#30363d" stroke="#6e7681" stroke-width="1.1"/>
+  <polygon points="115.5,103.0 106.0,120.0 125.0,120.0" fill="#6e7681"/>
+  <polygon points="115.5,103.0 111.5,110.5 119.5,110.5" fill="#e6edf3"/>
+  <polygon points="167.4,131.2 157.2,148.9 136.8,148.9 126.6,131.2 136.8,113.5 157.2,113.5" fill="#30363d" stroke="#6e7681" stroke-width="1.1"/>
+  <polygon points="147.0,121.2 137.5,138.2 156.5,138.2" fill="#6e7681"/>
+  <polygon points="147.0,121.2 143.0,128.7 151.0,128.7" fill="#e6edf3"/>
+  <polygon points="198.9,113.0 188.7,130.7 168.3,130.7 158.1,113.0 168.3,95.3 188.7,95.3" fill="#30363d" stroke="#6e7681" stroke-width="1.1"/>
+  <polygon points="178.5,103.0 169.0,120.0 188.0,120.0" fill="#6e7681"/>
+  <polygon points="178.5,103.0 174.5,110.5 182.5,110.5" fill="#e6edf3"/>
+  <polygon points="230.4,131.2 220.2,148.9 199.8,148.9 189.6,131.2 199.8,113.5 220.2,113.5" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="261.9,113.0 251.7,130.7 231.3,130.7 221.1,113.0 231.3,95.3 251.7,95.3" fill="#756137" stroke="#ad9052" stroke-width="1.1"/>
+  <polygon points="293.4,131.2 283.2,148.9 262.8,148.9 252.6,131.2 262.8,113.5 283.2,113.5" fill="#756137" stroke="#ad9052" stroke-width="1.1"/>
+  <polygon points="104.4,167.6 94.2,185.2 73.8,185.2 63.6,167.6 73.8,149.9 94.2,149.9" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <rect x="82.5" y="171.6" width="3" height="4.5" fill="#a8703a"/>
+  <polygon points="84.0,157.6 76.5,171.6 91.5,171.6" fill="#2ea043"/>
+  <polygon points="84.0,155.1 78.5,166.6 89.5,166.6" fill="#56d364"/>
+  <polygon points="135.9,149.4 125.7,167.0 105.3,167.0 95.1,149.4 105.3,131.7 125.7,131.7" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <rect x="114.0" y="153.4" width="3" height="4.5" fill="#a8703a" fill-opacity="0.65"/>
+  <polygon points="115.5,139.4 108.0,153.4 123.0,153.4" fill="#2ea043" fill-opacity="0.65"/>
+  <polygon points="115.5,136.9 110.0,148.4 121.0,148.4" fill="#56d364" fill-opacity="0.65"/>
+  <polygon points="167.4,167.6 157.2,185.2 136.8,185.2 126.6,167.6 136.8,149.9 157.2,149.9" fill="#30363d" stroke="#6e7681" stroke-width="1.1"/>
+  <polygon points="147.0,157.6 137.5,174.6 156.5,174.6" fill="#6e7681"/>
+  <polygon points="147.0,157.6 143.0,165.1 151.0,165.1" fill="#e6edf3"/>
+  <polygon points="198.9,149.4 188.7,167.0 168.3,167.0 158.1,149.4 168.3,131.7 188.7,131.7" fill="#30363d" stroke="#6e7681" stroke-width="1.1"/>
+  <polygon points="178.5,139.4 169.0,156.4 188.0,156.4" fill="#6e7681"/>
+  <polygon points="178.5,139.4 174.5,146.9 182.5,146.9" fill="#e6edf3"/>
+  <polygon points="230.4,167.6 220.2,185.2 199.8,185.2 189.6,167.6 199.8,149.9 220.2,149.9" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="261.9,149.4 251.7,167.0 231.3,167.0 221.1,149.4 231.3,131.7 251.7,131.7" fill="#756137" stroke="#ad9052" stroke-width="1.1"/>
+  <polygon points="293.4,167.6 283.2,185.2 262.8,185.2 252.6,167.6 262.8,149.9 283.2,149.9" fill="#756137" stroke="#ad9052" stroke-width="1.1"/>
+  <polygon points="104.4,203.9 94.2,221.6 73.8,221.6 63.6,203.9 73.8,186.3 94.2,186.3" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <ellipse cx="84.0" cy="203.9" rx="9" ry="5.8" fill="#1e4e68" stroke="#388bfd" stroke-width="1"/>
+  <polygon points="135.9,185.7 125.7,203.4 105.3,203.4 95.1,185.7 105.3,168.1 125.7,168.1" fill="#3e5a28" stroke="#58a6ff" stroke-width="2.2"/>
+  <polygon points="167.4,203.9 157.2,221.6 136.8,221.6 126.6,203.9 136.8,186.3 157.2,186.3" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="198.9,185.7 188.7,203.4 168.3,203.4 158.1,185.7 168.3,168.1 188.7,168.1" fill="#311719" stroke="#f85149" stroke-width="2.2"/>
+  <polygon points="230.4,203.9 220.2,221.6 199.8,221.6 189.6,203.9 199.8,186.3 220.2,186.3" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="261.9,185.7 251.7,203.4 231.3,203.4 221.1,185.7 231.3,168.1 251.7,168.1" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="293.4,203.9 283.2,221.6 262.8,221.6 252.6,203.9 262.8,186.3 283.2,186.3" fill="#756137" stroke="#ad9052" stroke-width="1.1"/>
+  <polygon points="104.4,240.3 94.2,258.0 73.8,258.0 63.6,240.3 73.8,222.6 94.2,222.6" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="135.9,222.1 125.7,239.8 105.3,239.8 95.1,222.1 105.3,204.5 125.7,204.5" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="167.4,240.3 157.2,258.0 136.8,258.0 126.6,240.3 136.8,222.6 157.2,222.6" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="198.9,222.1 188.7,239.8 168.3,239.8 158.1,222.1 168.3,204.5 188.7,204.5" fill="#311719" stroke="#f85149" stroke-width="2.2"/>
+  <polygon points="230.4,240.3 220.2,258.0 199.8,258.0 189.6,240.3 199.8,222.6 220.2,222.6" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="261.9,222.1 251.7,239.8 231.3,239.8 221.1,222.1 231.3,204.5 251.7,204.5" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="293.4,240.3 283.2,258.0 262.8,258.0 252.6,240.3 262.8,222.6 283.2,222.6" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="104.4,276.7 94.2,294.3 73.8,294.3 63.6,276.7 73.8,259.0 94.2,259.0" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="135.9,258.5 125.7,276.2 105.3,276.2 95.1,258.5 105.3,240.8 125.7,240.8" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="167.4,276.7 157.2,294.3 136.8,294.3 126.6,276.7 136.8,259.0 157.2,259.0" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="198.9,258.5 188.7,276.2 168.3,276.2 158.1,258.5 168.3,240.8 188.7,240.8" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="230.4,276.7 220.2,294.3 199.8,294.3 189.6,276.7 199.8,259.0 220.2,259.0" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="261.9,258.5 251.7,276.2 231.3,276.2 221.1,258.5 231.3,240.8 251.7,240.8" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="293.4,276.7 283.2,294.3 262.8,294.3 252.6,276.7 262.8,259.0 283.2,259.0" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="104.4,313.1 94.2,330.7 73.8,330.7 63.6,313.1 73.8,295.4 94.2,295.4" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="135.9,294.9 125.7,312.5 105.3,312.5 95.1,294.9 105.3,277.2 125.7,277.2" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="167.4,313.1 157.2,330.7 136.8,330.7 126.6,313.1 136.8,295.4 157.2,295.4" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="198.9,294.9 188.7,312.5 168.3,312.5 158.1,294.9 168.3,277.2 188.7,277.2" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="230.4,313.1 220.2,330.7 199.8,330.7 189.6,313.1 199.8,295.4 220.2,295.4" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="261.9,294.9 251.7,312.5 231.3,312.5 221.1,294.9 231.3,277.2 251.7,277.2" fill="#3e5a28" stroke="#668f42" stroke-width="1.1"/>
+  <polygon points="293.4,313.1 283.2,330.7 262.8,330.7 252.6,313.1 262.8,295.4 283.2,295.4" fill="#3e5a28" stroke="#d29922" stroke-width="2"/>
+
+  <!-- River stream -->
+  <polyline fill="none" stroke="#388bfd" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" points="147.0,203.9 147.0,240.3 178.5,258.5 178.5,294.9"/>
+  <polyline fill="none" stroke="#1e4e68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="147.0,203.9 147.0,240.3 178.5,258.5 178.5,294.9"/>
+
+  <!-- Connected Stone Road from Camp (17,11) to (15,8) -->
+  <polyline fill="none" stroke="#0d1117" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" points="273.0,313.1 273.0,276.7 273.0,240.3 241.5,222.1 210.0,203.9"/>
+  <polyline fill="none" stroke="#e6edf3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="273.0,313.1 273.0,276.7 273.0,240.3 241.5,222.1 210.0,203.9"/>
+
+  <!-- Disconnected West Stub (13,8) -> (12,9) -> (12,8) -->
+  <polyline fill="none" stroke="#58a6ff" stroke-width="2.4" stroke-dasharray="4 3" points="147.0,203.9 115.5,222.1 115.5,185.7"/>
+
+  <!-- Bridge at (13,8) -->
+  <rect x="138.0" y="199.4" width="18" height="9" rx="2" fill="#a8703a" stroke="#0d1117" stroke-width="1"/>
+
+  <!-- Planned Cabin ghost at (12,8) -->
+  <rect x="107.0" y="179.7" width="17" height="9" rx="1.5" fill="#21262d" fill-opacity="0.72" stroke="#58a6ff" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <polygon points="105.5,179.7 115.5,172.7 125.5,179.7" fill="#21262d" fill-opacity="0.72" stroke="#58a6ff" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <rect x="102.5" y="190.2" width="26" height="10.5" rx="3" fill="#21262d" fill-opacity="0.88"/>
+  <text x="115.5" y="197.9" font-size="7.5" font-weight="800" fill="#79c0ff" text-anchor="middle">(12,8)</text>
+
+  <!-- Blockers at (14,8) Vane and (14,9) Garden -->
+  <text x="178.5" y="183.7" font-size="8.5" font-weight="800" fill="#ffa198" text-anchor="middle">VANE</text>
+  <text x="178.5" y="193.7" font-size="8" font-weight="700" fill="#f85149" text-anchor="middle">D10</text>
+
+  <text x="178.5" y="220.1" font-size="8" font-weight="800" fill="#ffa198" text-anchor="middle">GRDN</text>
+  <text x="178.5" y="230.1" font-size="8" font-weight="700" fill="#f85149" text-anchor="middle">D9</text>
+
+  <!-- Camp tent at (17,11) -->
+  <polygon points="273.0,304.1 264.0,319.1 282.0,319.1" fill="#d29922" stroke="#0d1117" stroke-width="1"/>
+
+  <!-- Callouts inside Left Panel right/bottom margins (cols end at cx(17)+21.5 = 313) -->
+  <rect x="322" y="100" width="136" height="54" rx="6" fill="#311719" stroke="#f85149" stroke-width="1.2"/>
+  <text x="330" y="116" font-size="9.5" font-weight="700" fill="#ffa198">Severed bridge link</text>
+  <text x="330" y="130" font-size="9" fill="#c9d1d9">D10 vane &amp; D9 garden</text>
+  <text x="330" y="143" font-size="9" fill="#c9d1d9">seal road from (15,8)</text>
+  <line x1="322" y1="128" x2="196.5" y2="181.7" stroke="#f85149" stroke-width="1.3" marker-end="url(#arrowRed)"/>
+
+  <rect x="322" y="172" width="136" height="52" rx="6" fill="#13233a" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="330" y="188" font-size="9.5" font-weight="700" fill="#79c0ff">Stranded site (12,8)</text>
+  <text x="330" y="202" font-size="9" fill="#c9d1d9">3/3 shelter + pond,</text>
+  <text x="330" y="215" font-size="9" fill="#c9d1d9">needs 5 wood (has 3 max)</text>
+
+  <rect x="322" y="242" width="136" height="52" rx="6" fill="#2b2111" stroke="#d29922" stroke-width="1.2"/>
+  <text x="330" y="258" font-size="9.5" font-weight="700" fill="#f2cc60">D1 camp (17,11)</text>
+  <text x="330" y="272" font-size="9" fill="#c9d1d9">11 wood banked at camp,</text>
+  <text x="330" y="285" font-size="9" fill="#c9d1d9">0 AP road stops at (15,8)</text>
+  <line x1="322" y1="286" x2="289.0" y2="309.1" stroke="#d29922" stroke-width="1.3" marker-end="url(#arrowAmber)"/>
+
+  <text x="36" y="358" font-size="9.8" fill="#8b949e">Old pinned-camp line avoids this by rough-sleeping until D11 and pitching camp on (12,8)</text>
+
+  <!-- Right Panel Top: Satchel vs Road Capacity Rule -->
+  <rect x="482" y="60" width="276" height="148" rx="8" fill="#21262d" stroke="#388bfd" stroke-width="1.4"/>
+  <text x="496" y="81" font-size="12" font-weight="700" fill="#79c0ff">3-slot satchel vs. 5-wood cabin</text>
+  <text x="496" y="97" font-size="10" fill="#8b949e">Off-network builds can only spend carried wood:</text>
+
+  <text x="496" y="119" font-size="10" font-weight="700" fill="#c9d1d9">Satchel limit</text>
+  <rect x="590" y="108" width="22" height="14" rx="3" fill="#13233a" stroke="#388bfd" stroke-width="1.2"/>
+  <rect x="616" y="108" width="22" height="14" rx="3" fill="#13233a" stroke="#388bfd" stroke-width="1.2"/>
+  <rect x="642" y="108" width="22" height="14" rx="3" fill="#13233a" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="672" y="119" font-size="9.5" fill="#8b949e">3 slots max</text>
+
+  <text x="496" y="143" font-size="10" font-weight="700" fill="#56d364">Upgrade camp</text>
+  <rect x="590" y="132" width="22" height="14" rx="3" fill="#12261e" stroke="#2ea043" stroke-width="1.2"/>
+  <rect x="616" y="132" width="22" height="14" rx="3" fill="#12261e" stroke="#2ea043" stroke-width="1.2"/>
+  <rect x="642" y="132" width="22" height="14" rx="3" fill="#12261e" stroke="#2ea043" stroke-width="1.2"/>
+  <text x="672" y="143" font-size="9.5" font-weight="600" fill="#56d364">3 wood (fits!)</text>
+
+  <text x="496" y="167" font-size="10" font-weight="700" fill="#ffa198">Fresh cabin</text>
+  <rect x="590" y="156" width="22" height="14" rx="3" fill="#311719" stroke="#f85149" stroke-width="1.2"/>
+  <rect x="616" y="156" width="22" height="14" rx="3" fill="#311719" stroke="#f85149" stroke-width="1.2"/>
+  <rect x="642" y="156" width="22" height="14" rx="3" fill="#311719" stroke="#f85149" stroke-width="1.2"/>
+  <rect x="668" y="156" width="22" height="14" rx="3" fill="#f85149" fill-opacity="0.28" stroke="#f85149" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <rect x="694" y="156" width="22" height="14" rx="3" fill="#f85149" fill-opacity="0.28" stroke="#f85149" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="722" y="167" font-size="9.5" font-weight="700" fill="#ffa198">5!</text>
+
+  <text x="496" y="193" font-size="9.8" fill="#c9d1d9">Requires continuous stone path back to camp</text>
+
+  <!-- Right Panel Bottom: All-or-nothing Charter bonuses -->
+  <rect x="482" y="220" width="276" height="152" rx="8" fill="#21262d" stroke="#d29922" stroke-width="1.4"/>
+  <text x="496" y="241" font-size="12" font-weight="700" fill="#f2cc60">All-or-nothing Charter bonuses</text>
+  <text x="496" y="257" font-size="9.8" fill="#c9d1d9">Old pinned-camp line (2,337) placed its D7 vane</text>
+  <text x="496" y="271" font-size="9.8" fill="#c9d1d9">north of the ridge at (12,4), severing one road:</text>
+
+  <rect x="496" y="282" width="248" height="76" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="506" y="299" font-size="9.8" fill="#c9d1d9">• 2 missed road/vane goals</text>
+  <text x="734" y="299" font-size="9.8" font-weight="700" fill="#ffa198" text-anchor="end">-110</text>
+  <text x="506" y="316" font-size="9.8" fill="#c9d1d9">• 2 × track bonuses (3/3)</text>
+  <text x="734" y="316" font-size="9.8" font-weight="700" fill="#ffa198" text-anchor="end">-80</text>
+  <text x="506" y="333" font-size="9.8" fill="#c9d1d9">• Full-Charter bonus (12/12)</text>
+  <text x="734" y="333" font-size="9.8" font-weight="700" fill="#ffa198" text-anchor="end">-100</text>
+  <line x1="506" y1="340" x2="734" y2="340" stroke="#30363d" stroke-width="1"/>
+  <text x="506" y="352" font-size="10" font-weight="700" fill="#e6edf3">Points lost from 2 missed goals</text>
+  <text x="734" y="352" font-size="10.5" font-weight="800" fill="#ffa198" text-anchor="end">-290 pts</text>
+</svg>

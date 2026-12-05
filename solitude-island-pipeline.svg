@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 296" width="780" height="296" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrPipe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="778" height="294" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+
+  <text x="22" y="30" font-size="14.5" font-weight="700" fill="#0f172a">Candidate filtering &amp; 100-point island calibration</text>
+
+  <!-- Left Funnel -->
+  <rect x="22" y="50" width="174" height="62" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="109" y="74" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Up to 18 Seed Retries</text>
+  <text x="109" y="92" font-size="10.2" fill="#334155" text-anchor="middle">5-landmark CSP + river router</text>
+
+  <line x1="109" y1="112" x2="109" y2="132" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrPipe)"/>
+
+  <rect x="30" y="136" width="158" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="109" y="159" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">6-Edge Border Check</text>
+  <text x="109" y="177" font-size="10.2" fill="#334155" text-anchor="middle">Keep first &lt;= 6 valid islands</text>
+
+  <line x1="109" y1="194" x2="109" y2="214" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrPipe)"/>
+
+  <rect x="38" y="218" width="142" height="54" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="109" y="241" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="middle">Highest / 100 Wins</text>
+  <text x="109" y="258" font-size="10.2" fill="#334155" text-anchor="middle">Per Easy / Med / Hard</text>
+
+  <line x1="196" y1="165" x2="216" y2="165" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrPipe)"/>
+
+  <!-- Middle 5x20 Buckets -->
+  <rect x="220" y="50" width="310" height="226" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="234" y="70" font-size="11.5" font-weight="700" fill="#64748b" letter-spacing="0.03em">FIVE 20-POINT BUCKETS</text>
+  <text x="234" y="90" font-size="11" font-weight="700" fill="#0f172a">Opening flow</text>
+      <text x="234" y="104" font-size="10" fill="#334155">Driftwood &lt;= 4, wild food &lt;= 5, fresh water</text>
+      <rect x="462" y="84" width="54" height="16" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+      <text x="489" y="95.5" font-size="10" font-weight="700" fill="#2563eb" text-anchor="middle">0 - 20</text>
+<text x="234" y="130" font-size="11" font-weight="700" fill="#0f172a">Bridge payoff</text>
+      <text x="234" y="144" font-size="10" fill="#334155">Hops saved across west/east riverbanks</text>
+      <rect x="462" y="124" width="54" height="16" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+      <text x="489" y="135.5" font-size="10" font-weight="700" fill="#2563eb" text-anchor="middle">0 - 20</text>
+<text x="234" y="170" font-size="11" font-weight="700" fill="#0f172a">Fog pace</text>
+      <text x="234" y="184" font-size="10" fill="#334155">Distinct terrain across 3 distance rings</text>
+      <rect x="462" y="164" width="54" height="16" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+      <text x="489" y="175.5" font-size="10" font-weight="700" fill="#2563eb" text-anchor="middle">0 - 20</text>
+<text x="234" y="210" font-size="11" font-weight="700" fill="#0f172a">Micro-climates</text>
+      <text x="234" y="224" font-size="10" fill="#334155">Sunlit vs. shaded banks &amp; pine pockets</text>
+      <rect x="462" y="204" width="54" height="16" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+      <text x="489" y="215.5" font-size="10" font-weight="700" fill="#2563eb" text-anchor="middle">0 - 20</text>
+<text x="234" y="250" font-size="11" font-weight="700" fill="#0f172a">Tier fit</text>
+      <text x="234" y="264" font-size="10" fill="#334155">Viable Charter sites &amp; inland distance</text>
+      <rect x="462" y="244" width="54" height="16" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+      <text x="489" y="255.5" font-size="10" font-weight="700" fill="#2563eb" text-anchor="middle">0 - 20</text>
+
+  <!-- Right Compact Tier Matrix -->
+  <rect x="544" y="50" width="214" height="226" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="558" y="70" font-size="11.5" font-weight="700" fill="#64748b" letter-spacing="0.03em">CHARTER TIER TARGETS</text>
+
+  <text x="634" y="96" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">Easy</text>
+  <text x="684" y="96" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">Med</text>
+  <text x="730" y="96" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">Hard</text>
+  <line x1="556" y1="104" x2="746" y2="104" stroke="#cbd5e1" stroke-width="1"/>
+
+  <text x="558" y="128" font-size="10.5" font-weight="600" fill="#334155">Viable sites</text>
+  <text x="634" y="128" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">&gt;= 6</text>
+  <text x="684" y="128" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">3-9</text>
+  <text x="730" y="128" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">1-4</text>
+
+  <line x1="556" y1="142" x2="746" y2="142" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="558" y="166" font-size="10.5" font-weight="600" fill="#334155">Inland hops</text>
+  <text x="634" y="166" font-size="10.5" fill="#334155" text-anchor="middle">&lt;= 6</text>
+  <text x="684" y="166" font-size="10.5" fill="#334155" text-anchor="middle">3-8</text>
+  <text x="730" y="166" font-size="10.5" fill="#334155" text-anchor="middle">&gt;= 4</text>
+
+  <line x1="556" y1="180" x2="746" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="558" y="204" font-size="10.5" font-weight="600" fill="#334155">Fishing docks</text>
+  <text x="634" y="204" font-size="10.5" fill="#334155" text-anchor="middle">2</text>
+  <text x="684" y="204" font-size="10.5" fill="#334155" text-anchor="middle">1-2</text>
+  <text x="730" y="204" font-size="10.5" fill="#334155" text-anchor="middle">1</text>
+
+  <line x1="556" y1="218" x2="746" y2="218" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="558" y="242" font-size="10.5" font-weight="600" fill="#334155">Brush / gales</text>
+  <text x="634" y="242" font-size="10.5" fill="#334155" text-anchor="middle">Light</text>
+  <text x="684" y="242" font-size="10.5" fill="#334155" text-anchor="middle">Med</text>
+  <text x="730" y="242" font-size="10.5" fill="#334155" text-anchor="middle">Heavy</text>
+</svg>

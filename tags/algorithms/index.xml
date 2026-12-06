@@ -3,7 +3,17 @@
         <title>Algorithms - Tag - Blog of the Dad</title>
         <link>https://blog.dawnofthe.dad/tags/algorithms/</link>
         <description>Algorithms - Tag - Blog of the Dad</description>
-        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Thu, 03 Dec 2026 18:30:00 -0800</lastBuildDate><atom:link href="https://blog.dawnofthe.dad/tags/algorithms/" rel="self" type="application/rss+xml" /><item>
+        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Sat, 05 Dec 2026 00:00:00 -0800</lastBuildDate><atom:link href="https://blog.dawnofthe.dad/tags/algorithms/" rel="self" type="application/rss+xml" /><item>
+    <title>All-Different Variants, Revisited</title>
+    <link>https://blog.dawnofthe.dad/posts/all-different-variants-revisited/</link>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 -0800</pubDate><author>
+        <name>Andrei</name>
+    </author><guid>https://blog.dawnofthe.dad/posts/all-different-variants-revisited/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="/all-different-revisited-header.svg" referrerpolicy="no-referrer">
+            </div><p>A while back, I <a href="https://blog.dawnofthe.dad/posts/all-different-variants/" rel="">compared five implementations of the <em>all-different</em> constraint</a> on generalized NxN Sudokus: Binary, Basic, Sparse, Pigeonhole, and Bipartite. The takeaway back then was a fairly tidy trade-off. Sparse and Basic were fastest on 16x16 grids, Binary dragged under the weight of too many small constraints, Pigeonhole held up reasonably well as grids grew, and Bipartite pulled away on 25x25 and 36x36 with steady, predictable runtimes.</p>
+<p>Since then, the solver went through a <a href="https://blog.dawnofthe.dad/posts/faster-search/" rel="">heavy optimization pass</a> - packing live domains into <code>uint64</code> bitsets, adding <a href="https://blog.dawnofthe.dad/posts/bitmask-propagation/" rel="">custom propagators</a>, and <a href="https://blog.dawnofthe.dad/posts/flattening-search-state/" rel="">flattening search state</a> out of Go maps into dense slices - along with targeted rewrites of Bipartite, Sparse, and Binary. I wanted to re-run the original study to see how much faster things got, which conclusions held up, and which ones flipped.</p>]]></description>
+</item><item>
     <title>Solitude, Part 3: The Oracle</title>
     <link>https://blog.dawnofthe.dad/posts/solitude-oracle-and-strategist/</link>
     <pubDate>Thu, 03 Dec 2026 18:30:00 -0800</pubDate><author>
@@ -110,15 +120,5 @@
     </author><guid>https://blog.dawnofthe.dad/posts/heuristics/</guid>
     <description><![CDATA[<p>Constructive search needs to explore an exponentially large search space. In order to have any hope to find a solution, or prove that none exist, it is crucial that this exploration is done in a smart way. Problems that constructive search is applied to are NP-complete, so we don&rsquo;t have an exact way of making smart decisions about this exploration. Instead, we rely on heuristics to make <em>generally good</em> decisions, that will hopefully help us either find a solution, or prove that one does not exist quickly.</p>
 <p>There are two categories of these heuristics - variable ordering heuristics, and value ordering heuristics. Let&rsquo;s take a closer look at how they work.</p>]]></description>
-</item><item>
-    <title>Constraint Propagation</title>
-    <link>https://blog.dawnofthe.dad/posts/constraint-propagation/</link>
-    <pubDate>Mon, 04 Sep 2023 15:59:06 -0700</pubDate><author>
-        <name>Andrei</name>
-    </author><guid>https://blog.dawnofthe.dad/posts/constraint-propagation/</guid>
-    <description><![CDATA[<div class="featured-image">
-                <img src="/4q-prop.svg" referrerpolicy="no-referrer">
-            </div><p>Constraint propagation is one of the key mechanisms that allows constructive search to efficiently explore huge search spaces. It does so by applying constraints whenever search state changes to remove parts of search space that cannot contain solutions.</p>
-<p>In this post I&rsquo;ll cover two constraint propagation techniques: forward checking and arc consistency. As these techniques apply to variables&rsquo; live domains, I&rsquo;ll start by defining what that is first, and then dive into constraint propagation itself.</p>]]></description>
 </item></channel>
 </rss>

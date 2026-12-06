@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 410" width="780" height="410" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs><clipPath id="plotClip"><rect x="68" y="72" width="686" height="274"/></clipPath></defs>
+  <rect x="2" y="2" width="776" height="406" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="22" y="29" font-size="15.5" font-weight="700" fill="#0f172a">36x36 Sudoku: Steps Taken (100 runs)</text>
+  <text x="22" y="49" font-size="11.6" fill="#64748b">Bipartite solves 60% of runs with zero backtracks (max 1,542); Pigeonhole finishes 100/100 (tail to 650k)</text>
+  <rect x="68" y="72" width="686" height="274" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="58" y="350.0" font-size="10.5" fill="#64748b" text-anchor="end">0%</text>
+  <line x1="68" y1="291.2" x2="754" y2="291.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="295.2" font-size="10.5" fill="#64748b" text-anchor="end">20%</text>
+  <line x1="68" y1="236.4" x2="754" y2="236.4" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="240.4" font-size="10.5" fill="#64748b" text-anchor="end">40%</text>
+  <line x1="68" y1="181.6" x2="754" y2="181.6" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="185.6" font-size="10.5" fill="#64748b" text-anchor="end">60%</text>
+  <line x1="68" y1="126.8" x2="754" y2="126.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="130.8" font-size="10.5" fill="#64748b" text-anchor="end">80%</text>
+  <text x="58" y="76.0" font-size="10.5" fill="#64748b" text-anchor="end">100%</text>
+  <line x1="130.2" y1="72" x2="130.2" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="172.5" y1="72" x2="172.5" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="202.4" y1="72" x2="202.4" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="225.6" y1="72" x2="225.6" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="244.6" y1="72" x2="244.6" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="260.7" y1="72" x2="260.7" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="274.6" y1="72" x2="274.6" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="286.8" y1="72" x2="286.8" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="370.0" y1="72" x2="370.0" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="412.2" y1="72" x2="412.2" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="442.1" y1="72" x2="442.1" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="465.4" y1="72" x2="465.4" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="484.3" y1="72" x2="484.3" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="500.4" y1="72" x2="500.4" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="514.3" y1="72" x2="514.3" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="526.5" y1="72" x2="526.5" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="609.7" y1="72" x2="609.7" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="651.9" y1="72" x2="651.9" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="681.8" y1="72" x2="681.8" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="705.1" y1="72" x2="705.1" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="724.0" y1="72" x2="724.0" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="740.1" y1="72" x2="740.1" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="85.2" y1="72" x2="85.2" y2="346" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="85.2" y1="346" x2="85.2" y2="351" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="85.2" y="365" font-size="10.5" fill="#64748b" text-anchor="middle">1.297k</text>
+  <line x1="130.2" y1="72" x2="130.2" y2="346" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="130.2" y1="346" x2="130.2" y2="351" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="130.2" y="365" font-size="10.5" fill="#64748b" text-anchor="middle">2k</text>
+  <line x1="225.6" y1="72" x2="225.6" y2="346" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="225.6" y1="346" x2="225.6" y2="351" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="225.6" y="365" font-size="10.5" fill="#64748b" text-anchor="middle">5k</text>
+  <line x1="370.0" y1="72" x2="370.0" y2="346" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="370.0" y1="346" x2="370.0" y2="351" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="370.0" y="365" font-size="10.5" fill="#64748b" text-anchor="middle">20k</text>
+  <line x1="537.5" y1="72" x2="537.5" y2="346" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="537.5" y1="346" x2="537.5" y2="351" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="537.5" y="365" font-size="10.5" fill="#64748b" text-anchor="middle">100k</text>
+  <line x1="705.1" y1="72" x2="705.1" y2="346" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="705.1" y1="346" x2="705.1" y2="351" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="705.1" y="365" font-size="10.5" fill="#64748b" text-anchor="middle">500k</text>
+  <text x="411.0" y="394" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">Steps (log scale)</text>
+  <text x="19" y="209.0" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 19 209.0)">Runs completed</text>
+  <g clip-path="url(#plotClip)">
+    <path d="M 85.15 346.00 L 85.15 343.26 L 85.15 340.52 L 85.15 337.78 L 85.15 335.04 L 85.15 332.30 L 85.15 329.56 L 85.15 326.82 L 85.15 324.08 L 85.15 321.34 L 85.15 318.60 L 85.15 315.86 L 85.15 313.12 L 85.15 310.38 L 85.15 307.64 L 85.15 304.90 L 85.15 302.16 L 85.15 299.42 L 85.15 296.68 L 85.15 293.94 L 85.15 291.20 L 85.15 288.46 L 85.15 285.72 L 85.15 282.98 L 85.15 280.24 L 85.15 277.50 L 85.15 274.76 L 85.15 272.02 L 85.15 269.28 L 85.15 266.54 L 85.15 263.80 L 85.15 261.06 L 85.15 258.32 L 85.15 255.58 L 85.15 252.84 L 85.15 250.10 L 85.15 247.36 L 85.15 244.62 L 85.15 241.88 L 85.15 239.14 L 85.15 236.40 L 85.15 233.66 L 85.15 230.92 L 85.15 228.18 L 85.15 225.44 L 85.15 222.70 L 85.15 219.96 L 85.15 217.22 L 85.15 214.48 L 85.15 211.74 L 85.15 209.00 L 85.15 206.26 L 85.15 203.52 L 85.15 200.78 L 85.15 198.04 L 85.15 195.30 L 85.15 192.56 L 85.15 189.82 L 85.15 187.08 L 85.15 184.34 L 85.15 181.60 L 85.31 178.86 L 85.31 176.12 L 85.31 173.38 L 85.55 170.64 L 85.55 167.90 L 85.55 165.16 L 85.55 162.42 L 85.55 159.68 L 85.79 156.94 L 85.79 154.20 L 85.79 151.46 L 85.79 148.72 L 85.95 145.98 L 86.03 143.24 L 86.03 140.50 L 86.43 137.76 L 86.74 135.02 L 86.74 132.28 L 86.74 129.54 L 86.90 126.80 L 86.90 124.06 L 87.06 121.32 L 87.45 118.58 L 87.69 115.84 L 87.69 113.10 L 87.92 110.36 L 88.16 107.62 L 88.16 104.88 L 88.55 102.14 L 89.32 99.40 L 90.47 96.66 L 90.70 93.92 L 90.85 91.18 L 91.38 88.44 L 91.84 85.70 L 91.84 82.96 L 92.66 80.22 L 96.90 77.48 L 98.12 74.74 L 103.16 72.00" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 85.31 346.00 L 85.31 343.26 L 85.31 340.52 L 85.31 337.78 L 85.47 335.04 L 85.47 332.30 L 85.47 329.56 L 85.63 326.82 L 85.63 324.08 L 85.63 321.34 L 85.63 318.60 L 85.71 315.86 L 85.71 313.12 L 85.79 310.38 L 85.79 307.64 L 85.79 304.90 L 85.79 302.16 L 85.79 299.42 L 85.95 296.68 L 86.03 293.94 L 86.27 291.20 L 86.43 288.46 L 86.43 285.72 L 86.43 282.98 L 86.51 280.24 L 86.59 277.50 L 86.59 274.76 L 86.59 272.02 L 86.67 269.28 L 86.74 266.54 L 86.74 263.80 L 86.74 261.06 L 86.82 258.32 L 86.98 255.58 L 87.22 252.84 L 87.22 250.10 L 87.30 247.36 L 87.37 244.62 L 87.53 241.88 L 87.53 239.14 L 87.69 236.40 L 87.85 233.66 L 87.85 230.92 L 87.92 228.18 L 87.92 225.44 L 88.00 222.70 L 88.16 219.96 L 88.16 217.22 L 88.16 214.48 L 88.16 211.74 L 88.86 209.00 L 89.01 206.26 L 89.09 203.52 L 89.17 200.78 L 89.24 198.04 L 89.32 195.30 L 89.63 192.56 L 89.63 189.82 L 89.71 187.08 L 90.09 184.34 L 90.39 181.60 L 91.08 178.86 L 91.31 176.12 L 91.38 173.38 L 91.61 170.64 L 91.99 167.90 L 91.99 165.16 L 92.29 162.42 L 92.73 159.68 L 93.33 156.94 L 93.33 154.20 L 93.33 151.46 L 93.48 148.72 L 93.70 145.98 L 93.92 143.24 L 94.66 140.50 L 95.39 137.76 L 95.90 135.02 L 95.97 132.28 L 96.26 129.54 L 97.76 126.80 L 98.54 124.06 L 100.01 121.32 L 100.22 118.58 L 101.12 115.84 L 104.57 113.10 L 106.03 110.36 L 106.94 107.62 L 107.01 104.88 L 107.85 102.14 L 108.11 99.40 L 117.93 96.66 L 125.72 93.92 L 127.71 91.18 L 138.20 88.44 L 179.69 85.70 L 184.22 82.96 L 190.91 80.22 L 296.78 77.48 L 520.81 74.74 L 732.40 72.00" fill="none" stroke="#dc2626" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <rect x="550" y="278" width="192" height="56" rx="7" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="1.1"/>
+  <line x1="562" y1="292" x2="580" y2="292" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="587" y="296" font-size="11.0" font-weight="600" fill="#334155">Bipartite</text>
+  <text x="732" y="296" font-size="10.2" fill="#64748b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1,297</text>
+  <line x1="562" y1="312" x2="580" y2="312" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="587" y="316" font-size="11.0" font-weight="600" fill="#334155">Pigeonhole</text>
+  <text x="732" y="316" font-size="10.2" fill="#64748b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1,344</text>
+</svg>

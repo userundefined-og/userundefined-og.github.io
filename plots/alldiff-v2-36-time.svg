@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 410" width="780" height="410" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs><clipPath id="plotClip"><rect x="68" y="72" width="686" height="274"/></clipPath></defs>
+  <rect x="2" y="2" width="776" height="406" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="22" y="29" font-size="15.5" font-weight="700" fill="#0f172a">36x36 Sudoku Runtime (100 runs) + 49x49 Bipartite (20 runs)</text>
+  <text x="22" y="49" font-size="11.6" fill="#64748b">Bipartite is 3.7x faster than Pigeonhole on 36x36; even 49x49 Bipartite (7.03 s) stays tighter than 36x36 Pigeonhole</text>
+  <rect x="68" y="72" width="686" height="274" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="58" y="350.0" font-size="10.5" fill="#64748b" text-anchor="end">0%</text>
+  <line x1="68" y1="291.2" x2="754" y2="291.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="295.2" font-size="10.5" fill="#64748b" text-anchor="end">20%</text>
+  <line x1="68" y1="236.4" x2="754" y2="236.4" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="240.4" font-size="10.5" fill="#64748b" text-anchor="end">40%</text>
+  <line x1="68" y1="181.6" x2="754" y2="181.6" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="185.6" font-size="10.5" fill="#64748b" text-anchor="end">60%</text>
+  <line x1="68" y1="126.8" x2="754" y2="126.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="130.8" font-size="10.5" fill="#64748b" text-anchor="end">80%</text>
+  <text x="58" y="76.0" font-size="10.5" fill="#64748b" text-anchor="end">100%</text>
+  <line x1="162.9" y1="72" x2="162.9" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="218.4" y1="72" x2="218.4" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="257.8" y1="72" x2="257.8" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="288.3" y1="72" x2="288.3" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="313.3" y1="72" x2="313.3" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="334.4" y1="72" x2="334.4" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="352.7" y1="72" x2="352.7" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="368.8" y1="72" x2="368.8" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="478.1" y1="72" x2="478.1" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="533.7" y1="72" x2="533.7" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="573.0" y1="72" x2="573.0" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="603.6" y1="72" x2="603.6" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="628.6" y1="72" x2="628.6" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="649.7" y1="72" x2="649.7" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="667.9" y1="72" x2="667.9" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="684.1" y1="72" x2="684.1" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <line x1="68.0" y1="346" x2="68.0" y2="351" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="68.0" y="365" font-size="10.5" fill="#64748b" text-anchor="middle">1 s</text>
+  <line x1="162.9" y1="72" x2="162.9" y2="346" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="162.9" y1="346" x2="162.9" y2="351" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="162.9" y="365" font-size="10.5" fill="#64748b" text-anchor="middle">2 s</text>
+  <line x1="288.3" y1="72" x2="288.3" y2="346" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="288.3" y1="346" x2="288.3" y2="351" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="288.3" y="365" font-size="10.5" fill="#64748b" text-anchor="middle">5 s</text>
+  <line x1="383.2" y1="72" x2="383.2" y2="346" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="383.2" y1="346" x2="383.2" y2="351" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="383.2" y="365" font-size="10.5" fill="#64748b" text-anchor="middle">10 s</text>
+  <line x1="508.7" y1="72" x2="508.7" y2="346" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="508.7" y1="346" x2="508.7" y2="351" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="508.7" y="365" font-size="10.5" fill="#64748b" text-anchor="middle">25 s</text>
+  <line x1="603.6" y1="72" x2="603.6" y2="346" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="603.6" y1="346" x2="603.6" y2="351" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="603.6" y="365" font-size="10.5" fill="#64748b" text-anchor="middle">50 s</text>
+  <line x1="698.5" y1="72" x2="698.5" y2="346" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="698.5" y1="346" x2="698.5" y2="351" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="698.5" y="365" font-size="10.5" fill="#64748b" text-anchor="middle">100 s</text>
+  <text x="411.0" y="394" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">Time (log scale)</text>
+  <text x="19" y="209.0" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 19 209.0)">Runs completed</text>
+  <g clip-path="url(#plotClip)">
+    <path d="M 98.54 346.00 L 98.54 343.26 L 99.58 340.52 L 99.65 337.78 L 99.77 335.04 L 99.84 332.30 L 100.05 329.56 L 100.06 326.82 L 100.06 324.08 L 100.09 321.34 L 100.23 318.60 L 100.31 315.86 L 100.33 313.12 L 100.36 310.38 L 100.39 307.64 L 100.45 304.90 L 100.56 302.16 L 100.69 299.42 L 100.76 296.68 L 100.83 293.94 L 100.87 291.20 L 100.92 288.46 L 101.06 285.72 L 101.18 282.98 L 101.54 280.24 L 101.71 277.50 L 101.82 274.76 L 101.91 272.02 L 101.99 269.28 L 102.15 266.54 L 102.28 263.80 L 102.50 261.06 L 102.51 258.32 L 102.57 255.58 L 102.69 252.84 L 102.70 250.10 L 102.75 247.36 L 102.77 244.62 L 102.80 241.88 L 102.87 239.14 L 102.92 236.40 L 102.94 233.66 L 102.95 230.92 L 103.08 228.18 L 103.29 225.44 L 103.35 222.70 L 103.45 219.96 L 103.47 217.22 L 103.58 214.48 L 103.60 211.74 L 103.61 209.00 L 103.71 206.26 L 103.75 203.52 L 103.99 200.78 L 104.05 198.04 L 104.07 195.30 L 104.09 192.56 L 104.20 189.82 L 104.26 187.08 L 104.30 184.34 L 104.44 181.60 L 104.44 178.86 L 104.50 176.12 L 104.83 173.38 L 105.00 170.64 L 105.43 167.90 L 105.63 165.16 L 105.81 162.42 L 105.90 159.68 L 106.01 156.94 L 106.11 154.20 L 106.98 151.46 L 107.77 148.72 L 108.01 145.98 L 108.84 143.24 L 109.94 140.50 L 110.06 137.76 L 110.41 135.02 L 111.01 132.28 L 111.34 129.54 L 111.66 126.80 L 112.67 124.06 L 113.06 121.32 L 113.13 118.58 L 113.21 115.84 L 113.51 113.10 L 113.55 110.36 L 113.58 107.62 L 113.58 104.88 L 114.41 102.14 L 114.82 99.40 L 114.92 96.66 L 114.97 93.92 L 115.61 91.18 L 116.17 88.44 L 116.38 85.70 L 116.94 82.96 L 117.12 80.22 L 118.03 77.48 L 118.13 74.74 L 119.66 72.00" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 278.10 346.00 L 278.10 343.26 L 278.22 340.52 L 278.77 337.78 L 278.82 335.04 L 279.02 332.30 L 279.15 329.56 L 279.47 326.82 L 279.54 324.08 L 279.66 321.34 L 279.83 318.60 L 279.85 315.86 L 279.88 313.12 L 279.90 310.38 L 279.91 307.64 L 279.91 304.90 L 280.05 302.16 L 280.06 299.42 L 280.15 296.68 L 280.21 293.94 L 280.23 291.20 L 280.27 288.46 L 280.29 285.72 L 280.44 282.98 L 280.52 280.24 L 280.61 277.50 L 280.62 274.76 L 280.65 272.02 L 280.69 269.28 L 280.87 266.54 L 280.87 263.80 L 280.92 261.06 L 281.23 258.32 L 281.39 255.58 L 281.46 252.84 L 281.52 250.10 L 281.77 247.36 L 281.86 244.62 L 281.95 241.88 L 282.12 239.14 L 282.19 236.40 L 282.23 233.66 L 282.32 230.92 L 282.42 228.18 L 282.52 225.44 L 282.63 222.70 L 282.73 219.96 L 282.95 217.22 L 282.98 214.48 L 282.99 211.74 L 283.04 209.00 L 283.11 206.26 L 283.50 203.52 L 283.57 200.78 L 283.61 198.04 L 283.67 195.30 L 283.94 192.56 L 283.95 189.82 L 284.02 187.08 L 284.08 184.34 L 284.21 181.60 L 284.34 178.86 L 284.73 176.12 L 284.77 173.38 L 285.01 170.64 L 285.79 167.90 L 285.82 165.16 L 286.20 162.42 L 286.38 159.68 L 287.06 156.94 L 287.11 154.20 L 287.75 151.46 L 288.49 148.72 L 288.94 145.98 L 289.18 143.24 L 289.24 140.50 L 289.35 137.76 L 290.10 135.02 L 290.11 132.28 L 290.85 129.54 L 292.63 126.80 L 293.25 124.06 L 293.78 121.32 L 294.06 118.58 L 294.63 115.84 L 294.80 113.10 L 294.98 110.36 L 295.03 107.62 L 295.36 104.88 L 296.11 102.14 L 297.55 99.40 L 299.19 96.66 L 300.44 93.92 L 301.42 91.18 L 303.55 88.44 L 303.73 85.70 L 308.96 82.96 L 315.00 80.22 L 325.41 77.48 L 553.17 74.74 L 719.15 72.00" fill="none" stroke="#dc2626" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 331.24 346.00 L 331.24 332.30 L 332.50 318.60 L 332.65 304.90 L 332.95 291.20 L 333.23 277.50 L 334.20 263.80 L 334.28 250.10 L 334.60 236.40 L 334.90 222.70 L 334.98 209.00 L 335.16 195.30 L 335.23 181.60 L 335.86 167.90 L 336.19 154.20 L 336.51 140.50 L 336.52 126.80 L 337.11 113.10 L 339.23 99.40 L 342.78 85.70 L 344.26 72.00" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+  </g>
+  <rect x="530" y="258" width="212" height="76" rx="7" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="1.1"/>
+  <line x1="542" y1="272" x2="560" y2="272" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="567" y="276" font-size="11.0" font-weight="600" fill="#334155">36x36 Bipartite</text>
+  <text x="732" y="276" font-size="10.2" fill="#64748b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1.30 s</text>
+  <line x1="542" y1="292" x2="560" y2="292" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="567" y="296" font-size="11.0" font-weight="600" fill="#334155">36x36 Pigeonhole</text>
+  <text x="732" y="296" font-size="10.2" fill="#64748b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">4.81 s</text>
+  <line x1="542" y1="312" x2="560" y2="312" stroke="#d97706" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 4"/>
+  <text x="567" y="316" font-size="11.0" font-weight="600" fill="#334155">49x49 Bipartite</text>
+  <text x="732" y="316" font-size="10.2" fill="#64748b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">7.03 s</text>
+</svg>

@@ -3,9 +3,19 @@
         <title>Blog of the Dad</title>
         <link>https://blog.dawnofthe.dad/</link>
         <description>Technical website about dawnofthe.dad and the like</description>
-        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Thu, 03 Dec 2026 18:30:00 -0800</lastBuildDate>
+        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Sat, 05 Dec 2026 00:00:00 -0800</lastBuildDate>
             <atom:link href="https://blog.dawnofthe.dad/index.xml" rel="self" type="application/rss+xml" />
         <item>
+    <title>All-Different Variants, Revisited</title>
+    <link>https://blog.dawnofthe.dad/posts/all-different-variants-revisited/</link>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 -0800</pubDate><author>
+        <name>Andrei</name>
+    </author><guid>https://blog.dawnofthe.dad/posts/all-different-variants-revisited/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="/all-different-revisited-header.svg" referrerpolicy="no-referrer">
+            </div><p>A while back, I <a href="https://blog.dawnofthe.dad/posts/all-different-variants/" rel="">compared five implementations of the <em>all-different</em> constraint</a> on generalized NxN Sudokus: Binary, Basic, Sparse, Pigeonhole, and Bipartite. The takeaway back then was a fairly tidy trade-off. Sparse and Basic were fastest on 16x16 grids, Binary dragged under the weight of too many small constraints, Pigeonhole held up reasonably well as grids grew, and Bipartite pulled away on 25x25 and 36x36 with steady, predictable runtimes.</p>
+<p>Since then, the solver went through a <a href="https://blog.dawnofthe.dad/posts/faster-search/" rel="">heavy optimization pass</a> - packing live domains into <code>uint64</code> bitsets, adding <a href="https://blog.dawnofthe.dad/posts/bitmask-propagation/" rel="">custom propagators</a>, and <a href="https://blog.dawnofthe.dad/posts/flattening-search-state/" rel="">flattening search state</a> out of Go maps into dense slices - along with targeted rewrites of Bipartite, Sparse, and Binary. I wanted to re-run the original study to see how much faster things got, which conclusions held up, and which ones flipped.</p>]]></description>
+</item><item>
     <title>Solitude, Part 3: The Oracle</title>
     <link>https://blog.dawnofthe.dad/posts/solitude-oracle-and-strategist/</link>
     <pubDate>Thu, 03 Dec 2026 18:30:00 -0800</pubDate><author>
@@ -108,12 +118,5 @@
     <description><![CDATA[<div class="featured-image">
                 <img src="/xword.png" referrerpolicy="no-referrer">
             </div><p>My <a href="https://dawnofthe.dad/crossword" target="_blank" rel="noopener noreferrer">crossword builder</a> is essentially composed of two major parts: the frontend and the backend. The frontend is in JavaScript, while the backend is written in Go. In this post I&rsquo;ll talk about how each side works, and how the two communicate with each other.</p>]]></description>
-</item><item>
-    <title>Testing</title>
-    <link>https://blog.dawnofthe.dad/posts/testing/</link>
-    <pubDate>Sun, 31 Mar 2024 19:38:45 -0800</pubDate><author>
-        <name>Andrei</name>
-    </author><guid>https://blog.dawnofthe.dad/posts/testing/</guid>
-    <description><![CDATA[<p>Testing is almost universal in software development, yet it&rsquo;s common to treat it like a chore, or an after thought. Sure, test-driven development (TDD) is a means to influence what the public interface should look like by having the developer pretend the class already exists, and then implementing it to make the tests pass&hellip; but how often is TDD applied? And how often is it applied <em>consistently</em>? What&rsquo;s the magic test-coverage percentage that you (or your lead) are satisfied with, and why that number, in particular? What the heck is &ldquo;shifting left&rdquo;, and how religiously shoud you stick to the test pyramid? Can automated testing happen in production?</p>]]></description>
 </item></channel>
 </rss>

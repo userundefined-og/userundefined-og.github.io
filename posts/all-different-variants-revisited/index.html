@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noodp" /><title>All-Different Variants, Revisited - Blog of the Dad</title><meta name="Description" content="Re-running the 2023 all-different Sudoku benchmark after bitset domains, custom propagators, and bipartite matching optimizations"><meta property="og:url" content="https://blog.dawnofthe.dad/posts/all-different-variants-revisited/">
+	<meta property="og:site_name" content="Blog of the Dad">
+	<meta property="og:title" content="All-Different Variants, Revisited">
+	<meta property="og:description" content="Re-running the 2023 all-different Sudoku benchmark after bitset domains, custom propagators, and bipartite matching optimizations">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-12-05T00:00:00-08:00">
+		<meta property="article:modified_time" content="2026-12-05T00:00:00-08:00">
+		<meta property="article:tag" content="Algorithms">
+		<meta property="article:tag" content="Go">
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="All-Different Variants, Revisited">
+	<meta name="twitter:description" content="Re-running the 2023 all-different Sudoku benchmark after bitset domains, custom propagators, and bipartite matching optimizations">
+<meta name="application-name" content="Blog of the Dad">
+<meta name="apple-mobile-web-app-title" content="Blog of the Dad">
+
+<meta name="theme-color" content="#f8f8f8"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" >
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<link rel="canonical" href="https://blog.dawnofthe.dad/posts/all-different-variants-revisited/" ><link rel="prev" href="https://blog.dawnofthe.dad/posts/solitude-oracle-and-strategist/" >
+<link rel="stylesheet" href="/css/main.min.css"><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context": "https://schema.org","@type": "BlogPosting",
+        "headline": "All-Different Variants, Revisited",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://blog.dawnofthe.dad/posts/all-different-variants-revisited/"
+        },"image": ["https://blog.dawnofthe.dad/all-different-revisited-header.svg"],"genre": "posts","keywords":["Algorithms","Go"],"wordcount":  2611 ,
+        "url": "https://blog.dawnofthe.dad/posts/all-different-variants-revisited/","datePublished": "2026-12-05T00:00:00-08:00","dateModified": "2026-12-05T00:00:00-08:00","publisher": {
+            "@type": "Organization",
+            "name": "Andrei"},"author": {
+                "@type": "Person",
+                "name": "Andrei",
+                "url": "/"
+            },"description": "Re-running the 2023 all-different Sudoku benchmark after bitset domains, custom propagators, and bipartite matching optimizations"
+    }</script></head>
+
+<body data-instant-intensity="viewport" ><script type="text/javascript">
+        function setTheme(theme) {
+          document.body.setAttribute('theme', theme); 
+          document.documentElement.className = theme;
+          document.documentElement.style.setProperty('color-scheme', theme === 'light' ? 'light' : 'dark');
+          if (theme === 'light') {
+            document.documentElement.classList.remove('tw-dark')
+          } else {
+            document.documentElement.classList.add('tw-dark')
+          }
+          window.theme = theme;   
+          window.isDark = window.theme !== 'light' 
+        }
+        function saveTheme(theme) {window.localStorage && localStorage.setItem('theme', theme);}
+        function getMeta(metaName) {const metas = document.getElementsByTagName('meta'); for (let i = 0; i < metas.length; i++) if (metas[i].getAttribute('name') === metaName) return metas[i]; return '';}
+        function syncThemeFromStorage() {
+            if (window.localStorage && localStorage.getItem('theme')) {
+                let theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    setTheme(theme);
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    setTheme('dark');
+                } else {
+                    setTheme('light');
+                }
+            } else {
+                if ('' === 'light' || '' === 'dark')
+                    setTheme(''), saveTheme('');
+                else saveTheme('auto'), window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? setTheme('dark') : setTheme('light');
+            }
+            let metaColors = {'light': '#f8f8f8','dark': '#161b22'};
+            let themeMeta = getMeta('theme-color');
+            if (themeMeta) themeMeta.content = metaColors[document.body.getAttribute('theme')];
+        }
+        syncThemeFromStorage();
+        window.switchThemeEventSet = new Set();
+        document.addEventListener('prerenderingchange', syncThemeFromStorage);
+        window.addEventListener('pageshow', function (e) { if (e.persisted) syncThemeFromStorage(); });
+        window.addEventListener('storage', function (e) { if (e.key === 'theme') syncThemeFromStorage(); });
+    </script>
+    <div id="back-to-top"></div>
+    <div id="mask"></div><div class="wrapper"><header class="desktop tw:print:hidden!" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="Blog of the Dad"><img class="tw:inline tw:align-text-bottom tw:mr-1" src="/android-chrome-192x192.png" alt="Blog of the Dad" height="32" width="32">Blog of the Dad</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item"
+                    href="/posts/" > Posts </a><a class="menu-item"
+                    href="/tags/" > Tags </a><a class="menu-item"
+                    href="/categories/" > Categories </a><span class="menu-item delimiter"></span><button class="menu-item theme-switch" aria-label="Switch Theme">
+                    <svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M8 256c0 136.966 111.033 248 248 248s248-111.034 248-248S392.966 8 256 8 8 119.033 8 256zm248 184V72c101.705 0 184 82.311 184 184 0 101.705-82.311 184-184 184z"/></svg>
+                </button></div>
+        </div>
+    </div>
+</header><header class="mobile tw:print:hidden!" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="Blog of the Dad"><img class="tw:inline tw:align-text-bottom tw:mr-1" src="/android-chrome-192x192.png" alt="Blog of the Dad" height="32" width="32">Blog of the Dad</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle-mobile">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="menu" id="menu-mobile"><a class="menu-item" href="/posts/" title="" >Posts</a><a class="menu-item" href="/tags/" title="" >Tags</a><a class="menu-item" href="/categories/" title="" >Categories</a><button class="menu-item theme-switch tw:w-full" aria-label="Switch Theme">
+                <svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M8 256c0 136.966 111.033 248 248 248s248-111.034 248-248S392.966 8 256 8 8 119.033 8 256zm248 184V72c101.705 0 184 82.311 184 184 0 101.705-82.311 184-184 184z"/></svg>
+            </button></div>
+    </div>
+</header>
+<div class="search-dropdown desktop">
+    <div id="search-dropdown-desktop"></div>
+</div>
+<div class="search-dropdown mobile">
+    <div id="search-dropdown-mobile"></div>
+</div><main class="main">
+            <div class="container"><div class="toc tw:print:hidden!" id="toc-auto">
+        <h2 class="toc-title">Contents</h2>
+        <div class="toc-content" id="toc-content-auto"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-five-variants-at-a-glance">The five variants at a glance</a></li>
+    <li><a href="#what-changed-under-the-hood">What changed under the hood</a></li>
+    <li><a href="#before-and-after-on-the-same-hardware">Before and after on the same hardware</a></li>
+    <li><a href="#comparing-performance">Comparing performance</a>
+      <ul>
+        <li><a href="#the-setup">The setup</a></li>
+        <li><a href="#16x16-grids">16x16 grids</a></li>
+        <li><a href="#larger-instances-25x25">Larger instances (25x25)</a></li>
+        <li><a href="#even-larger-instances-36x36-and-49x49">Even larger instances (36x36 and 49x49)</a></li>
+      </ul>
+    </li>
+    <li><a href="#a-surprise-side-effect-domwdeg-tie-breaking">A surprise side-effect: DomWDeg tie-breaking</a></li>
+    <li><a href="#revised-takeaways">Revised takeaways</a></li>
+  </ul>
+</nav></div>
+    </div><dialog id="toc-dialog" class="tw:max-w-full tw:w-full tw:max-h-full tw:h-full tw:ml-16">
+        <div class="toc tw:mx-4 tw:max-w-full">
+            <h2 class="tw:mx-0 tw:my-6 tw:uppercase tw:text-2xl">Contents</h2>
+            <div class="toc-content"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-five-variants-at-a-glance">The five variants at a glance</a></li>
+    <li><a href="#what-changed-under-the-hood">What changed under the hood</a></li>
+    <li><a href="#before-and-after-on-the-same-hardware">Before and after on the same hardware</a></li>
+    <li><a href="#comparing-performance">Comparing performance</a>
+      <ul>
+        <li><a href="#the-setup">The setup</a></li>
+        <li><a href="#16x16-grids">16x16 grids</a></li>
+        <li><a href="#larger-instances-25x25">Larger instances (25x25)</a></li>
+        <li><a href="#even-larger-instances-36x36-and-49x49">Even larger instances (36x36 and 49x49)</a></li>
+      </ul>
+    </li>
+    <li><a href="#a-surprise-side-effect-domwdeg-tie-breaking">A surprise side-effect: DomWDeg tie-breaking</a></li>
+    <li><a href="#revised-takeaways">Revised takeaways</a></li>
+  </ul>
+</nav></div>
+        </div>
+    </dialog><script>document.getElementsByTagName("main")[0].setAttribute("autoTOC", "true")</script><article class="page single tw:print:w-full! tw:print:max-w-none! tw:print:m-0! tw:print:p-0!"><h1 class="single-title" data-pagefind-meta="date:2026-12-05" data-pagefind-body>All-Different Variants, Revisited</h1><div class="post-meta">
+            <div class="post-meta-line">
+                <span class="post-author"><img class="tw:inline-block tw:max-h-4 tw:rounded-full tw:translate-y-[-2px] tw:mr-1" src="/drd.jpg" alt="Andrei avatar" height="16" width="16"><a href="/" title="Author" rel=" author" class="author">Andrei</a>
+                </span>&nbsp;<span class="post-category">included in </span>&nbsp;<span class="post-category">category <a href="/categories/constructive-search/"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M464 128H272l-54.63-54.63c-6-6-14.14-9.37-22.63-9.37H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h416c26.51 0 48-21.49 48-48V176c0-26.51-21.49-48-48-48zm0 272H48V112h140.12l54.63 54.63c6 6 14.14 9.37 22.63 9.37H464v224z"/></svg>Constructive Search</a></span></div>
+            <div class="post-meta-line"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M148 288h-40c-6.6 0-12-5.4-12-12v-40c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12zm108-12v-40c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12zm96 0v-40c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12zm-96 96v-40c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12zm-96 0v-40c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12zm192 0v-40c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12zm96-260v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V112c0-26.5 21.5-48 48-48h48V12c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v52h128V12c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v52h48c26.5 0 48 21.5 48 48zm-48 346V160H48v298c0 3.3 2.7 6 6 6h340c3.3 0 6-2.7 6-6z"/></svg>&nbsp;<time datetime="2026-12-05">2026-12-05</time>&nbsp;<svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M497.9 142.1l-46.1 46.1c-4.7 4.7-12.3 4.7-17 0l-111-111c-4.7-4.7-4.7-12.3 0-17l46.1-46.1c18.7-18.7 49.1-18.7 67.9 0l60.1 60.1c18.8 18.7 18.8 49.1 0 67.9zM284.2 99.8L21.6 362.4.4 483.9c-2.9 16.4 11.4 30.6 27.8 27.8l121.5-21.3 262.6-262.6c4.7-4.7 4.7-12.3 0-17l-111-111c-4.8-4.7-12.4-4.7-17.1 0zM124.1 339.9c-5.5-5.5-5.5-14.3 0-19.8l154-154c5.5-5.5 14.3-5.5 19.8 0s5.5 14.3 0 19.8l-154 154c-5.5 5.5-14.3 5.5-19.8 0zM88 424h48v36.3l-64.5 11.3-31.1-31.1L51.7 376H88v48z"/></svg>&nbsp;2611 words&nbsp;
+                    <svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.8-104.4l-84.9-61.7c-3.1-2.3-4.9-5.9-4.9-9.7V116c0-6.6 5.4-12 12-12h32c6.6 0 12 5.4 12 12v141.7l66.8 48.6c5.4 3.9 6.5 11.4 2.6 16.8L334.6 349c-3.9 5.3-11.4 6.5-16.8 2.6z"/></svg>&nbsp;12 minutes&nbsp;</div>
+        </div><div class="featured-image"><a class="lightgallery" href="/all-different-revisited-header.svg" title="Re-running the 2023 all-different Sudoku benchmark after bitset domains, custom propagators, and bipartite matching optimizations" data-thumbnail="/all-different-revisited-header.svg" data-light-src="/all-different-revisited-header.svg" data-dark-src="/all-different-revisited-header-dark.svg" data-width="2400"><img class="theme-img-light" loading="eager" src="/all-different-revisited-header.svg" alt="Re-running the 2023 all-different Sudoku benchmark after bitset domains, custom propagators, and bipartite matching optimizations">
+<img class="theme-img-dark" loading="eager" src="/all-different-revisited-header-dark.svg" alt="Re-running the 2023 all-different Sudoku benchmark after bitset domains, custom propagators, and bipartite matching optimizations"></a></div><div class="details toc tw:print:block!" id="toc-static" data-kept="">
+                <div class="details-summary toc-title">
+                    <span>Contents</span>
+                    <span class="details-icon"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"/></svg></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-five-variants-at-a-glance">The five variants at a glance</a></li>
+    <li><a href="#what-changed-under-the-hood">What changed under the hood</a></li>
+    <li><a href="#before-and-after-on-the-same-hardware">Before and after on the same hardware</a></li>
+    <li><a href="#comparing-performance">Comparing performance</a>
+      <ul>
+        <li><a href="#the-setup">The setup</a></li>
+        <li><a href="#16x16-grids">16x16 grids</a></li>
+        <li><a href="#larger-instances-25x25">Larger instances (25x25)</a></li>
+        <li><a href="#even-larger-instances-36x36-and-49x49">Even larger instances (36x36 and 49x49)</a></li>
+      </ul>
+    </li>
+    <li><a href="#a-surprise-side-effect-domwdeg-tie-breaking">A surprise side-effect: DomWDeg tie-breaking</a></li>
+    <li><a href="#revised-takeaways">Revised takeaways</a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content" data-pagefind-body><p>A while back, I <a href="https://blog.dawnofthe.dad/posts/all-different-variants/" rel="">compared five implementations of the <em>all-different</em> constraint</a> on generalized NxN Sudokus: Binary, Basic, Sparse, Pigeonhole, and Bipartite. The takeaway back then was a fairly tidy trade-off. Sparse and Basic were fastest on 16x16 grids, Binary dragged under the weight of too many small constraints, Pigeonhole held up reasonably well as grids grew, and Bipartite pulled away on 25x25 and 36x36 with steady, predictable runtimes.</p>
+<p>Since then, the solver went through a <a href="https://blog.dawnofthe.dad/posts/faster-search/" rel="">heavy optimization pass</a> - packing live domains into <code>uint64</code> bitsets, adding <a href="https://blog.dawnofthe.dad/posts/bitmask-propagation/" rel="">custom propagators</a>, and <a href="https://blog.dawnofthe.dad/posts/flattening-search-state/" rel="">flattening search state</a> out of Go maps into dense slices - along with targeted rewrites of Bipartite, Sparse, and Binary. I wanted to re-run the original study to see how much faster things got, which conclusions held up, and which ones flipped.</p>
+<h2 id="the-five-variants-at-a-glance" class="headerLink">
+    <a href="#the-five-variants-at-a-glance" class="header-mark"></a>The five variants at a glance</h2><p>An <em>all-different</em> constraint applies to a group of variables that cannot share values - in Sudoku, each row, column, and sub-grid box is one such group. The five implementations enforce the exact same rule on a complete board, trading off how early they spot dead ends against how much work each check does:</p>
+<div id="alldiff-deck-variants" class="stp-deck" tabindex="0" aria-label="Interactive 5-slide overview of the five all-different variants"></div>
+<noscript><img src="/alldiff-variants-overview.svg" alt="Overview of the five all-different constraint variants" /></noscript>
+<script defer src="/alldiff-slides.js"></script>
+<h2 id="what-changed-under-the-hood" class="headerLink">
+    <a href="#what-changed-under-the-hood" class="header-mark"></a>What changed under the hood</h2><p>Every variant picked up some free speed from the shared engine changes: <code>uint64</code> bitset live domains, dense integer variable IDs instead of <code>map[*Variable]</code> lookups, lock-free domain checks during search, and a single shared slice for undoing prunings on backtrack. On top of that, three of the five <em>all-different</em> variants were reworked directly while two stayed untouched:</p>
+<ul>
+<li><strong>Bipartite</strong> dropped its duplicate <code>map[int]map[int]bool</code> adjacency graph and value-index map. The Hopcroft-Karp matcher now reads edges straight from each variable&rsquo;s live domain bitset, reuses a single BFS queue slice, and pins a candidate <code>(variable, value)</code> pair in place with no temporary map allocations. Even better, <code>Supported()</code> now returns in constant time whenever the tested pair is already part of the current maximum matching:
+<div class="code-block highlight is-open show-line-numbers  tw:group tw:my-2">
+  <div class="
+    
+    tw:flex 
+    tw:flex-row
+    tw:flex-1 
+    tw:justify-between 
+    tw:w-full tw:bg-bgColor-secondary
+    ">      
+    <button 
+      class="
+        code-block-button
+        tw:mx-2 
+        tw:flex
+        tw:flex-row
+        tw:flex-1"
+      aria-hidden="true">
+          <span class="tw:group-[.is-open]:rotate-90 tw:transition-[transform] tw:duration-500 tw:ease-in-out tw:print:hidden! tw:w-min tw:h-min tw:my-1 tw:mx-1"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"/></svg></span>
+          <span class="tw:select-none tw:my-1! tw:block">go</span>
+      </button>
+
+   <div class="tw:flex">
+      <button 
+        class="
+          line-number-button
+          tw:mx-2 
+          tw:hidden 
+          tw:group-[.is-open]:block 
+          tw:group-[.show-line-numbers]:text-fgColor-link 
+          tw:print:hidden!" 
+        title="Toggle line numbers"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M61.77 401l17.5-20.15a19.92 19.92 0 0 0 5.07-14.19v-3.31C84.34 356 80.5 352 73 352H16a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8h22.83a157.41 157.41 0 0 0-11 12.31l-5.61 7c-4 5.07-5.25 10.13-2.8 14.88l1.05 1.93c3 5.76 6.29 7.88 12.25 7.88h4.73c10.33 0 15.94 2.44 15.94 9.09 0 4.72-4.2 8.22-14.36 8.22a41.54 41.54 0 0 1-15.47-3.12c-6.49-3.88-11.74-3.5-15.6 3.12l-5.59 9.31c-3.72 6.13-3.19 11.72 2.63 15.94 7.71 4.69 20.38 9.44 37 9.44 34.16 0 48.5-22.75 48.5-44.12-.03-14.38-9.12-29.76-28.73-34.88zM496 224H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zm0-160H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16zm0 320H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zM16 160h64a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8H64V40a8 8 0 0 0-8-8H32a8 8 0 0 0-7.14 4.42l-8 16A8 8 0 0 0 24 64h8v64H16a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8zm-3.91 160H80a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8H41.32c3.29-10.29 48.34-18.68 48.34-56.44 0-29.06-25-39.56-44.47-39.56-21.36 0-33.8 10-40.46 18.75-4.37 5.59-3 10.84 2.8 15.37l8.58 6.88c5.61 4.56 11 2.47 16.12-2.44a13.44 13.44 0 0 1 9.46-3.84c3.33 0 9.28 1.56 9.28 8.75C51 248.19 0 257.31 0 304.59v4C0 316 5.08 320 12.09 320z"/></svg></button>
+
+      <button 
+        class="
+          wrap-code-button
+          tw:select-none 
+          tw:mx-2 
+          tw:hidden 
+          tw:group-[.is-open]:block 
+          tw:group-[.is-wrap]:text-fgColor-link 
+          tw:print:hidden!" 
+        title="Toggle code wrap"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z"/></svg></button>
+      
+      <button 
+        class="
+          copy-code-button
+          tw:select-none
+          tw:mx-2 
+          tw:hidden
+          tw:group-[.is-open]:block
+          tw:hover:text-fgColor-link 
+          tw:print:hidden!"
+        title="Copy code">
+          <span class="copy-icon tw:block"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M433.941 65.941l-51.882-51.882A48 48 0 0 0 348.118 0H176c-26.51 0-48 21.49-48 48v48H48c-26.51 0-48 21.49-48 48v320c0 26.51 21.49 48 48 48h224c26.51 0 48-21.49 48-48v-48h80c26.51 0 48-21.49 48-48V99.882a48 48 0 0 0-14.059-33.941zM266 464H54a6 6 0 0 1-6-6V150a6 6 0 0 1 6-6h74v224c0 26.51 21.49 48 48 48h96v42a6 6 0 0 1-6 6zm128-96H182a6 6 0 0 1-6-6V54a6 6 0 0 1 6-6h106v88c0 13.255 10.745 24 24 24h88v202a6 6 0 0 1-6 6zm6-256h-64V48h9.632c1.591 0 3.117.632 4.243 1.757l48.368 48.368a6 6 0 0 1 1.757 4.243V112z"/></svg></span>
+          <span class="check-icon tw:hidden"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"/></svg></span>
+      </button>
+        
+      <button 
+        class="
+          tw:select-none 
+          tw:mx-2 
+          tw:block 
+          tw:group-[.is-open]:hidden 
+          tw:print:hidden!" 
+        disabled
+        aria-hidden="true"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M328 256c0 39.8-32.2 72-72 72s-72-32.2-72-72 32.2-72 72-72 72 32.2 72 72zm104-72c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72zm-352 0c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72z"/></svg></button>
+    </div>
+  </div>
+  <pre style="counter-reset: codeblock;" class="tw:block tw:m-0 tw:p-0"><code 
+    id="codeblock-id-1" 
+    class="
+      chroma 
+      tw:block! 
+      tw:p-0
+      tw:m-0
+      tw:transition-[max-height] 
+      tw:duration-500 
+      tw:ease-in-out 
+      tw:group-[.is-closed]:max-h-0! 
+      tw:group-[.is-wrap]:text-wrap
+      tw:overflow-y-hidden
+      tw:overflow-x-auto
+      tw:scrollbar-thin
+      "><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">a</span><span class="w"> </span><span class="o">*</span><span class="nx">allDiffBipartite</span><span class="p">)</span><span class="w"> </span><span class="nf">Supported</span><span class="p">(</span><span class="nx">supV</span><span class="w"> </span><span class="o">*</span><span class="nx">model</span><span class="p">.</span><span class="nx">Variable</span><span class="p">,</span><span class="w"> </span><span class="nx">supVal</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="p">!</span><span class="nx">supV</span><span class="p">.</span><span class="nf">LiveDomain</span><span class="p">().</span><span class="nf">Contains</span><span class="p">(</span><span class="nx">supVal</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="nx">varI</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">a</span><span class="p">.</span><span class="nx">varIndicies</span><span class="p">[</span><span class="nx">supV</span><span class="p">]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="nx">valI</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">supVal</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">a</span><span class="p">.</span><span class="nx">minVal</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="nx">a</span><span class="p">.</span><span class="nx">bipartiteMatcher</span><span class="p">.</span><span class="nx">matchingSize</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="nx">a</span><span class="p">.</span><span class="nx">vs</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">a</span><span class="p">.</span><span class="nx">bipartiteMatcher</span><span class="p">.</span><span class="nx">pairU</span><span class="p">[</span><span class="nx">varI</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nx">valI</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">	</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">return</span><span class="w"> </span><span class="nx">a</span><span class="p">.</span><span class="nx">bipartiteMatcher</span><span class="p">.</span><span class="nf">runPinned</span><span class="p">(</span><span class="nx">varI</span><span class="p">,</span><span class="w"> </span><span class="nx">valI</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="nx">a</span><span class="p">.</span><span class="nx">vs</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre>
+</div>
+</li>
+<li><strong>Sparse</strong> replaced its <code>claimedValues</code> map with a flat slice of counts and implemented the optional custom <code>Propagate()</code> method. Instead of search polling <code>Supported()</code> on every live value of every peer variable, Sparse pushes prunings directly - one bit check per unassigned peer for the single value just assigned:
+<div class="code-block highlight is-open show-line-numbers  tw:group tw:my-2">
+  <div class="
+    
+    tw:flex 
+    tw:flex-row
+    tw:flex-1 
+    tw:justify-between 
+    tw:w-full tw:bg-bgColor-secondary
+    ">      
+    <button 
+      class="
+        code-block-button
+        tw:mx-2 
+        tw:flex
+        tw:flex-row
+        tw:flex-1"
+      aria-hidden="true">
+          <span class="tw:group-[.is-open]:rotate-90 tw:transition-[transform] tw:duration-500 tw:ease-in-out tw:print:hidden! tw:w-min tw:h-min tw:my-1 tw:mx-1"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"/></svg></span>
+          <span class="tw:select-none tw:my-1! tw:block">go</span>
+      </button>
+
+   <div class="tw:flex">
+      <button 
+        class="
+          line-number-button
+          tw:mx-2 
+          tw:hidden 
+          tw:group-[.is-open]:block 
+          tw:group-[.show-line-numbers]:text-fgColor-link 
+          tw:print:hidden!" 
+        title="Toggle line numbers"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M61.77 401l17.5-20.15a19.92 19.92 0 0 0 5.07-14.19v-3.31C84.34 356 80.5 352 73 352H16a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8h22.83a157.41 157.41 0 0 0-11 12.31l-5.61 7c-4 5.07-5.25 10.13-2.8 14.88l1.05 1.93c3 5.76 6.29 7.88 12.25 7.88h4.73c10.33 0 15.94 2.44 15.94 9.09 0 4.72-4.2 8.22-14.36 8.22a41.54 41.54 0 0 1-15.47-3.12c-6.49-3.88-11.74-3.5-15.6 3.12l-5.59 9.31c-3.72 6.13-3.19 11.72 2.63 15.94 7.71 4.69 20.38 9.44 37 9.44 34.16 0 48.5-22.75 48.5-44.12-.03-14.38-9.12-29.76-28.73-34.88zM496 224H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zm0-160H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16zm0 320H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zM16 160h64a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8H64V40a8 8 0 0 0-8-8H32a8 8 0 0 0-7.14 4.42l-8 16A8 8 0 0 0 24 64h8v64H16a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8zm-3.91 160H80a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8H41.32c3.29-10.29 48.34-18.68 48.34-56.44 0-29.06-25-39.56-44.47-39.56-21.36 0-33.8 10-40.46 18.75-4.37 5.59-3 10.84 2.8 15.37l8.58 6.88c5.61 4.56 11 2.47 16.12-2.44a13.44 13.44 0 0 1 9.46-3.84c3.33 0 9.28 1.56 9.28 8.75C51 248.19 0 257.31 0 304.59v4C0 316 5.08 320 12.09 320z"/></svg></button>
+
+      <button 
+        class="
+          wrap-code-button
+          tw:select-none 
+          tw:mx-2 
+          tw:hidden 
+          tw:group-[.is-open]:block 
+          tw:group-[.is-wrap]:text-fgColor-link 
+          tw:print:hidden!" 
+        title="Toggle code wrap"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z"/></svg></button>
+      
+      <button 
+        class="
+          copy-code-button
+          tw:select-none
+          tw:mx-2 
+          tw:hidden
+          tw:group-[.is-open]:block
+          tw:hover:text-fgColor-link 
+          tw:print:hidden!"
+        title="Copy code">
+          <span class="copy-icon tw:block"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M433.941 65.941l-51.882-51.882A48 48 0 0 0 348.118 0H176c-26.51 0-48 21.49-48 48v48H48c-26.51 0-48 21.49-48 48v320c0 26.51 21.49 48 48 48h224c26.51 0 48-21.49 48-48v-48h80c26.51 0 48-21.49 48-48V99.882a48 48 0 0 0-14.059-33.941zM266 464H54a6 6 0 0 1-6-6V150a6 6 0 0 1 6-6h74v224c0 26.51 21.49 48 48 48h96v42a6 6 0 0 1-6 6zm128-96H182a6 6 0 0 1-6-6V54a6 6 0 0 1 6-6h106v88c0 13.255 10.745 24 24 24h88v202a6 6 0 0 1-6 6zm6-256h-64V48h9.632c1.591 0 3.117.632 4.243 1.757l48.368 48.368a6 6 0 0 1 1.757 4.243V112z"/></svg></span>
+          <span class="check-icon tw:hidden"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"/></svg></span>
+      </button>
+        
+      <button 
+        class="
+          tw:select-none 
+          tw:mx-2 
+          tw:block 
+          tw:group-[.is-open]:hidden 
+          tw:print:hidden!" 
+        disabled
+        aria-hidden="true"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M328 256c0 39.8-32.2 72-72 72s-72-32.2-72-72 32.2-72 72-72 72 32.2 72 72zm104-72c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72zm-352 0c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72z"/></svg></button>
+    </div>
+  </div>
+  <pre style="counter-reset: codeblock;" class="tw:block tw:m-0 tw:p-0"><code 
+    id="codeblock-id-2" 
+    class="
+      chroma 
+      tw:block! 
+      tw:p-0
+      tw:m-0
+      tw:transition-[max-height] 
+      tw:duration-500 
+      tw:ease-in-out 
+      tw:group-[.is-closed]:max-h-0! 
+      tw:group-[.is-wrap]:text-wrap
+      tw:overflow-y-hidden
+      tw:overflow-x-auto
+      tw:scrollbar-thin
+      "><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">a</span><span class="w"> </span><span class="o">*</span><span class="nx">allDiffSparse</span><span class="p">)</span><span class="w"> </span><span class="nf">Propagate</span><span class="p">(</span><span class="nx">changedVar</span><span class="w"> </span><span class="o">*</span><span class="nx">model</span><span class="p">.</span><span class="nx">Variable</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="nx">pruner</span><span class="w"> </span><span class="nx">model</span><span class="p">.</span><span class="nx">ValuePruner</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="nx">model</span><span class="p">.</span><span class="nx">Variable</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="nx">val</span><span class="p">,</span><span class="w"> </span><span class="nx">ok</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">changedVar</span><span class="p">.</span><span class="nf">AssignedValue</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="p">!</span><span class="nx">ok</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="kc">nil</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">for</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">other</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">range</span><span class="w"> </span><span class="nx">a</span><span class="p">.</span><span class="nx">vs</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="nx">other</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nx">changedVar</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">!</span><span class="nx">other</span><span class="p">.</span><span class="nf">IsSet</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">other</span><span class="p">.</span><span class="nf">LiveDomain</span><span class="p">().</span><span class="nf">Contains</span><span class="p">(</span><span class="nx">val</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">			</span><span class="k">if</span><span class="w"> </span><span class="p">!</span><span class="nx">pruner</span><span class="p">.</span><span class="nf">PruneFromVar</span><span class="p">(</span><span class="nx">other</span><span class="p">,</span><span class="w"> </span><span class="nx">val</span><span class="p">,</span><span class="w"> </span><span class="nx">changedVar</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">				</span><span class="k">return</span><span class="w"> </span><span class="nx">other</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">			</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">		</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">return</span><span class="w"> </span><span class="kc">nil</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre>
+</div>
+</li>
+<li><strong>Binary</strong> got a quiet fix that turned out to matter a lot. In the 2023 code, <code>binaryConstraint.Supported(v, val)</code> temporarily called <code>v.Set(val)</code> and <code>defer v.Clear()</code> (firing listeners and mutexes on every value check) before running a nested loop over both domains. Now it leaves the variable alone and scans only the other variable&rsquo;s live domain bitset, stopping at the first valid partner.</li>
+<li><strong>Basic and Pigeonhole</strong> were not touched. Both still rely on the fallback <code>Supported()</code> polling loop. Basic still scans every variable in the constraint on each check (with a small closure allocation when a peer has one value left), and Pigeonhole still allocates a fresh <code>map[int]bool</code> on every single <code>Supported()</code> call.</li>
+</ul>
+<h2 id="before-and-after-on-the-same-hardware" class="headerLink">
+    <a href="#before-and-after-on-the-same-hardware" class="header-mark"></a>Before and after on the same hardware</h2><p>Comparing fresh numbers straight against the 2023 charts would mix software improvements with three years of Go compiler updates and different hardware. To keep the comparison honest, I checked out the exact commit from the original post (<code>225bc42</code>) and ran both versions on the same CPU using Go 1.26 (interleaving the 16x16 variants round-robin so CPU clock changes couldn&rsquo;t skew ratios between fast and slow runs).</p>
+<p><a class="lightgallery" href="/plots/alldiff-v2-speedup.svg" title="Same-hardware median runtime comparison: Nov 2023 vs. current solver" data-thumbnail="/plots/alldiff-v2-speedup.svg" data-light-src="/plots/alldiff-v2-speedup.svg" data-dark-src="/plots/alldiff-v2-speedup-dark.svg" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/plots/alldiff-v2-speedup.svg" alt="Same-hardware median runtime comparison: Nov 2023 vs. current solver">
+<img class="tw:inline theme-img-dark" loading="lazy" src="/plots/alldiff-v2-speedup-dark.svg" alt="Same-hardware median runtime comparison: Nov 2023 vs. current solver"></a></p>
+<p>Every single variant got faster, though the gains split cleanly along who got rewritten and who didn&rsquo;t:</p>
+<ul>
+<li><strong>Binary</strong> was the biggest surprise, jumping <strong>24x</strong> faster on 16x16 (96 ms down to 4.0 ms) and <strong>25x</strong> faster at the 25x25 median (1.38 s down to 56 ms).</li>
+<li><strong>Sparse</strong> dropped <strong>11.7x</strong> on 16x16 (5.1 ms down to 0.43 ms) and <strong>42x</strong> on 25x25 (434 ms down to 10.3 ms, helped along by the tie-breaking shift below; <strong>10.6x</strong> with random ties).</li>
+<li><strong>Bipartite</strong> sped up <strong>4.8x</strong> on 16x16 (76 ms to 16.0 ms), <strong>4.2x</strong> on 25x25 (722 ms to 171 ms), and <strong>4.2x</strong> on 36x36 (5.49 s to 1.30 s).</li>
+<li><strong>Pigeonhole</strong> and <strong>Basic</strong>, left untouched, picked up roughly <strong>2x</strong> from the bitset domains and flattened search state underneath (plus a bonus on 25x25 from a tie-breaking quirk I&rsquo;ll come back to below - that&rsquo;s the gap between the blue and amber dots in the chart above).</li>
+</ul>
+<h2 id="comparing-performance" class="headerLink">
+    <a href="#comparing-performance" class="header-mark"></a>Comparing performance</h2><h3 id="the-setup" class="headerLink">
+    <a href="#the-setup" class="header-mark"></a>The setup</h3><p>The benchmark setup matches the <a href="https://blog.dawnofthe.dad/posts/all-different-variants/#the-setup" rel="">original post</a>: empty generalized NxN Sudokus solved to the first solution using the <code>DomWDeg</code> variable heuristic, a random value heuristic, and forward checking after each assignment. I ran 1,000 instances per variant on 16x16, 200 per variant on 25x25 (capped at 60 seconds), and 100 each for Bipartite and Pigeonhole on 36x36 (plus 10 capped runs for the three simpler variants and a 20-run peek at 49x49).</p>
+<h3 id="16x16-grids" class="headerLink">
+    <a href="#16x16-grids" class="header-mark"></a>16x16 grids</h3><p>Starting with steps taken, the ordering hasn&rsquo;t changed, though Bipartite got even cleaner:</p>
+<p><a class="lightgallery" href="/plots/alldiff-v2-16-steps.svg" title="16x16 Sudoku - steps taken" data-thumbnail="/plots/alldiff-v2-16-steps.svg" data-light-src="/plots/alldiff-v2-16-steps.svg" data-dark-src="/plots/alldiff-v2-16-steps-dark.svg" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/plots/alldiff-v2-16-steps.svg" alt="16x16 Sudoku - steps taken">
+<img class="tw:inline theme-img-dark" loading="lazy" src="/plots/alldiff-v2-16-steps-dark.svg" alt="16x16 Sudoku - steps taken"></a></p>
+<p>Bipartite solves <strong>96.9%</strong> of 16x16 boards in exactly 257 steps - zero backtracks, with a worst case of 337 steps across all 1,000 runs. Pigeonhole follows close behind (69.0% zero-backtrack, median 257). Basic (297 median) still takes slightly fewer steps than Binary (339) and Sparse (340), for the same reason as before: Basic checks peers with one remaining live value even before they are assigned, whereas Sparse only triggers on assignment.</p>
+<p>Runtime, though, looks quite different from 2023:</p>
+<p><a class="lightgallery" href="/plots/alldiff-v2-16-time.svg" title="16x16 Sudoku - runtime" data-thumbnail="/plots/alldiff-v2-16-time.svg" data-light-src="/plots/alldiff-v2-16-time.svg" data-dark-src="/plots/alldiff-v2-16-time-dark.svg" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/plots/alldiff-v2-16-time.svg" alt="16x16 Sudoku - runtime">
+<img class="tw:inline theme-img-dark" loading="lazy" src="/plots/alldiff-v2-16-time-dark.svg" alt="16x16 Sudoku - runtime"></a></p>
+<ul>
+<li><strong>Sparse</strong> is now in a league of its own on 16x16: <strong>0.43 ms</strong> median, 0.61 ms at the 90th percentile, and 10.2 ms worst case across 1,000 runs. Over 95% of Sparse runs finish under 0.72 ms - more than 20x faster than Bipartite&rsquo;s median.</li>
+<li><strong>Basic</strong> comes in second at <strong>3.75 ms</strong> median, though its tail stretches to 121 ms.</li>
+<li><strong>Binary</strong> is the big rank-order flip: at <strong>4.00 ms</strong> median (31.6 ms max), it jumped right past Bipartite and now sits virtually tied with Basic. In 2023 it was slower than Bipartite (96 ms vs. 76 ms on this machine); once <code>Supported()</code> stopped mutating variables on every check, evaluating 120 tiny bitset checks turned out to be cheap.</li>
+<li><strong>Bipartite</strong> sits fourth at <strong>16.0 ms</strong> median, still showing that signature vertical wall (p10 to p90 spans 15.0 ms to 17.9 ms).</li>
+<li><strong>Pigeonhole</strong> falls to dead last at <strong>47.9 ms</strong> median - over 100x slower than Sparse and 3.0x slower than Bipartite - because it still allocates a map on every <code>Supported()</code> call.</li>
+</ul>
+<h3 id="larger-instances-25x25" class="headerLink">
+    <a href="#larger-instances-25x25" class="header-mark"></a>Larger instances (25x25)</h3><p>On 25x25 grids with a 60-second cap, timeouts are rare across all five variants:</p>
+<ul>
+<li>Sparse: 1/200 runs timed out.</li>
+<li>Binary: 1/200 runs timed out.</li>
+<li>Basic: 0/200 runs timed out (max 48.7 s).</li>
+<li>Bipartite and Pigeonhole: 0/200 timed out.</li>
+</ul>
+<p><a class="lightgallery" href="/plots/alldiff-v2-25-steps.svg" title="25x25 Sudoku - steps taken" data-thumbnail="/plots/alldiff-v2-25-steps.svg" data-light-src="/plots/alldiff-v2-25-steps.svg" data-dark-src="/plots/alldiff-v2-25-steps-dark.svg" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/plots/alldiff-v2-25-steps.svg" alt="25x25 Sudoku - steps taken">
+<img class="tw:inline theme-img-dark" loading="lazy" src="/plots/alldiff-v2-25-steps-dark.svg" alt="25x25 Sudoku - steps taken"></a></p>
+<p>In step counts, the gap between the two global constraints and the three simpler ones is as stark as ever. Bipartite finishes in 626 steps at the median (82.0% zero-backtrack, worst case 696 steps out of 200 runs!), and Pigeonhole sits right next to it at 634 median. Meanwhile Basic, Binary, and Sparse still wander anywhere from a few thousand steps into the millions.</p>
+<p><a class="lightgallery" href="/plots/alldiff-v2-25-time.svg" title="25x25 Sudoku - runtime" data-thumbnail="/plots/alldiff-v2-25-time.svg" data-light-src="/plots/alldiff-v2-25-time.svg" data-dark-src="/plots/alldiff-v2-25-time-dark.svg" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/plots/alldiff-v2-25-time.svg" alt="25x25 Sudoku - runtime">
+<img class="tw:inline theme-img-dark" loading="lazy" src="/plots/alldiff-v2-25-time-dark.svg" alt="25x25 Sudoku - runtime"></a></p>
+<p>Runtime tells a much more interesting story than it did in 2023:</p>
+<ul>
+<li><strong>Sparse</strong> is so cheap per step now - averaging around 2 million steps per second across the 200 runs - that even when it takes 15,800 steps at the median, it finishes in <strong>10.3 ms</strong> (16x faster than Bipartite!). In fact, Sparse beats Bipartite on roughly the fastest 75% of runs. Beyond that, the heavy tail still bites: the 90th percentile shoots up to 0.78 seconds, and the single timeout burned through 155 million steps in 60 seconds without finding a solution.</li>
+<li><strong>Binary now beats Basic</strong> at both the median (<strong>56.3 ms</strong> vs. <strong>80.9 ms</strong>) and the 90th percentile (<strong>4.62 s</strong> vs. <strong>6.17 s</strong>), reversing the 2023 result where Binary struggled well behind Basic. Both take nearly the same number of steps (~5k median, ~380k-400k at p90), yet Binary runs more than twice as fast per step (162k vs. 66k steps/sec). Once Binary stopped mutating variables in <code>Supported()</code>, checking a single partner per binary constraint turned out noticeably cheaper than Basic scanning all 25 variables in the group on every candidate check.</li>
+<li><strong>Bipartite</strong> is rock solid: all 200 runs finished under <strong>0.19 seconds</strong> (171 ms median, 176 ms at p90, 184 ms max). Where the 2023 post noted Bipartite completing steadily in 1.5-2 seconds (722 ms on this CPU), it now finishes in under a fifth of a second.</li>
+<li><strong>Pigeonhole</strong> dropped behind <em>every</em> other variant at the median (<strong>555 ms</strong> - 3.2x slower than Bipartite). It still holds up better than the three simpler variants in the high percentiles (95th percentile is 592 ms, max 1.33 s), just with a much wider gap behind Bipartite than before.</li>
+</ul>
+<h3 id="even-larger-instances-36x36-and-49x49" class="headerLink">
+    <a href="#even-larger-instances-36x36-and-49x49" class="header-mark"></a>Even larger instances (36x36 and 49x49)</h3><p>On 36x36 grids, even with a big per-step speedup, the three simpler variants still cannot keep up. Out of 10 runs capped at 60 seconds each:</p>
+<ul>
+<li>Sparse: 6/10 runs timed out (4 solved in 0.42 s, 25.8 s, 35.6 s, and 49.3 s; the timeouts burned up to 72 million steps per minute).</li>
+<li>Binary: 7/10 runs timed out (3 solved in 0.48 s, 1.0 s, and 19.2 s).</li>
+<li>Basic: 9/10 runs timed out (1 solved in 0.74 s).</li>
+</ul>
+<p>Even here, Binary still edges out Basic (3/10 vs. 1/10) while Sparse leads the three at 4/10, though none of the three are viable at this size. That leaves Bipartite and Pigeonhole:</p>
+<p><a class="lightgallery" href="/plots/alldiff-v2-36-steps.svg" title="36x36 Sudoku - steps taken" data-thumbnail="/plots/alldiff-v2-36-steps.svg" data-light-src="/plots/alldiff-v2-36-steps.svg" data-dark-src="/plots/alldiff-v2-36-steps-dark.svg" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/plots/alldiff-v2-36-steps.svg" alt="36x36 Sudoku - steps taken">
+<img class="tw:inline theme-img-dark" loading="lazy" src="/plots/alldiff-v2-36-steps-dark.svg" alt="36x36 Sudoku - steps taken"></a></p>
+<p><a class="lightgallery" href="/plots/alldiff-v2-36-time.svg" title="36x36 and 49x49 Sudoku - runtime" data-thumbnail="/plots/alldiff-v2-36-time.svg" data-light-src="/plots/alldiff-v2-36-time.svg" data-dark-src="/plots/alldiff-v2-36-time-dark.svg" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/plots/alldiff-v2-36-time.svg" alt="36x36 and 49x49 Sudoku - runtime">
+<img class="tw:inline theme-img-dark" loading="lazy" src="/plots/alldiff-v2-36-time-dark.svg" alt="36x36 and 49x49 Sudoku - runtime"></a></p>
+<p>On 36x36, Bipartite finishes 100/100 runs in <strong>1.30 seconds</strong> median (1.41 s at p90, 1.46 s max), solving 60% of boards in exactly 1,297 steps with zero backtracks and never exceeding 1,542 steps. Pigeonhole solves 100/100 in <strong>4.81 seconds</strong> median - now <strong>3.7x slower</strong> than Bipartite, compared to ~2.2x slower in the 2023 code - and its tail still gets bumpy, stretching out to 116 seconds on its hardest run (650k steps).</p>
+<p>Because 36x36 Bipartite was down to 1.3 seconds, I pushed one size larger to <strong>49x49</strong> (2,401 cells, plotted as the dashed line above). Bipartite solved 20/20 boards in <strong>7.03 seconds</strong> median - with the entire 20-run spread fitting between 6.84 s and 7.52 s, and 5 of those 20 boards finishing in exactly 2,402 steps with zero backtracks. That puts 49x49 Bipartite not far behind 36x36 Pigeonhole (4.81 s), and nearly matching what 36x36 Bipartite took in the 2023 code on this CPU (5.49 s). For comparison, three 49x49 runs with Pigeonhole averaged 29.0 seconds.</p>
+<h2 id="a-surprise-side-effect-domwdeg-tie-breaking" class="headerLink">
+    <a href="#a-surprise-side-effect-domwdeg-tie-breaking" class="header-mark"></a>A surprise side-effect: DomWDeg tie-breaking</h2><p>If you compare the step-count plots here with the <a href="https://blog.dawnofthe.dad/posts/all-different-variants/" rel="">2023 post</a>, something might jump out at you. The logical strength of Bipartite didn&rsquo;t change at all - it still checks whether a maximum matching exists - yet on 36x36 its median steps dropped from thousands down to 1,297, with zero backtracks on 60% of runs. How did pure speed optimizations change the search tree?</p>
+<p>It came down to a quiet side-effect of <a href="https://blog.dawnofthe.dad/posts/flattening-search-state/#variable-ids-locks-and-undoing-prunings" rel="">flattening search state</a>. In 2023, <code>DomWDegVariableHeuristic</code> iterated over <code>Tracker</code>&rsquo;s <code>map[*Variable]bool</code> of unbound variables. On an empty Sudoku, many cells tie for the lowest score, so Go&rsquo;s randomized map iteration acted as accidental random tie-breaking. Once variables moved into a dense slice sorted by name (<code>00x00</code>, <code>00x01</code>, &hellip;), <code>DomWDeg</code> started breaking ties lexicographically - sweeping systematically across rows and blocks instead of jumping randomly around the grid (while still picking random values for each cell).</p>
+<p>To separate pure code speedups from that ordering change, I ran an extra set of benchmarks on the current solver with randomized <code>DomWDeg</code> tie-breaking restored:</p>
+<p><a class="lightgallery" href="/plots/alldiff-v2-tiebreak.svg" title="Isolating the DomWDeg tie-breaking effect" data-thumbnail="/plots/alldiff-v2-tiebreak.svg" data-light-src="/plots/alldiff-v2-tiebreak.svg" data-dark-src="/plots/alldiff-v2-tiebreak-dark.svg" data-width="2400"><img class="tw:inline theme-img-light" loading="lazy" src="/plots/alldiff-v2-tiebreak.svg" alt="Isolating the DomWDeg tie-breaking effect">
+<img class="tw:inline theme-img-dark" loading="lazy" src="/plots/alldiff-v2-tiebreak-dark.svg" alt="Isolating the DomWDeg tie-breaking effect"></a></p>
+<p>Two things stand out:</p>
+<ol>
+<li><strong>The zero-backtrack jump really was tie-breaking.</strong> Restoring random ties drops Bipartite&rsquo;s zero-backtrack rates right back to 2023 territory (66.5% on 16x16, 27.0% on 25x25, and 3.3% on 36x36, where median steps jump from 1,297 back up to 4,748 and the worst case reaches 39,351). The simpler variants benefited from deterministic tie-breaking too on 25x25: Sparse&rsquo;s median dropped from 41.1 ms to 10.3 ms, Binary from 143 ms to 56.3 ms, and Basic from 215 ms to 80.9 ms. Filling an empty Sudoku in a steady row-by-row sweep simply leaves cleaner subproblems than scattering early choices across the board.</li>
+<li><strong>Code optimizations still did the heavy lifting on runtime.</strong> Even with randomized ties restored, the current solver is <strong>4.2x</strong> faster on 16x16 Bipartite (18.2 ms vs. 76.4 ms), <strong>3.6x</strong> faster on 25x25 Bipartite (198 ms vs. 722 ms), and <strong>3.5x</strong> faster on 36x36 Bipartite (1.59 s vs. 5.49 s) - along with <strong>10.0x</strong> on 16x16 Sparse and <strong>26x</strong> on 16x16 Binary. Notice also that taking nearly 4x as many steps on 36x36 Bipartite (4,748 vs. 1,297) only added 22% to median runtime (1.59 s vs. 1.30 s), because most of the matching work happens near the top of the tree when domains are wide, while backtracks happen near the bottom when only a few candidates remain.</li>
+</ol>
+<h2 id="revised-takeaways" class="headerLink">
+    <a href="#revised-takeaways" class="header-mark"></a>Revised takeaways</h2><p>Re-running the study after tuning reshaped the trade-offs in a few ways I didn&rsquo;t quite expect:</p>
+<ul>
+<li><strong>Sparse pulled further ahead on small and medium grids.</strong> Adding a custom propagator and flat count slice turned Sparse into a blur: sub-millisecond (0.43 ms) on 16x16, and faster than Bipartite on about 75% of 25x25 runs despite taking orders of magnitude more steps. The heavy tail is still there, so it still isn&rsquo;t a safe pick when consistent runtimes matter or grids get large, though pairing it with restarts would probably carry it surprisingly far on 25x25.</li>
+<li><strong>Binary is no longer the slowpoke of the simple variants.</strong> Removing the accidental variable mutations in <code>Supported()</code> flipped Binary from trailing Bipartite on 16x16 and dragging behind Basic on 25x25 to beating Bipartite on 16x16 and beating Basic on both 25x25 and 36x36. Keeping constraints small and simple actually pays off once the hidden overhead is gone.</li>
+<li><strong>Pigeonhole got left behind.</strong> Without incremental tracking or a bitset-based union of live domains, allocating a map on every <code>Supported()</code> call hurts far more now that the rest of the solver is fast. It is now dead last on 16x16, slower than every other variant at the median on 25x25, and nearly 4x slower than Bipartite on 36x36 and 49x49. (Replacing its <code>map[int]bool</code> with a quick bitwise OR across live domain bitsets would probably close a good chunk of that gap!)</li>
+<li><strong>Bipartite is even stronger where it counts.</strong> Reading directly from live domain bitsets and short-circuiting already-matched pairs gave it a 4x-5x speedup while keeping its flat, predictable CDFs - taking 36x36 down to ~1.3 seconds and making 49x49 comfortable in ~7 seconds.</li>
+<li><strong>Check step counts when optimizing search infrastructure.</strong> Swapping a map for a sorted slice wasn&rsquo;t supposed to change search behavior, yet it quietly handed <code>DomWDeg</code> much cleaner tie-breaking on empty grids. Measuring steps alongside wall-clock time caught that right away instead of letting us credit all of it to bitsets.</li>
+</ul>
+<p>There is still plenty of room to push further - rewriting Pigeonhole to union bitsets instead of allocating maps, trying <a href="https://www.ijcai.org/Proceedings/03/Papers/036.pdf" target="_blank" rel="noopener noreferrer">Regin&rsquo;s all-different algorithm</a> so Bipartite can prune all unsupported values in one pass instead of polling <code>Supported()</code> one candidate at a time, or seeing how far restarts carry Sparse on 25x25. For now, though, the old rule of thumb still holds, just with much sharper lines: Sparse when speed on easy/sparse domains wins, Binary if you want dead-simple code that isn&rsquo;t slow anymore, and Bipartite whenever consistency or problem size matters.</p></div>
+
+        <div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>Updated on 2026-12-05</span>
+            </div>
+            <div class="post-info-license"></div>
+        </div>
+        <div class="post-info-line tw:print:hidden!">
+            <div class="post-info-md"></div>
+            <div class="post-info-share"></div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <div class="post-tags"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M497.941 225.941L286.059 14.059A48 48 0 0 0 252.118 0H48C21.49 0 0 21.49 0 48v204.118a48 48 0 0 0 14.059 33.941l211.882 211.882c18.744 18.745 49.136 18.746 67.882 0l204.118-204.118c18.745-18.745 18.745-49.137 0-67.882zM112 160c-26.51 0-48-21.49-48-48s21.49-48 48-48 48 21.49 48 48-21.49 48-48 48zm513.941 133.823L421.823 497.941c-18.745 18.745-49.137 18.745-67.882 0l-.36-.36L527.64 323.522c16.999-16.999 26.36-39.6 26.36-63.64s-9.362-46.641-26.36-63.64L331.397 0h48.721a48 48 0 0 1 33.941 14.059l211.882 211.882c18.745 18.745 18.745 49.137 0 67.882z"/></svg>&nbsp;<a href="/tags/algorithms/">Algorithms</a>,&nbsp;<a href="/tags/go/">Go</a></div>
+        <div class="tw:print:hidden!">
+            <span><button class="tw:text-fgColor-link-muted tw:hover:text-fgColor-link-muted-hover" onclick="window.history.back();">Back</button></span>&nbsp;|&nbsp;<span><a href="/">Home</a></span>
+        </div>
+    </div>
+
+    <div class="post-nav tw:print:hidden"><a href="/posts/solitude-oracle-and-strategist/" class="prev" rel="prev" title="Solitude, Part 3: The Oracle"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M31.7 239l136-136c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9L127.9 256l96.4 96.4c9.4 9.4 9.4 24.6 0 33.9L201.7 409c-9.4 9.4-24.6 9.4-33.9 0l-136-136c-9.5-9.4-9.5-24.6-.1-34z"/></svg>Solitude, Part 3: The Oracle</a></div>
+</div>
+</article></div>
+        </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">
+                    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.170.1">Hugo</a>&nbsp;|&nbsp;Theme - <a href="https://github.com/HEIGE-PCloud/DoIt" target="_blank" rel="noopener noreferrer" title="DoIt 1.0.2"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M402.3 344.9l32-32c5-5 13.7-1.5 13.7 5.7V464c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V112c0-26.5 21.5-48 48-48h273.5c7.1 0 10.7 8.6 5.7 13.7l-32 32c-1.5 1.5-3.5 2.3-5.7 2.3H48v352h352V350.5c0-2.1.8-4.1 2.3-5.6zm156.6-201.8L296.3 405.7l-90.4 10c-26.2 2.9-48.5-19.2-45.6-45.6l10-90.4L432.9 17.1c22.9-22.9 59.9-22.9 82.7 0l43.2 43.2c22.9 22.9 22.9 60 .1 82.8zM460.1 174L402 115.9 216.2 301.8l-7.3 65.3 65.3-7.3L460.1 174zm64.8-79.7l-43.2-43.2c-4.1-4.1-10.8-4.1-14.8 0L436 82l58.1 58.1 30.9-30.9c4-4.2 4-10.8-.1-14.9z"/></svg> DoIt</a>
+                </div><div class="footer-line"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 448c-110.532 0-200-89.451-200-200 0-110.531 89.451-200 200-200 110.532 0 200 89.451 200 200 0 110.532-89.451 200-200 200zm107.351-101.064c-9.614 9.712-45.53 41.396-104.065 41.396-82.43 0-140.484-61.425-140.484-141.567 0-79.152 60.275-139.401 139.762-139.401 55.531 0 88.738 26.62 97.593 34.779a11.965 11.965 0 0 1 1.936 15.322l-18.155 28.113c-3.841 5.95-11.966 7.282-17.499 2.921-8.595-6.776-31.814-22.538-61.708-22.538-48.303 0-77.916 35.33-77.916 80.082 0 41.589 26.888 83.692 78.277 83.692 32.657 0 56.843-19.039 65.726-27.225 5.27-4.857 13.596-4.039 17.82 1.738l19.865 27.17a11.947 11.947 0 0 1-1.152 15.518z"/></svg>2026<span class="author">&nbsp;<a href="/" target="_blank" rel="noopener noreferrer">Andrei</a></span></div>
+            <div class="footer-line"></div>
+            <div class="footer-line">
+            </div>
+        </div></footer></div>
+
+    <div id="fixed-buttons" class="print:!tw-hidden"><a href="#back-to-top" id="back-to-top-button" class="fixed-button tw-transition-opacity tw-opacity-0" title="Back to Top">
+            <svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M34.9 289.5l-22.2-22.2c-9.4-9.4-9.4-24.6 0-33.9L207 39c9.4-9.4 24.6-9.4 33.9 0l194.3 194.3c9.4 9.4 9.4 24.6 0 33.9L413 289.4c-9.5 9.5-25 9.3-34.3-.4L264 168.6V456c0 13.3-10.7 24-24 24h-32c-13.3 0-24-10.7-24-24V168.6L69.2 289.1c-9.3 9.8-24.8 10-34.3.4z"/></svg>
+        </a></div><link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="/lib/lightgallery/lightgallery.min.css">
+        <noscript><link rel="stylesheet" href="/lib/lightgallery/lightgallery.min.css"></noscript>
+<script>window.config={"comment":{},"lightGallery":{"actualSize":false,"exThumbImage":"data-thumbnail","hideBarsDelay":2000,"selector":".lightgallery","speed":400,"thumbContHeight":80,"thumbWidth":80,"thumbnail":true}};</script><script
+    src="/lib/lightgallery/lightgallery.min.js"
+    
+      defer
+    
+  ></script><script
+    src="/lib/lightgallery/lg-thumbnail.min.js"
+    
+      defer
+    
+  ></script><script
+    src="/lib/lightgallery/lg-zoom.min.js"
+    
+      defer
+    
+  ></script><script
+    src="/js/lightgallery-theme.js"
+    
+      defer
+    
+  ></script><script
+    src="/js/theme.min.js"
+    
+      defer
+    
+  ></script><script>
+            window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());
+            gtag('config', 'G-WS2FCBYJLF');
+        </script><script
+    src="https://www.googletagmanager.com/gtag/js?id=G-WS2FCBYJLF"
+    async
+  ></script><script type="speculationrules">
+        {
+          "prerender": [
+            {
+              "where": { "href_matches": "/*" },
+              "eagerness": "moderate"
+            }
+          ]
+        }
+    </script>
+      
+</body>
+
+</html>

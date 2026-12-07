@@ -11,13 +11,13 @@
 
   <rect x="76" y="128" width="650" height="270" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
   <rect x="76.0" y="128" width="156.5" height="270" fill="#f8fafc"/>
-      <text x="154.2" y="420" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.04em">SPRING (D1-7)</text>
+      <text x="154.2" y="420" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">Spring (D1–7)</text>
 <rect x="232.5" y="128" width="168.5" height="270" fill="#ffffff"/>
-      <text x="316.7" y="420" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.04em">SUMMER (D8-14)</text>
+      <text x="316.7" y="420" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">Summer (D8–14)</text>
 <rect x="401.0" y="128" width="168.5" height="270" fill="#f8fafc"/>
-      <text x="485.3" y="420" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.04em">AUTUMN (D15-21)</text>
+      <text x="485.3" y="420" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">Autumn (D15–21)</text>
 <rect x="569.5" y="128" width="156.5" height="270" fill="#ffffff"/>
-      <text x="647.8" y="420" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.04em">WINTER (D22-28)</text>
+      <text x="647.8" y="420" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">Winter (D22–28)</text>
 
   
     <line x1="76" y1="398.0" x2="726" y2="398.0" stroke="#e2e8f0" stroke-width="1"/>

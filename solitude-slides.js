@@ -132,7 +132,7 @@
 
     root.innerHTML = deckHeaderHtml(
       'Generating and grading a daily hex island',
-      'Step through landmark placement, river routing, 100-point grading, and Easy/Hard calibration',
+      'Landmark placement, river routing, 100-point grading, and difficulty calibration',
       SLIDES
     ) +
     '<div class="stp-body">' +
@@ -304,7 +304,7 @@
 
     root.innerHTML = deckHeaderHtml(
       'How live Charter hints catch the shade trap',
-      'Step through the sapling shade trap, sunny riverbank placement, and fog-safe explore pins',
+      'Sapling shade traps, sunny riverbank placement, and fog-safe explore pins',
       SLIDES
     ) +
     '<div class="stp-body">' +
@@ -642,7 +642,7 @@
 
     root.innerHTML = deckHeaderHtml(
       'Drawing a 2.5D island frame in five passes',
-      'Step through the baked-in tile bugs and each pass of the separated &lt;canvas&gt; renderer',
+      'Baked-in tile bugs and each pass of the separated &lt;canvas&gt; renderer',
       SLIDES
     ) +
     '<div class="stp-wide-stage l2-vis"></div>' +
@@ -1272,7 +1272,7 @@
 
     root.innerHTML = deckHeaderHtml(
       'Four steps to Master Strategist and Island Oracle',
-      'Step through width vs. depth scores, the CSP + rolling beam, fog scrubbing, and 21-seed results',
+      'Width vs. depth scores, Charter CSP + rolling beam, fog scrubbing, and 21-seed results',
       SLIDES
     ) +
     '<div class="stp-wide-stage d2-vis"></div>' +

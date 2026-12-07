@@ -333,7 +333,7 @@
     mountWideDeck(
       root,
       'Modeling a shift with 64-bit start masks',
-      'Step through how toy order, drying time, cocoa breaks, and binary search prove Gold',
+      'Toy order, drying time, cocoa breaks, and deadline binary search',
       [
         {
           pill: '1. Raw domains',
@@ -416,7 +416,7 @@
     mountWideDeck(
       root,
       'Storing per-elf queues instead of manual timestamps',
-      'Step through how the left-packer slides tasks past toy steps, drying gaps, and cocoa breaks',
+      'How the left-packer slides tasks past toy steps, drying gaps, and cocoa breaks',
       [
         {
           pill: '1. Opening locks',

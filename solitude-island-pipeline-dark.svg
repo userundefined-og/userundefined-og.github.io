@@ -29,7 +29,7 @@
 
   <!-- Middle 5x20 Buckets -->
   <rect x="220" y="50" width="310" height="226" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
-  <text x="234" y="70" font-size="11.5" font-weight="700" fill="#8b949e" letter-spacing="0.03em">FIVE 20-POINT BUCKETS</text>
+  <text x="234" y="70" font-size="12" font-weight="700" fill="#e6edf3">Five 20-point buckets</text>
   <text x="234" y="90" font-size="11" font-weight="700" fill="#e6edf3">Opening flow</text>
       <text x="234" y="104" font-size="10" fill="#c9d1d9">Driftwood &lt;= 4, wild food &lt;= 5, fresh water</text>
       <rect x="462" y="84" width="54" height="16" rx="4" fill="#13233a" stroke="#58a6ff" stroke-width="1"/>
@@ -53,7 +53,7 @@
 
   <!-- Right Compact Tier Matrix -->
   <rect x="544" y="50" width="214" height="226" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
-  <text x="558" y="70" font-size="11.5" font-weight="700" fill="#8b949e" letter-spacing="0.03em">CHARTER TIER TARGETS</text>
+  <text x="558" y="70" font-size="12" font-weight="700" fill="#e6edf3">Charter tier targets</text>
 
   <text x="634" y="96" font-size="10.5" font-weight="700" fill="#e6edf3" text-anchor="middle">Easy</text>
   <text x="684" y="96" font-size="10.5" font-weight="700" fill="#e6edf3" text-anchor="middle">Med</text>

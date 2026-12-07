@@ -1,0 +1,749 @@
+(function () {
+  var MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
+  var PIECE_COLORS = {
+    green:  { fill: '#16a34a', stroke: '#16a34a', txtCls: 'stp-g-val-green' },
+    blue:   { fill: '#2563eb', stroke: '#2563eb', txtCls: 'stp-g-val-blue' },
+    amber:  { fill: '#d97706', stroke: '#d97706', txtCls: 'stp-g-val-amber' },
+    red:    { fill: '#dc2626', stroke: '#dc2626', txtCls: 'stp-g-val-red' },
+    purple: { fill: '#9333ea', stroke: '#9333ea', txtCls: 'stp-g-lbl' },
+    teal:   { fill: '#0d9488', stroke: '#0d9488', txtCls: 'stp-g-lbl' }
+  };
+
+  function zoomBtnHtml() {
+    return '<button type="button" class="stp-btn stp-btn-zoom" data-lightbox-toggle aria-expanded="false" aria-label="Zoom in" title="Zoom in">' +
+      '<span class="stp-zoom-in">' +
+        '<svg class="stp-zoom-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' +
+          '<circle cx="6.8" cy="6.8" r="4.8"/><line x1="10.4" y1="10.4" x2="14.2" y2="14.2"/>' +
+          '<line x1="6.8" y1="4.6" x2="6.8" y2="9"/><line x1="4.6" y1="6.8" x2="9" y2="6.8"/>' +
+        '</svg>Zoom' +
+      '</span>' +
+      '<span class="stp-zoom-out">' +
+        '<svg class="stp-zoom-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' +
+          '<circle cx="6.8" cy="6.8" r="4.8"/><line x1="10.4" y1="10.4" x2="14.2" y2="14.2"/>' +
+          '<line x1="4.6" y1="6.8" x2="9" y2="6.8"/>' +
+        '</svg>Zoom out' +
+      '</span>' +
+    '</button>';
+  }
+
+  function deckHeaderHtml(title, sub, slides) {
+    var pillsHtml = slides.map(function (s, idx) {
+      return '<button type="button" class="stp-pill" data-idx="' + idx + '">' + s.pill + '</button>';
+    }).join('');
+    var pillCols = slides.length === 5 ? 'stp-pills-5' : 'stp-pills-4';
+    return '<div class="stp-head">' +
+        '<div class="stp-head-txt">' +
+          '<div class="stp-title">' + title + '</div>' +
+          '<div class="stp-sub">' + sub + '</div>' +
+        '</div>' +
+        '<div class="stp-controls">' +
+          '<button type="button" class="stp-btn stp-play" aria-pressed="false" aria-label="Play walkthrough">&#9654; Play</button>' +
+          '<button type="button" class="stp-btn stp-prev" aria-label="Previous slide">&#9664;</button>' +
+          '<button type="button" class="stp-btn stp-next" aria-label="Next slide">&#9654;</button>' +
+          zoomBtnHtml() +
+        '</div>' +
+      '</div>' +
+      '<div class="stp-pills ' + pillCols + '" role="tablist">' + pillsHtml + '</div>';
+  }
+
+  function wireDeckControls(root, count, renderSlide) {
+    var cur = 0;
+    var timer = null;
+    var pills = Array.prototype.slice.call(root.querySelectorAll('.stp-pill'));
+    var playBtn = root.querySelector('.stp-play');
+    root.setAttribute('data-lightbox-widget', 'true');
+
+    function stopPlay() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      if (playBtn) {
+        playBtn.setAttribute('aria-pressed', 'false');
+        playBtn.innerHTML = '&#9654; Play';
+      }
+    }
+
+    function togglePlay() {
+      if (timer) {
+        stopPlay();
+        return;
+      }
+      if (playBtn) {
+        playBtn.setAttribute('aria-pressed', 'true');
+        playBtn.innerHTML = '&#10074;&#10074; Pause';
+      }
+      cur = (cur + 1) % count;
+      renderSlide(cur, pills);
+      timer = setInterval(function () {
+        if (!document.body.contains(root)) {
+          stopPlay();
+          return;
+        }
+        cur = (cur + 1) % count;
+        renderSlide(cur, pills);
+      }, 2500);
+    }
+
+    if (playBtn) {
+      playBtn.addEventListener('click', togglePlay);
+    }
+    root.querySelector('.stp-prev').addEventListener('click', function () {
+      stopPlay();
+      cur = (cur + count - 1) % count;
+      renderSlide(cur, pills);
+    });
+    root.querySelector('.stp-next').addEventListener('click', function () {
+      stopPlay();
+      cur = (cur + 1) % count;
+      renderSlide(cur, pills);
+    });
+    pills.forEach(function (btn, idx) {
+      btn.addEventListener('click', function () {
+        stopPlay();
+        cur = idx;
+        renderSlide(cur, pills);
+      });
+    });
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stopPlay();
+        cur = (cur + 1) % count;
+        renderSlide(cur, pills);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stopPlay();
+        cur = (cur + count - 1) % count;
+        renderSlide(cur, pills);
+      }
+    });
+
+    renderSlide(0, pills);
+  }
+
+  function syncPills(pills, idx) {
+    pills.forEach(function (b, i) {
+      b.classList.toggle('is-active', i === idx);
+    });
+  }
+
+  // Top-to-bottom layout: explanatory card ABOVE the visual stage so context always comes first.
+  function mountWideDeck(root, title, sub, slides) {
+    if (!root) return;
+    root.innerHTML = deckHeaderHtml(title, sub, slides) +
+      '<div class="stp-caption-card stp-caption-top">' +
+        '<div class="stp-slide-title ts-title"></div>' +
+        '<p class="stp-p ts-txt"></p>' +
+      '</div>' +
+      '<div class="stp-wide-stage ts-vis" style="margin-bottom:0"></div>';
+
+    var visEl = root.querySelector('.ts-vis');
+    var titleEl = root.querySelector('.ts-title');
+    var txtEl = root.querySelector('.ts-txt');
+
+    wireDeckControls(root, slides.length, function (idx, pills) {
+      syncPills(pills, idx);
+      var s = slides[idx];
+      titleEl.textContent = s.title;
+      txtEl.textContent = s.txt;
+      visEl.innerHTML = s.html;
+    });
+  }
+
+  function splitCard(vb, inner) {
+    return '<div class="stp-split-card"><svg viewBox="' + vb + '" class="stp-map-svg" xmlns="http://www.w3.org/2000/svg">' + inner + '</svg></div>';
+  }
+
+  function cellKey(r, c) { return r + ',' + c; }
+
+  function blockerSvg(x, y, s) {
+    var pad = s * 0.27;
+    return '<rect x="' + (x + 1).toFixed(1) + '" y="' + (y + 1).toFixed(1) + '" width="' + (s - 2).toFixed(1) + '" height="' + (s - 2).toFixed(1) + '" rx="3" fill="#373e47" stroke="#6e7681" stroke-width="1"/>' +
+      '<line x1="' + (x + pad).toFixed(1) + '" y1="' + (y + pad).toFixed(1) + '" x2="' + (x + s - pad).toFixed(1) + '" y2="' + (y + s - pad).toFixed(1) + '" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>' +
+      '<line x1="' + (x + s - pad).toFixed(1) + '" y1="' + (y + pad).toFixed(1) + '" x2="' + (x + pad).toFixed(1) + '" y2="' + (y + s - pad).toFixed(1) + '" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>';
+  }
+
+  function piecePerimeterSvg(cells, ox, oy, s, stroke, width, dash, extraCls) {
+    var map = {};
+    cells.forEach(function (pt) { map[cellKey(pt[0], pt[1])] = true; });
+    var out = [];
+    var dashAttr = dash ? ' stroke-dasharray="' + dash + '"' : '';
+    var clsAttr = extraCls ? ' class="' + extraCls + '"' : '';
+    cells.forEach(function (pt) {
+      var r = pt[0], c = pt[1];
+      var x0 = ox + c * s, y0 = oy + r * s, x1 = x0 + s, y1 = y0 + s;
+      if (!map[cellKey(r - 1, c)]) out.push('<line x1="' + x0.toFixed(1) + '" y1="' + y0.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y2="' + y0.toFixed(1) + '" stroke="' + stroke + '" stroke-width="' + width + '" stroke-linecap="round"' + dashAttr + clsAttr + '/>');
+      if (!map[cellKey(r + 1, c)]) out.push('<line x1="' + x0.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="' + stroke + '" stroke-width="' + width + '" stroke-linecap="round"' + dashAttr + clsAttr + '/>');
+      if (!map[cellKey(r, c - 1)]) out.push('<line x1="' + x0.toFixed(1) + '" y1="' + y0.toFixed(1) + '" x2="' + x0.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="' + stroke + '" stroke-width="' + width + '" stroke-linecap="round"' + dashAttr + clsAttr + '/>');
+      if (!map[cellKey(r, c + 1)]) out.push('<line x1="' + x1.toFixed(1) + '" y1="' + y0.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="' + stroke + '" stroke-width="' + width + '" stroke-linecap="round"' + dashAttr + clsAttr + '/>');
+    });
+    return out.join('');
+  }
+
+  function miniPieceSvg(cells, ox, oy, cs, color) {
+    var col = PIECE_COLORS[color] || PIECE_COLORS.blue;
+    var out = [];
+    cells.forEach(function (pt) {
+      var x = ox + pt[1] * cs, y = oy + pt[0] * cs;
+      out.push('<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + cs + '" height="' + cs + '" rx="2" fill="' + col.fill + '" fill-opacity="0.28" stroke="' + col.stroke + '" stroke-width="1.2"/>');
+    });
+    return out.join('');
+  }
+
+  // Top-down board renderer inside split cards (viewBox 0 0 326 226):
+  // Header + subheader always sit ABOVE the grid; zero bottom footers.
+  function renderGridBoard(opts) {
+    var w = opts.w, h = opts.h, s = opts.s || 34;
+    var ox = opts.ox !== undefined ? opts.ox : (326 - w * s) / 2;
+    var oy = opts.oy !== undefined ? opts.oy : 46;
+    var cutMap = {}, blkMap = {};
+    (opts.cutouts || []).forEach(function (pt) { cutMap[cellKey(pt[0], pt[1])] = true; });
+    (opts.blockers || []).forEach(function (pt) { blkMap[cellKey(pt[0], pt[1])] = true; });
+
+    var out = [];
+    if (opts.hdr) {
+      out.push('<text x="163" y="18" class="stp-g-hdr" text-anchor="middle">' + opts.hdr + '</text>');
+    }
+    if (opts.sub) {
+      out.push('<text x="163" y="34" class="stp-g-muted" text-anchor="middle">' + opts.sub + '</text>');
+    }
+
+    for (var r = 0; r < h; r++) {
+      for (var c = 0; c < w; c++) {
+        var x = ox + c * s, y = oy + r * s;
+        var k = cellKey(r, c);
+        if (cutMap[k]) {
+          out.push('<rect x="' + (x + 1.5).toFixed(1) + '" y="' + (y + 1.5).toFixed(1) + '" width="' + (s - 3).toFixed(1) + '" height="' + (s - 3).toFixed(1) + '" rx="3" fill="var(--stp-sub)" stroke="var(--stp-border)" stroke-width="0.9" stroke-dasharray="2.5 2.5"/>');
+        } else if (blkMap[k]) {
+          out.push(blockerSvg(x, y, s));
+        } else {
+          out.push('<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + s + '" height="' + s + '" fill="var(--stp-card)" stroke="var(--stp-border)" stroke-width="1"/>');
+        }
+      }
+    }
+
+    (opts.highlights || []).forEach(function (hl) {
+      var col = PIECE_COLORS[hl.color] || PIECE_COLORS.blue;
+      var styleAttr = hl.delay ? ' style="animation: stpPopIn 0.35s ease-out ' + hl.delay + 's backwards"' : '';
+      var clsAttr = hl.pulse ? ' class="stp-sever-line"' : (hl.pop ? ' class="stp-pop"' : '');
+      var op = hl.opacity !== undefined ? hl.opacity : 0.24;
+      hl.cells.forEach(function (pt) {
+        var x = ox + pt[1] * s, y = oy + pt[0] * s;
+        out.push('<rect x="' + (x + 0.8).toFixed(1) + '" y="' + (y + 0.8).toFixed(1) + '" width="' + (s - 1.6).toFixed(1) + '" height="' + (s - 1.6).toFixed(1) + '" fill="' + col.fill + '" fill-opacity="' + op + '" stroke="' + col.stroke + '" stroke-width="' + (hl.strokeW || 1.3) + '"' + clsAttr + styleAttr + '/>');
+      });
+      if (hl.outline) {
+        out.push(piecePerimeterSvg(hl.cells, ox, oy, s, col.stroke, hl.outlineW || 2.1, hl.dash || '', hl.pulse ? 'stp-sever-line' : ''));
+      }
+    });
+
+    (opts.pieces || []).forEach(function (pc) {
+      var col = PIECE_COLORS[pc.color] || PIECE_COLORS.blue;
+      var op = pc.ghost ? 0.14 : (pc.opacity !== undefined ? pc.opacity : 0.24);
+      var styleAttr = pc.delay ? ' style="animation: stpPopIn 0.38s ease-out ' + pc.delay + 's backwards"' : '';
+      var gOpen = '<g' + (pc.pop && !pc.delay ? ' class="stp-pop"' : '') + styleAttr + '>';
+      out.push(gOpen);
+      pc.cells.forEach(function (pt) {
+        var x = ox + pt[1] * s, y = oy + pt[0] * s;
+        out.push('<rect x="' + (x + 0.6).toFixed(1) + '" y="' + (y + 0.6).toFixed(1) + '" width="' + (s - 1.2).toFixed(1) + '" height="' + (s - 1.2).toFixed(1) + '" fill="' + col.fill + '" fill-opacity="' + op + '" stroke="' + col.stroke + '" stroke-opacity="0.35" stroke-width="0.9"/>');
+      });
+      var dash = pc.ghost ? '4 2.5' : (pc.lift ? '4 2.5' : '');
+      var strokeW = (pc.ghost || pc.lift) ? 2.3 : 2.1;
+      out.push(piecePerimeterSvg(pc.cells, ox, oy, s, col.stroke, strokeW, dash, (pc.pulse ? 'stp-sever-line' : '')));
+      if (pc.label && pc.labelAt) {
+        var lx = ox + (pc.labelAt[1] + 0.5) * s;
+        var ly = oy + (pc.labelAt[0] + 0.5) * s + 3.5;
+        out.push('<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" class="' + col.txtCls + '" style="font-family:' + MONO + ';font-size:10px" text-anchor="middle">' + pc.label + '</text>');
+      }
+      out.push('</g>');
+    });
+
+    (opts.cellLabels || []).forEach(function (lb) {
+      var x = ox + (lb.c + 0.5) * s;
+      var y = oy + (lb.r + 0.5) * s + (lb.dy !== undefined ? lb.dy : 3.5);
+      var cls = lb.cls || 'stp-g-muted';
+      var fs = lb.fs || 9.5;
+      var styleAttr = 'font-family:' + MONO + ';font-size:' + fs + 'px' + (lb.delay ? ';animation:stpPopIn 0.35s ease-out ' + lb.delay + 's backwards' : '');
+      out.push('<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" class="' + cls + '" style="' + styleAttr + '" text-anchor="middle">' + lb.txt + '</text>');
+    });
+
+    return out.join('');
+  }
+
+  // Exact placement generator so cell candidate counts across slides are 100% consistent
+  function normShape(cells) {
+    var mr = 99, mc = 99;
+    cells.forEach(function (p) { if (p[0] < mr) mr = p[0]; if (p[1] < mc) mc = p[1]; });
+    return cells.map(function (p) { return [p[0] - mr, p[1] - mc]; }).sort(function (a, b) {
+      return a[0] - b[0] || a[1] - b[1];
+    });
+  }
+
+  function uniqueOrients(base) {
+    var seen = {}, out = [], cur = normShape(base);
+    for (var f = 0; f < 2; f++) {
+      for (var rot = 0; rot < 4; rot++) {
+        var k = cur.map(function (p) { return p[0] + ',' + p[1]; }).join(';');
+        if (!seen[k]) { seen[k] = true; out.push(cur); }
+        cur = normShape(cur.map(function (p) { return [p[1], -p[0]]; }));
+      }
+      cur = normShape(base.map(function (p) { return [p[0], -p[1]]; }));
+    }
+    return out;
+  }
+
+  var F5_CUT = [[0,0],[0,4],[4,0],[4,4]];
+  var F5_BLK = [[2,2]];
+  var P_T4   = [[0,1],[0,2],[0,3],[1,2]];
+  var P_L4_1 = [[1,0],[1,1],[2,0],[3,0]];
+  var P_P5   = [[1,3],[1,4],[2,3],[2,4],[3,4]];
+  var P_L4_2 = [[2,1],[3,1],[4,1],[4,2]];
+  var P_L3   = [[3,2],[3,3],[4,3]];
+
+  // =========================================================================
+  // DECK 1: Open-Square Exact Cover in 64 Bits (#tessera-deck-csp)
+  // =========================================================================
+  function mountCspDeck(root) {
+    if (!root) return;
+
+    var blocked = {};
+    F5_CUT.concat(F5_BLK).forEach(function (p) { blocked[cellKey(p[0], p[1])] = true; });
+    var trayShapes = [
+      { id: 'T4',   cells: [[0,0],[0,1],[0,2],[1,1]] },
+      { id: 'L4_1', cells: [[0,0],[1,0],[2,0],[0,1]] },
+      { id: 'L4_2', cells: [[0,0],[1,0],[2,0],[0,1]] },
+      { id: 'P5',   cells: [[0,0],[0,1],[1,0],[1,1],[2,1]] },
+      { id: 'L3',   cells: [[0,0],[0,1],[1,1]] }
+    ];
+
+    var allPlacements = [];
+    trayShapes.forEach(function (piece) {
+      uniqueOrients(piece.cells).forEach(function (ori) {
+        for (var r = 0; r < 5; r++) {
+          for (var c = 0; c < 5; c++) {
+            var ok = true, placed = [];
+            for (var i = 0; i < ori.length; i++) {
+              var nr = r + ori[i][0], nc = c + ori[i][1];
+              if (nr < 0 || nr >= 5 || nc < 0 || nc >= 5 || blocked[cellKey(nr, nc)]) { ok = false; break; }
+              placed.push([nr, nc]);
+            }
+            if (ok) allPlacements.push({ id: piece.id, cells: placed });
+          }
+        }
+      });
+    });
+
+    var t4Cover = {};
+    P_T4.forEach(function (p) { t4Cover[cellKey(p[0], p[1])] = true; });
+
+    function countGrid(afterT4) {
+      var counts = [];
+      for (var r = 0; r < 5; r++) { counts[r] = [0, 0, 0, 0, 0]; }
+      allPlacements.forEach(function (pl) {
+        if (afterT4) {
+          if (pl.id === 'T4') return;
+          for (var j = 0; j < pl.cells.length; j++) {
+            if (t4Cover[cellKey(pl.cells[j][0], pl.cells[j][1])]) return;
+          }
+        }
+        pl.cells.forEach(function (pt) { counts[pt[0]][pt[1]]++; });
+      });
+      return counts;
+    }
+
+    var initCounts = countGrid(false);
+    var afterCounts = countGrid(true);
+    var open11Before = initCounts[1][1];
+    var open11After = afterCounts[1][1];
+    var corner01 = initCounts[0][1];
+
+    // Slide 1: Candidate counts per open square + 5-piece tray
+    var s1Labels = [];
+    for (var r = 0; r < 5; r++) {
+      for (var c = 0; c < 5; c++) {
+        if (blocked[cellKey(r, c)]) continue;
+        var isPick = (r === 0 && c === 1);
+        var isWide = (r === 1 && c === 1);
+        s1Labels.push({
+          r: r, c: c, txt: String(initCounts[r][c]),
+          cls: isPick ? 'stp-g-val-blue' : (isWide ? 'stp-g-val-amber' : 'stp-g-muted'),
+          fs: isPick ? 10.5 : 9.2
+        });
+      }
+    }
+    var s1 = '<div class="stp-split stp-split-2">' +
+      splitCard('0 0 326 226', renderGridBoard({
+        w: 5, h: 5, s: 33, oy: 48, cutouts: F5_CUT, blockers: F5_BLK,
+        hdr: 'Legal placements covering each square',
+        sub: 'Blue = tight corner (' + corner01 + ') · Amber = interior (' + open11Before + ')',
+        highlights: [
+          { cells: [[0,1]], color: 'blue', opacity: 0.25, outline: true },
+          { cells: [[1,1]], color: 'amber', opacity: 0.16, strokeW: 1.2 }
+        ],
+        cellLabels: s1Labels
+      })) +
+      splitCard('0 0 326 226',
+        '<text x="14" y="18" class="stp-g-hdr">Why square variables beat piece variables</text>' +
+        '<text x="14" y="34" class="stp-g-muted">Every piece has 20-36 placements, hiding corner bottlenecks</text>' +
+        '<rect x="14" y="46" width="298" height="62" rx="7" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="1.4"/>' +
+        '<text x="26" y="66" class="stp-g-val-blue">Fast-fail heuristic picks corner (0,1) first</text>' +
+        '<text x="26" y="83" class="stp-g-txt">Cutouts cut its options to ' + corner01 + ' (vs. ' + open11Before + ' at (1,1)),</text>' +
+        '<text x="26" y="98" class="stp-g-txt">exposing dead ends twice as fast.</text>' +
+        '<rect x="14" y="118" width="298" height="94" rx="7" class="stp-g-sub"/>' +
+        '<text x="26" y="136" class="stp-g-lbl">5-piece tray (20 squares total, rotated &amp; flipped):</text>' +
+        miniPieceSvg([[0,0],[0,1],[0,2],[1,1]], 26, 150, 12, 'green') +
+        '<text x="44" y="198" class="stp-g-val-green" style="font-family:' + MONO + '" text-anchor="middle">T4</text>' +
+        miniPieceSvg([[0,0],[0,1],[0,2],[1,0]], 84, 150, 12, 'blue') +
+        '<text x="102" y="198" class="stp-g-val-blue" style="font-family:' + MONO + '" text-anchor="middle">L4#1</text>' +
+        miniPieceSvg([[0,0],[0,1],[0,2],[1,0]], 142, 150, 12, 'purple') +
+        '<text x="160" y="198" class="stp-g-lbl" style="font-family:' + MONO + '" text-anchor="middle">L4#2</text>' +
+        miniPieceSvg([[0,0],[0,1],[1,0],[1,1],[1,2]], 200, 150, 12, 'amber') +
+        '<text x="218" y="198" class="stp-g-val-amber" style="font-family:' + MONO + '" text-anchor="middle">P5</text>' +
+        miniPieceSvg([[0,0],[0,1],[1,1]], 264, 150, 12, 'teal') +
+        '<text x="276" y="198" class="stp-g-lbl" style="font-family:' + MONO + '" text-anchor="middle">L3</text>'
+      ) +
+    '</div>';
+
+    // Slide 2: Place T4 -> lock all 4 covered squares to 1 option
+    var s2 = '<div class="stp-split stp-split-2">' +
+      splitCard('0 0 326 226', renderGridBoard({
+        w: 5, h: 5, s: 33, oy: 48, cutouts: F5_CUT, blockers: F5_BLK,
+        hdr: 'Choose T4 on corner (0,1)',
+        sub: 'All 4 covered squares lock to 1 option immediately',
+        pieces: [{ cells: P_T4, color: 'green', pop: true }],
+        cellLabels: [
+          { r: 0, c: 1, txt: '1', cls: 'stp-g-val-green', fs: 10.5 },
+          { r: 0, c: 2, txt: '1', cls: 'stp-g-val-green', fs: 10.5, delay: 0.16 },
+          { r: 0, c: 3, txt: '1', cls: 'stp-g-val-green', fs: 10.5, delay: 0.30 },
+          { r: 1, c: 2, txt: '1', cls: 'stp-g-val-green', fs: 10.5, delay: 0.44 }
+        ]
+      })) +
+      splitCard('0 0 326 226',
+        '<text x="14" y="18" class="stp-g-hdr">Step 1: Lock the rest of the piece</text>' +
+        '<text x="14" y="34" class="stp-g-muted">One placement covers four square variables at once</text>' +
+        '<rect x="14" y="48" width="298" height="92" rx="7" fill="#16a34a" fill-opacity="0.10" stroke="#16a34a" stroke-width="1.4"/>' +
+        '<text x="26" y="70" class="stp-g-val-green" style="font-family:' + MONO + '">(0,1): ' + initCounts[0][1] + ' -&gt; 1 (picked T4)</text>' +
+        '<text x="26" y="88" class="stp-g-txt" style="font-family:' + MONO + '">(0,2): ' + initCounts[0][2] + ' -&gt; 1 (locked to T4)</text>' +
+        '<text x="26" y="106" class="stp-g-txt" style="font-family:' + MONO + '">(0,3): ' + initCounts[0][3] + ' -&gt; 1 (locked to T4)</text>' +
+        '<text x="26" y="124" class="stp-g-txt" style="font-family:' + MONO + '">(1,2): ' + initCounts[1][2] + ' -&gt; 1 (locked to T4)</text>' +
+        '<rect x="14" y="152" width="298" height="58" rx="7" class="stp-g-sub"/>' +
+        '<text x="26" y="172" class="stp-g-lbl">Automatic chain reaction</text>' +
+        '<text x="26" y="190" class="stp-g-txt">If locking these narrows another square down</text>' +
+        '<text x="26" y="203" class="stp-g-txt">to 1 placement, that placement locks too.</text>'
+      ) +
+    '</div>';
+
+    // Slide 3: Bitmask conflict pruning across remaining open squares
+    var s3Labels = [];
+    for (var r3 = 0; r3 < 5; r3++) {
+      for (var c3 = 0; c3 < 5; c3++) {
+        if (blocked[cellKey(r3, c3)] || t4Cover[cellKey(r3, c3)]) continue;
+        var isFocus = (r3 === 1 && c3 === 1);
+        s3Labels.push({
+          r: r3, c: c3, txt: String(afterCounts[r3][c3]),
+          cls: isFocus ? 'stp-g-val-amber' : 'stp-g-muted',
+          fs: isFocus ? 10.5 : 9.2
+        });
+      }
+    }
+    var s3 = '<div class="stp-split stp-split-2">' +
+      splitCard('0 0 326 226', renderGridBoard({
+        w: 5, h: 5, s: 33, oy: 48, cutouts: F5_CUT, blockers: F5_BLK,
+        hdr: 'Surviving options on open squares',
+        sub: 'Square (1,1) drops from ' + open11Before + ' -&gt; ' + open11After + ' legal placements',
+        pieces: [{ cells: P_T4, color: 'green', label: 'T4', labelAt: [0, 2] }],
+        highlights: [
+          { cells: [[1,1]], color: 'amber', opacity: 0.28, outline: true, pop: true }
+        ],
+        cellLabels: s3Labels
+      })) +
+      splitCard('0 0 326 226',
+        '<text x="14" y="18" class="stp-g-hdr">Step 2: Prune overlaps &amp; duplicates</text>' +
+        '<text x="14" y="34" class="stp-g-muted">Precomputed bitmasks clear ruled-out placements in word ops</text>' +
+        '<rect x="14" y="48" width="298" height="74" rx="7" fill="#d97706" fill-opacity="0.11" stroke="#d97706" stroke-width="1.4"/>' +
+        '<text x="26" y="68" class="stp-g-val-amber">Square (1,1): ' + open11Before + ' -&gt; ' + open11After + ' placements left</text>' +
+        '<text x="26" y="86" class="stp-g-txt">One bitwise OR drops every placement that</text>' +
+        '<text x="26" y="102" class="stp-g-txt">reuses T4 or overlaps any of T4\'s four squares.</text>' +
+        '<rect x="14" y="134" width="298" height="76" rx="7" fill="#9333ea" fill-opacity="0.10" stroke="#9333ea" stroke-width="1.4"/>' +
+        '<text x="26" y="154" class="stp-g-lbl">Duplicate-shape ordering (L4 #1 vs. L4 #2)</text>' +
+        '<text x="26" y="172" class="stp-g-txt">Identical shapes must land in increasing bitmask</text>' +
+        '<text x="26" y="188" class="stp-g-txt">order, skipping swapped copies of dead ends.</text>'
+      ) +
+    '</div>';
+
+    // Slide 4: Piece liveness & finished cover
+    var s4 = '<div class="stp-split stp-split-2">' +
+      splitCard('0 0 326 226', renderGridBoard({
+        w: 5, h: 5, s: 33, oy: 48, cutouts: F5_CUT, blockers: F5_BLK,
+        hdr: 'Completed 5-piece packing',
+        sub: 'All 20 open squares covered cleanly with zero gaps',
+        pieces: [
+          { cells: P_T4,   color: 'green',  label: 'T4',   labelAt: [0, 2] },
+          { cells: P_L4_1, color: 'blue',   label: 'L4#1', labelAt: [2, 0], delay: 0.15 },
+          { cells: P_P5,   color: 'amber',  label: 'P5',   labelAt: [2, 3], delay: 0.30 },
+          { cells: P_L4_2, color: 'purple', label: 'L4#2', labelAt: [3, 1], delay: 0.45 },
+          { cells: P_L3,   color: 'teal',   label: 'L3',   labelAt: [3, 3], delay: 0.60 }
+        ]
+      })) +
+      splitCard('0 0 326 226',
+        '<text x="14" y="18" class="stp-g-hdr">Step 3: Check piece liveness</text>' +
+        '<text x="14" y="34" class="stp-g-muted">Square variables alone can miss a piece with 0 spots left</text>' +
+        '<rect x="14" y="48" width="298" height="72" rx="7" fill="#16a34a" fill-opacity="0.10" stroke="#16a34a" stroke-width="1.4"/>' +
+        '<text x="26" y="68" class="stp-g-val-green">Every unplaced piece must fit somewhere</text>' +
+        '<text x="26" y="86" class="stp-g-txt">Even if every open square still fits L3 or L4,</text>' +
+        '<text x="26" y="102" class="stp-g-txt">P5 hitting 0 spots triggers immediate backtrack.</text>' +
+        '<rect x="14" y="132" width="298" height="78" rx="7" class="stp-g-sub"/>' +
+        '<text x="26" y="152" class="stp-g-lbl">Solving from a player\'s partial board</text>' +
+        '<text x="26" y="170" class="stp-g-txt">Already-covered squares are removed up front,</text>' +
+        '<text x="26" y="186" class="stp-g-txt">and duplicate ordering turns off so player order</text>' +
+        '<text x="26" y="200" class="stp-g-txt">never causes a false conflict.</text>'
+      ) +
+    '</div>';
+
+    mountWideDeck(
+      root,
+      'Branching on open squares in 64 bits',
+      'How choosing one placement on a tight corner locks its squares and prunes conflicts',
+      [
+        {
+          pill: '1. Tight corner',
+          title: '1. Each open square tracks how many placements can cover it',
+          txt: 'Across all rotations and flips of the 5-piece tray, corner square (0,1) only has ' + corner01 + ' legal coverings compared to ' + open11Before + ' in the interior - letting the fast-fail heuristic target tight alcoves first.',
+          html: s1
+        },
+        {
+          pill: '2. Lock piece',
+          title: '2. Choosing T4 on (0,1) locks all four of its squares at once',
+          txt: 'Placing T4 covers (0,1), (0,2), (0,3), and (1,2) together, collapsing all four square variables to 1 choice in a single propagation step.',
+          html: s2
+        },
+        {
+          pill: '3. Prune overlaps',
+          title: '3. Precomputed bitmasks prune overlaps and duplicate swaps',
+          txt: 'On every remaining open square, one bitmask pass removes placements that reuse T4 or touch its four squares - dropping interior square (1,1) from ' + open11Before + ' options down to ' + open11After + '.',
+          html: s3
+        },
+        {
+          pill: '4. Piece liveness',
+          title: '4. Checking unplaced pieces catches stranded shapes early',
+          txt: 'Because variables are squares rather than pieces, every square can keep candidates from small pieces even after P5 runs out of room. Checking that each unplaced piece has at least 1 live spot catches that immediately.',
+          html: s4
+        }
+      ]
+    );
+  }
+
+  // =========================================================================
+  // DECK 2: Bitboard Flood Fill & Subset-Sum Dead Pockets (#tessera-deck-pocket)
+  // =========================================================================
+  function mountPocketDeck(root) {
+    if (!root) return;
+
+    var F6_CUT = [[0,0],[0,5],[1,5],[4,5],[5,0],[5,4],[5,5]];
+    var F6_BLK = [[1,2],[3,3]];
+    var G6_L4  = [[2,2],[3,0],[3,1],[3,2]];
+    var G6_P5  = [[0,3],[0,4],[1,3],[1,4],[2,3]];
+    var POCKET = [[0,1],[0,2],[1,0],[1,1],[2,0],[2,1]];
+
+    function bitStripRow(y, label, mask, failBit, delay) {
+      var out = [];
+      var styleAttr = delay ? ' style="animation:stpPopIn 0.35s ease-out ' + delay + 's backwards"' : '';
+      out.push('<g' + styleAttr + '>');
+      out.push('<text x="12" y="' + (y + 12.5) + '" class="stp-g-lbl" style="font-family:' + MONO + ';font-size:8.6px">' + label + '</text>');
+      var bx0 = 56, bw = 12.6, gap = 1.4;
+      for (var b = 0; b <= 18; b++) {
+        var bx = bx0 + b * (bw + gap);
+        var on = (mask & (1 << b)) !== 0;
+        var isFail = (b === failBit);
+        var fill = isFail ? '#dc2626' : (on ? '#16a34a' : 'var(--stp-sub)');
+        var op = isFail ? '0.26' : (on ? '0.24' : '0.9');
+        var stroke = isFail ? '#dc2626' : (on ? '#16a34a' : 'var(--stp-border)');
+        var cls = isFail ? 'stp-g-val-red' : (on ? 'stp-g-val-green' : 'stp-g-txt');
+        out.push('<rect x="' + bx.toFixed(1) + '" y="' + y + '" width="' + bw.toFixed(1) + '" height="17" rx="2.5" fill="' + fill + '" fill-opacity="' + op + '" stroke="' + stroke + '" stroke-width="' + (isFail ? '1.6' : '1.1') + '"/>');
+        out.push('<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (y + 11.8).toFixed(1) + '" class="' + cls + '" style="font-family:' + MONO + ';font-size:7.6px" text-anchor="middle">' + b + '</text>');
+      }
+      out.push('</g>');
+      return out.join('');
+    }
+
+    // Slide 1: Split 6x6 board + top-first explanation + remaining tray [4, 4, 5, 5]
+    var p1 = '<div class="stp-split stp-split-2">' +
+      splitCard('0 0 326 226', renderGridBoard({
+        w: 6, h: 6, s: 28, oy: 46, cutouts: F6_CUT, blockers: F6_BLK,
+        hdr: '6x6 board split into two pockets',
+        sub: 'Amber pocket = 6 squares · Bottom region = 12 squares',
+        pieces: [
+          { cells: G6_L4, color: 'blue', label: 'L4', labelAt: [3, 1] },
+          { cells: G6_P5, color: 'amber', label: 'P5', labelAt: [1, 3] }
+        ],
+        highlights: [
+          { cells: POCKET, color: 'amber', opacity: 0.16, outline: true, dash: '3.5 2.5' }
+        ],
+        cellLabels: [
+          { r: 1, c: 1, txt: '6sq', cls: 'stp-g-val-amber', fs: 9.8 },
+          { r: 4, c: 2, txt: '12sq', cls: 'stp-g-muted', fs: 9.2 }
+        ]
+      })) +
+      splitCard('0 0 326 226',
+        '<text x="14" y="18" class="stp-g-hdr">Why a minimum-size check misses this</text>' +
+        '<text x="14" y="34" class="stp-g-muted">6 squares is bigger than every remaining piece, yet unfillable</text>' +
+        '<rect x="14" y="46" width="298" height="58" rx="7" fill="#d97706" fill-opacity="0.11" stroke="#d97706" stroke-width="1.3"/>' +
+        '<text x="26" y="66" class="stp-g-val-amber">No subset of {4, 4, 5, 5} adds up to 6</text>' +
+        '<text x="26" y="84" class="stp-g-txt">One piece leaves 1-2 squares empty; two pieces</text>' +
+        '<text x="26" y="98" class="stp-g-txt">need at least 8 squares.</text>' +
+        '<rect x="14" y="114" width="298" height="98" rx="7" class="stp-g-sub"/>' +
+        '<text x="26" y="132" class="stp-g-lbl">Remaining unplaced pieces (areas 4, 4, 5, 5 = 18 sq):</text>' +
+        miniPieceSvg([[0,0],[0,1],[0,2],[1,1]], 28, 146, 13, 'green') +
+        '<text x="47" y="198" class="stp-g-val-green" style="font-family:' + MONO + '" text-anchor="middle">4 sq</text>' +
+        miniPieceSvg([[0,1],[0,2],[1,0],[1,1]], 96, 146, 13, 'teal') +
+        '<text x="115" y="198" class="stp-g-lbl" style="font-family:' + MONO + '" text-anchor="middle">4 sq</text>' +
+        miniPieceSvg([[0,0],[0,2],[1,0],[1,1],[1,2]], 168, 146, 13, 'purple') +
+        '<text x="187" y="198" class="stp-g-lbl" style="font-family:' + MONO + '" text-anchor="middle">5 sq</text>' +
+        miniPieceSvg([[0,1],[1,0],[1,1],[1,2],[2,1]], 240, 140, 13, 'blue') +
+        '<text x="260" y="198" class="stp-g-val-blue" style="font-family:' + MONO + '" text-anchor="middle">5 sq</text>'
+      ) +
+    '</div>';
+
+    // Slide 2: Register flood fill
+    var p2 = '<div class="stp-split stp-split-2">' +
+      splitCard('0 0 326 226', renderGridBoard({
+        w: 6, h: 6, s: 28, oy: 46, cutouts: F6_CUT, blockers: F6_BLK,
+        hdr: '3-round register flood fill',
+        sub: 'Seed W0 expands across open neighbors to 6 bits',
+        pieces: [
+          { cells: G6_L4, color: 'blue', opacity: 0.16 },
+          { cells: G6_P5, color: 'amber', opacity: 0.16 }
+        ],
+        highlights: [
+          { cells: [[0,1]], color: 'blue', opacity: 0.34, delay: 0.05 },
+          { cells: [[0,2],[1,1]], color: 'blue', opacity: 0.27, delay: 0.32 },
+          { cells: [[1,0],[2,1]], color: 'blue', opacity: 0.21, delay: 0.60 },
+          { cells: [[2,0]], color: 'blue', opacity: 0.16, delay: 0.88 }
+        ],
+        cellLabels: [
+          { r: 0, c: 1, txt: 'W0', cls: 'stp-g-val-blue', fs: 9.2, delay: 0.05 },
+          { r: 0, c: 2, txt: 'W1', cls: 'stp-g-val-blue', fs: 9.2, delay: 0.32 },
+          { r: 1, c: 1, txt: 'W1', cls: 'stp-g-val-blue', fs: 9.2, delay: 0.32 },
+          { r: 1, c: 0, txt: 'W2', cls: 'stp-g-val-blue', fs: 9.2, delay: 0.60 },
+          { r: 2, c: 1, txt: 'W2', cls: 'stp-g-val-blue', fs: 9.2, delay: 0.60 },
+          { r: 2, c: 0, txt: 'W3', cls: 'stp-g-val-blue', fs: 9.2, delay: 0.88 }
+        ]
+      })) +
+      splitCard('0 0 326 226',
+        '<text x="14" y="18" class="stp-g-hdr">Row-packed uint64 neighbor shifts</text>' +
+        '<text x="14" y="34" class="stp-g-muted">No BFS queue or visited slice needed</text>' +
+        '<rect x="14" y="46" width="298" height="56" rx="7" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="1.3"/>' +
+        '<text x="26" y="65" class="stp-g-val-blue">Edge masks prevent row wrap-around</text>' +
+        '<text x="26" y="82" class="stp-g-txt">Shifting by 1 steps left/right; masking col 0 &amp; col 5</text>' +
+        '<text x="26" y="96" class="stp-g-txt">stops row ends from bleeding into adjacent rows.</text>' +
+        '<rect x="14" y="112" width="298" height="98" rx="7" class="stp-g-sub"/>' +
+        '<text x="24" y="131" class="stp-g-val-blue" style="font-family:' + MONO + ';font-size:8.9px">comp = open &amp; -open       // lowest open bit</text>' +
+        '<text x="24" y="147" class="stp-g-txt" style="font-family:' + MONO + ';font-size:8.9px">next = comp | ((comp &lt;&lt; 1) &amp; notCol0)</text>' +
+        '<text x="24" y="162" class="stp-g-txt" style="font-family:' + MONO + ';font-size:8.9px">            | ((comp &gt;&gt; 1) &amp; notColLast)</text>' +
+        '<text x="24" y="177" class="stp-g-txt" style="font-family:' + MONO + ';font-size:8.9px">            | (comp &lt;&lt; 6) | (comp &gt;&gt; 6)</text>' +
+        '<text x="24" y="196" class="stp-g-val-green" style="font-family:' + MONO + ';font-size:8.9px">comp = next &amp; open        // OnesCount64 = 6</text>'
+      ) +
+    '</div>';
+
+    // Slide 3: Building reach |= reach << a step by step (top-first summary!)
+    var r0 = 1;
+    var r1 = r0 | (r0 << 4);
+    var r2 = r1 | (r1 << 4);
+    var r3 = r2 | (r2 << 5);
+    var r4 = r3 | (r3 << 5);
+    var p3 = '<div class="stp-split stp-split-2">' +
+      splitCard('0 0 326 226', renderGridBoard({
+        w: 6, h: 6, s: 28, oy: 46, cutouts: F6_CUT, blockers: F6_BLK,
+        hdr: 'Pocket size to test: 6 squares',
+        sub: 'Must match a set bit in reach to survive',
+        pieces: [
+          { cells: G6_L4, color: 'blue', opacity: 0.16 },
+          { cells: G6_P5, color: 'amber', opacity: 0.16 }
+        ],
+        highlights: [
+          { cells: POCKET, color: 'amber', opacity: 0.24, outline: true }
+        ],
+        cellLabels: [
+          { r: 1, c: 1, txt: '6sq', cls: 'stp-g-val-amber', fs: 9.8 }
+        ]
+      })) +
+      splitCard('0 0 326 226',
+        '<text x="12" y="18" class="stp-g-hdr">Folding [4, 4, 5, 5] into reach (bits 0..18)</text>' +
+        '<text x="12" y="34" class="stp-g-muted">Green = reachable sum · Notice 1..3, 6, 7, 11, 12 stay 0</text>' +
+        '<rect x="12" y="44" width="302" height="28" rx="5" class="stp-g-sub"/>' +
+        '<text x="163" y="62" class="stp-g-val-green" style="font-family:' + MONO + ';font-size:9px" text-anchor="middle">reach = 1;  for a in [4,4,5,5]: reach |= reach &lt;&lt; a</text>' +
+        bitStripRow(82,  'start', r0, -1, 0.05) +
+        bitStripRow(108, '+ 4',   r1, -1, 0.25) +
+        bitStripRow(134, '+ 4',   r2, -1, 0.45) +
+        bitStripRow(160, '+ 5',   r3, -1, 0.65) +
+        bitStripRow(186, '+ 5',   r4, -1, 0.85)
+      ) +
+    '</div>';
+
+    // Slide 4: Bit 6 == 0 -> immediate prune (verdict at TOP, bit strip below)
+    var p4 = '<div class="stp-split stp-split-2">' +
+      splitCard('0 0 326 226', renderGridBoard({
+        w: 6, h: 6, s: 28, oy: 46, cutouts: F6_CUT, blockers: F6_BLK,
+        hdr: 'Dead pocket caught -> backtrack!',
+        sub: '0 search steps wasted inside the 6-square pocket',
+        pieces: [
+          { cells: G6_L4, color: 'blue', label: 'L4', labelAt: [3, 1] },
+          { cells: G6_P5, color: 'amber', label: 'P5', labelAt: [1, 3] }
+        ],
+        highlights: [
+          { cells: POCKET, color: 'red', opacity: 0.28, outline: true, dash: '4 2.5' }
+        ],
+        cellLabels: [
+          { r: 1, c: 1, txt: 'DEAD', cls: 'stp-g-val-red', fs: 8.8 }
+        ]
+      })) +
+      splitCard('0 0 326 226',
+        '<text x="12" y="18" class="stp-g-hdr">Single-instruction pocket test</text>' +
+        '<text x="12" y="34" class="stp-g-muted">Bit 6 is 0 in reach -&gt; branch is impossible</text>' +
+        '<rect x="14" y="48" width="298" height="60" rx="7" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>' +
+        '<text x="163" y="71" class="stp-g-val-red" style="font-family:' + MONO + ';font-size:10.5px" text-anchor="middle">(reach &amp; (1 &lt;&lt; 6)) == 0</text>' +
+        '<text x="163" y="92" class="stp-g-txt" text-anchor="middle">Wipe current move &amp; backtrack immediately</text>' +
+        bitStripRow(124, 'reach', r4, 6, 0) +
+        '<rect x="14" y="156" width="298" height="52" rx="7" class="stp-g-sub"/>' +
+        '<text x="163" y="176" class="stp-g-lbl" text-anchor="middle">Catches every impossible multi-piece size</text>' +
+        '<text x="163" y="194" class="stp-g-muted" text-anchor="middle">1, 2, 3, 6, 7, 11, and 12 all fail in one bit test</text>'
+      ) +
+    '</div>';
+
+    mountWideDeck(
+      root,
+      'Bitboard flood fill and subset-sum dead-pocket pruning',
+      'Three shift rounds and a 64-bit sum mask catching an unfillable 6-square pocket',
+      [
+        {
+          pill: '1. Split board',
+          title: '1. Two placements wall off a 6-square top-left pocket',
+          txt: 'Four pieces of size [4, 4, 5, 5] remain in the tray. Six squares is larger than every single piece, so a naive minimum-size check misses that this pocket can never be tiled.',
+          html: p1
+        },
+        {
+          pill: '2. Flood fill',
+          title: '2. Measuring the pocket in 3 register shift rounds',
+          txt: 'Because the 6x6 grid is packed row by row into a uint64, shifting by 1 steps left/right (with edge masks so rows don\'t wrap) and shifting by 6 steps up/down - finding all 6 squares without a queue.',
+          html: p2
+        },
+        {
+          pill: '3. Subset sums',
+          title: '3. Folding remaining piece sizes into a 64-bit sum mask',
+          txt: 'Starting from reach = 1, four shifts (reach |= reach << a) mark every total area that combinations of {4, 4, 5, 5} can form: 0, 4, 5, 8, 9, 10, 13, 14, and 18.',
+          html: p3
+        },
+        {
+          pill: '4. Prune trap',
+          title: '4. One bit check proves the pocket is impossible and backtracks',
+          txt: 'Testing bit 6 of reach returns 0, pruning the entire branch before search wastes a single move trying to pack pieces inside the 6-square pocket.',
+          html: p4
+        }
+      ]
+    );
+  }
+
+  mountCspDeck(document.getElementById('tessera-deck-csp'));
+  mountPocketDeck(document.getElementById('tessera-deck-pocket'));
+})();

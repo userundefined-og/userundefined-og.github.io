@@ -90,7 +90,7 @@
   function summaryCard(catchHead, catchLine, statusTag, statusTone, statusHead, statusLine) {
     var t = toneStyle(statusTone);
     return splitCard('0 0 328 164',
-      '<text x="14" y="20" class="stp-g-muted">PRUNING POWER</text>' +
+      '<text x="14" y="20" class="stp-g-muted">Pruning power</text>' +
       '<rect x="14" y="28" width="300" height="48" rx="7" class="stp-g-sub"/>' +
       '<text x="26" y="47" class="stp-g-hdr">' + catchHead + '</text>' +
       '<text x="26" y="64" class="stp-g-txt">' + catchLine + '</text>' +
@@ -124,7 +124,7 @@
       summaryCard(
         'Direct pairs only',
         'A = 1 prunes 1 from B, C, D; misses 3-cell traps',
-        'TUNED SINCE 2023', 'blue',
+        'Tuned since 2023', 'blue',
         'Dropped Set()/Clear() in Supported()',
         'Read-only bitset scan; 24x-25x faster than 2023'
       ) +
@@ -145,7 +145,7 @@
       summaryCard(
         'Assigned + forced (1-value) cells',
         'Rescans all N peers on every Supported() poll',
-        'UNTOUCHED SINCE 2023', 'amber',
+        'Untouched since 2023', 'amber',
         'Shared bitset engine gains only',
         'Still uses fallback polling (~1.8x faster on 16x16)'
       ) +
@@ -176,7 +176,7 @@
       summaryCard(
         'Assigned cells only',
         'Triggers on Set(); waits on unassigned forced cells',
-        'TUNED SINCE 2023', 'blue',
+        'Tuned since 2023', 'blue',
         'Flat count slice + custom Propagate()',
         'Skips candidate polling; hits ~2M steps/s on 25x25'
       ) +
@@ -196,7 +196,7 @@
       summaryCard(
         'Global shortages, not split subsets',
         'Keeps step counts low (634 median on 25x25)',
-        'UNTOUCHED SINCE 2023', 'red',
+        'Untouched since 2023', 'red',
         'Allocates a fresh map per Supported() call',
         'Non-incremental; now 3.0x-4.1x slower than Bipartite'
       ) +
@@ -228,7 +228,7 @@
       summaryCard(
         'Every infeasible subset',
         'Strongest pruning; zero backtracks on 60% of 36x36',
-        'TUNED SINCE 2023', 'green',
+        'Tuned since 2023', 'green',
         'Bitset edges + in-place pin + O(1) hit',
         'Dropped adj map; 4x-5x faster (36x36 in 1.3 s)'
       ) +
@@ -269,10 +269,10 @@
 
     root.innerHTML = deckHeaderHtml(
       'The five all-different variants',
-      'Click through each implementation to see how it checks a Sudoku row, column, or box',
+      'How each implementation checks a Sudoku row, column, or box',
       slides
     ) +
-      '<div class="stp-caption-card" style="margin-bottom:10px">' +
+      '<div class="stp-caption-card stp-caption-top">' +
         '<div class="stp-slide-title gw-title"></div>' +
         '<p class="stp-p gw-txt"></p>' +
       '</div>' +

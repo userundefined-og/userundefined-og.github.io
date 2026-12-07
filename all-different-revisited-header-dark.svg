@@ -52,18 +52,15 @@
   <line x1="416" y1="410.5" x2="430" y2="410.5" stroke="#f85149" stroke-width="2.8" stroke-linecap="round"/>
   <text x="435" y="414" font-size="10.2" font-weight="600" fill="#c9d1d9">Pigeonhole</text>
   <rect x="588" y="126.0" width="320" height="91" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.3"/>
-  <rect x="588" y="126.0" width="6" height="91" rx="3" fill="#38bdf8"/>
-  <text x="608" y="150.0" font-size="11.5" font-weight="700" fill="#8b949e">Sparse (25x25 median)</text>
-  <text x="608" y="180.0" font-size="22" font-weight="800" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10.3 ms</text>
-  <text x="608" y="202.0" font-size="10.4" fill="#c9d1d9">was 434 ms - flat count slice + custom Propagate()</text>
+  <text x="604" y="150.0" font-size="11.5" font-weight="700" fill="#8b949e">Sparse (25x25 median)</text>
+  <text x="604" y="180.0" font-size="22" font-weight="800" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">10.3 ms</text>
+  <text x="604" y="202.0" font-size="10.4" fill="#c9d1d9">was 434 ms - flat count slice + custom Propagate()</text>
   <rect x="588" y="232.5" width="320" height="91" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.3"/>
-  <rect x="588" y="232.5" width="6" height="91" rx="3" fill="#c084fc"/>
-  <text x="608" y="256.5" font-size="11.5" font-weight="700" fill="#8b949e">Binary (25x25 median)</text>
-  <text x="608" y="286.5" font-size="22" font-weight="800" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">56.3 ms</text>
-  <text x="608" y="308.5" font-size="10.4" fill="#c9d1d9">was 1.38 s - dropped Set()/Clear() in Supported()</text>
+  <text x="604" y="256.5" font-size="11.5" font-weight="700" fill="#8b949e">Binary (25x25 median)</text>
+  <text x="604" y="286.5" font-size="22" font-weight="800" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">56.3 ms</text>
+  <text x="604" y="308.5" font-size="10.4" fill="#c9d1d9">was 1.38 s - dropped Set()/Clear() in Supported()</text>
   <rect x="588" y="339.0" width="320" height="91" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.3"/>
-  <rect x="588" y="339.0" width="6" height="91" rx="3" fill="#f59e0b"/>
-  <text x="608" y="363.0" font-size="11.5" font-weight="700" fill="#8b949e">Bipartite (25x25 median)</text>
-  <text x="608" y="393.0" font-size="22" font-weight="800" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">171 ms</text>
-  <text x="608" y="415.0" font-size="10.4" fill="#c9d1d9">was 722 ms - bitset edges + O(1) matched fast-path</text>
+  <text x="604" y="363.0" font-size="11.5" font-weight="700" fill="#8b949e">Bipartite (25x25 median)</text>
+  <text x="604" y="393.0" font-size="22" font-weight="800" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">171 ms</text>
+  <text x="604" y="415.0" font-size="10.4" fill="#c9d1d9">was 722 ms - bitset edges + O(1) matched fast-path</text>
 </svg>

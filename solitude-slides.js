@@ -1049,7 +1049,7 @@
   }
 
   // =========================================================================
-  // PART 3, DECK E: Four Solver Iterations (#solitude-deck-iters)
+  // PART 3, DECK E: Five Solver Iterations (#solitude-deck-iters)
   // =========================================================================
   function mountItersDeck(root) {
     if (!root) return;
@@ -1057,6 +1057,16 @@
     var V2_ORC = [2851,2496,2711, 2510,2687,2482, 2578,2542,2749, 2748,2412,2587, 2420,2634,2573, 2708,2839,2728, 2391,2337,2760];
     var V3_ORC = [2836,2671,2598, 2788,2732,2558, 2855,2730,2625, 2813,2772,2809, 2734,2669,2659, 2664,2834,2742, 2797,2631,2476];
     var V3_STR = [2181,2043,2016, 2746,2311,1833, 2855,2089,2286, 2200,2413,1745, 2326,2197,2636, 2060,2612,2491, 2411,1823,2437];
+
+    var D7E_V3_STR = [8,124,124,284,548,859,979,1021,1051,1083,1138,1147,1206,1216,1231,1231,1246,1306,1340,1341,1382,1379,1483,1468,1453,1473,1525,1545];
+    var D7E_V4_STR = [8,124,124,284,548,645,810,874,892,895,1287,1498,1571,1563,1557,1608,1591,1661,1651,1642,1643,1670,1722,1731,1761,1911,1938,2038];
+    var D7E_V3_ORC = [11,105,142,216,477,874,1045,1299,1414,1659,1730,1803,1915,2018,2033,2088,2048,2128,2143,2160,2175,2215,2300,2245,2302,2342,2597,2712];
+    var D7E_V4_ORC = [11,105,142,274,388,993,1035,1147,1303,1307,1563,1708,1823,1888,1923,2039,2067,2150,2167,2174,2189,2209,2244,2375,2435,2486,2521,2776];
+
+    var V4W_V3_STR = [2546,1508,1584, 2201,2258,1945, 2300,2366,2311, 1545,2291,2318, 2522,1508,2398, 1834,1544,2173, 1816,2011,2741];
+    var V4W_V4_STR = [2659,2303,2175, 2653,2393,2032, 2294,2311,2282, 2038,2544,2270, 2589,1550,2589, 1791,1969,2717, 2106,2353,2559];
+    var V4W_V3_ORC = [2779,2711,2572, 2689,2512,2787, 2595,2411,2545, 2712,2641,2638, 2882,2825,2718, 2531,2441,2859, 2747,2831,2777];
+    var V4W_V4_ORC = [2707,2815,2595, 2761,2494,2804, 2811,2854,2715, 2776,2799,2507, 2881,2856,2747, 2646,2441,2748, 2703,2791,2838];
 
     function graphicWidthVsDepth() {
       var clones = [
@@ -1243,6 +1253,77 @@
       '</svg>';
     }
 
+    function graphicBerryRoads() {
+      // Left card: Dec 7 Easy 28-day score trajectories (v3 vs v4 for Strategist & Oracle)
+      var lx0 = 32, lx1 = 250, ly0 = 178, ly1 = 42;
+      function lx(i) { return (lx0 + (i / 27) * (lx1 - lx0)).toFixed(1); }
+      function ly(v) { return (ly0 - (v / 3000) * (ly0 - ly1)).toFixed(1); }
+      function lpoly(arr) { return arr.map(function (v, i) { return lx(i) + ',' + ly(v); }).join(' '); }
+      var lGrid = [0, 1000, 2000, 3000].map(function (v) {
+        var y = ly(v);
+        return '<line x1="' + lx0 + '" y1="' + y + '" x2="' + lx1 + '" y2="' + y + '" class="' + (v === 0 ? 'stp-c-axis' : 'stp-c-grid') + '"/>' +
+          '<text x="' + (lx0 - 4) + '" y="' + (+y + 3) + '" class="stp-c-lbl" text-anchor="end">' + (v === 0 ? '0' : (v / 1000) + 'k') + '</text>';
+      }).join('');
+      var lDays = [0, 7, 14, 21, 27].map(function (d) {
+        return '<text x="' + lx(d) + '" y="191" class="stp-c-lbl" text-anchor="middle">D' + (d + 1) + '</text>';
+      }).join('');
+      var leftSvg =
+        '<text x="12" y="18" class="stp-g-hdr">Dec 7 Easy: v3 (dashed) -&gt; v4 (solid)</text>' +
+        '<text x="12" y="31" class="stp-g-muted">Strategist +493 (7-&gt;10/12) · Oracle +64 (12/12)</text>' +
+        lGrid + lDays +
+        '<polyline fill="none" stroke="#94a3b8" stroke-width="1.35" stroke-dasharray="3 2.5" points="' + lpoly(D7E_V3_ORC) + '"/>' +
+        '<polyline fill="none" stroke="#d97706" stroke-width="1.35" stroke-dasharray="3 2.5" stroke-opacity="0.7" points="' + lpoly(D7E_V3_STR) + '"/>' +
+        '<polyline fill="none" class="stp-c-v3" points="' + lpoly(D7E_V4_ORC) + '"/>' +
+        '<polyline fill="none" class="stp-c-amber" points="' + lpoly(D7E_V4_STR) + '"/>' +
+        '<circle cx="' + lx1 + '" cy="' + ly(2776) + '" r="3" class="stp-c-dot-v3"/>' +
+        '<circle cx="' + lx1 + '" cy="' + ly(2712) + '" r="2.2" class="stp-c-dot-muted"/>' +
+        '<circle cx="' + lx1 + '" cy="' + ly(2038) + '" r="3" class="stp-c-dot-amber"/>' +
+        '<circle cx="' + lx1 + '" cy="' + ly(1545) + '" r="2.2" class="stp-c-dot-muted"/>' +
+        '<text x="' + (lx1 + 5) + '" y="' + (+ly(2776) - 2) + '" class="stp-g-num-green">2,776 v4</text>' +
+        '<text x="' + (lx1 + 5) + '" y="' + (+ly(2712) + 8) + '" class="stp-c-lbl">2,712 v3</text>' +
+        '<text x="' + (lx1 + 5) + '" y="' + (+ly(2038) + 3) + '" class="stp-g-num-amber">2,038 v4</text>' +
+        '<text x="' + (lx1 + 5) + '" y="' + (+ly(1545) + 3) + '" class="stp-c-lbl">1,545 v3</text>';
+
+      // Right card: 21 daily seeds (Dec 4 - Dec 10, E·M·H): v3 -> v4 (Strategist & Oracle)
+      var rx0 = 32, rx1 = 310, ry0 = 178, ry1 = 42;
+      function rx(i) { return (rx0 + (i + 0.5) * ((rx1 - rx0) / 21)).toFixed(1); }
+      function ry(v) { return (ry0 - ((v - 1400) / 1600) * (ry0 - ry1)).toFixed(1); }
+      var rDates = ['12/4','12/5','12/6','12/7','12/8','12/9','12/10'];
+      var rGroups = rDates.map(function (dt, g) {
+        var gx = rx0 + (g * 3 + 1.5) * ((rx1 - rx0) / 21);
+        var sep = g > 0 ? '<line x1="' + (rx0 + g * 3 * ((rx1 - rx0) / 21)).toFixed(1) + '" y1="' + ry1 + '" x2="' + (rx0 + g * 3 * ((rx1 - rx0) / 21)).toFixed(1) + '" y2="' + ry0 + '" class="stp-c-grid"/>' : '';
+        return sep + '<text x="' + gx.toFixed(1) + '" y="191" class="' + (g === 3 ? 'stp-g-num-amber' : 'stp-c-lbl') + '" text-anchor="middle">' + dt + '</text>';
+      }).join('');
+      var d7x = rx0 + 9 * ((rx1 - rx0) / 21);
+      var d7Band = '<rect x="' + d7x.toFixed(1) + '" y="' + ry1 + '" width="' + ((rx1 - rx0) / 21).toFixed(1) + '" height="' + (ry0 - ry1) + '" fill="#d97706" fill-opacity="0.11"/>';
+      var rSegs = V4W_V4_STR.map(function (s4, i) {
+        var x = rx(i), s3 = V4W_V3_STR[i], o3 = V4W_V3_ORC[i], o4 = V4W_V4_ORC[i];
+        var strUp = s4 >= s3, orcUp = o4 >= o3;
+        return '<line x1="' + x + '" y1="' + ry(o3) + '" x2="' + x + '" y2="' + ry(o4) + '" stroke="' + (orcUp ? '#16a34a' : '#94a3b8') + '" stroke-width="1.6" stroke-opacity="0.8"/>' +
+          '<circle cx="' + x + '" cy="' + ry(o3) + '" r="1.9" class="stp-c-dot-muted"/>' +
+          '<circle cx="' + x + '" cy="' + ry(o4) + '" r="2.6" class="stp-c-dot-v3"/>' +
+          '<line x1="' + x + '" y1="' + ry(s3) + '" x2="' + x + '" y2="' + ry(s4) + '" stroke="' + (strUp ? '#d97706' : '#94a3b8') + '" stroke-width="1.6" stroke-opacity="0.85"/>' +
+          '<circle cx="' + x + '" cy="' + ry(s3) + '" r="1.9" class="stp-c-dot-muted"/>' +
+          '<circle cx="' + x + '" cy="' + ry(s4) + '" r="2.6" class="stp-c-dot-amber"/>';
+      }).join('');
+      var rGrid = [1500, 2000, 2500, 3000].map(function (v) {
+        var y = ry(v);
+        return '<line x1="' + rx0 + '" y1="' + y + '" x2="' + rx1 + '" y2="' + y + '" class="stp-c-grid"/>' +
+          '<text x="' + (rx0 - 4) + '" y="' + (+y + 3) + '" class="stp-c-lbl" text-anchor="end">' + (v / 1000).toFixed(1) + 'k</text>';
+      }).join('');
+      var rightSvg =
+        '<text x="12" y="18" class="stp-g-hdr">21 seeds (Dec 4 - Dec 10, E·M·H): v3 -&gt; v4</text>' +
+        '<text x="12" y="31" class="stp-g-muted">Strat 2,082 -&gt; 2,294 (+212) · Orc 2,676 -&gt; 2,728 (17/21)</text>' +
+        d7Band +
+        '<line x1="' + rx0 + '" y1="' + ry0 + '" x2="' + rx1 + '" y2="' + ry0 + '" class="stp-c-axis"/>' +
+        rGrid + rGroups + rSegs;
+
+      return '<div class="stp-split stp-split-2">' +
+        splitCard('0 0 320 200', leftSvg) +
+        splitCard('0 0 320 200', rightSvg) +
+      '</div>';
+    }
+
     var SLIDES = [
       {
         pill: '1. Width vs. depth',
@@ -1267,12 +1348,18 @@
         svg: graphicScarcity(),
         title: '4. Local wood checks across 21 daily islands',
         txt: 'Saving 3 wood for bridges on tree-poor banks, keeping bridge road tiles open, and checking true road distance lifted Strategist from 2,125 to 2,271 and Oracle from 2,607 to 2,713 (18/21 full 12/12 clears), with slight dips on a few wood-rich seeds from W=12 pruning.'
+      },
+      {
+        pill: '5. Berry roads (v4)',
+        svg: graphicBerryRoads(),
+        title: '5. Atomic berry-bush road clearing (v4)',
+        txt: 'On December 7\'s Easy island, berry bushes sealed a valley pinch point and a bridge bank, and an off-plan wind vane blocked the lone revealed river crossing. Adding an atomic clear-and-path macro step (remove bush + lay road in one search step) plus lone-crossing bank protection lifted Dec 7 Easy Strategist from 1,545 (7/12) to 2,038 (10/12) and Oracle from 2,712 to 2,776, and raised 21-seed Dec 4 - Dec 10 averages from 2,082 to 2,294 (Strategist) and 2,676 to 2,728 (Oracle, 14/21 -> 17/21 full clears).'
       }
     ];
 
     root.innerHTML = deckHeaderHtml(
-      'Four steps to Master Strategist and Island Oracle',
-      'Width vs. depth scores, Charter CSP + rolling beam, fog scrubbing, and 21-seed results',
+      'Five steps to Master Strategist and Island Oracle',
+      'Width vs. depth, Charter CSP + beam, fog scrubbing, local wood (v3), and berry-bush roads (v4)',
       SLIDES
     ) +
     '<div class="stp-wide-stage d2-vis"></div>' +

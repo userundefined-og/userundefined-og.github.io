@@ -168,9 +168,9 @@
       var y2 = off <= s ? y : y + (off - s);
       lines.push('<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>');
     }
-    return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + s + '" height="' + s + '" fill="var(--stp-blocked-bg)" stroke="none"/>' +
-      '<g stroke="var(--stp-blocked-hatch)" stroke-width="1.3" stroke-opacity="var(--stp-blocked-hatch-op)">' + lines.join('') + '</g>' +
-      '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + s + '" height="' + s + '" fill="none" stroke="var(--stp-blocked-border)" stroke-width="1"/>';
+    return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + s + '" height="' + s + '" fill="var(--stp-blocked-bg, #cfd8e3)" stroke="none"/>' +
+      '<g stroke="var(--stp-blocked-hatch, #64748b)" stroke-width="1.3" stroke-opacity="var(--stp-blocked-hatch-op, 0.52)">' + lines.join('') + '</g>' +
+      '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + s + '" height="' + s + '" fill="none" stroke="var(--stp-blocked-border, #94a3b8)" stroke-width="1"/>';
   }
 
   function piecePerimeterSvg(cells, ox, oy, s, stroke, width, dash, extraCls) {
@@ -224,7 +224,7 @@
         if (cutMap[k] || blkMap[k]) {
           out.push(blockedCellSvg(x, y, s));
         } else {
-          out.push('<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + s + '" height="' + s + '" fill="var(--stp-cell-open)" stroke="var(--stp-border)" stroke-width="1"/>');
+          out.push('<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + s + '" height="' + s + '" fill="var(--stp-cell-open, #ffffff)" stroke="var(--stp-border, #dbe3ee)" stroke-width="1"/>');
         }
       }
     }

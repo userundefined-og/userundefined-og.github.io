@@ -3,7 +3,17 @@
         <title>All Posts - Blog of the Dad</title>
         <link>https://blog.dawnofthe.dad/posts/</link>
         <description>All Posts | Blog of the Dad</description>
-        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Sat, 05 Dec 2026 00:00:00 -0800</lastBuildDate><atom:link href="https://blog.dawnofthe.dad/posts/" rel="self" type="application/rss+xml" /><item>
+        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Mon, 07 Dec 2026 20:45:00 -0800</lastBuildDate><atom:link href="https://blog.dawnofthe.dad/posts/" rel="self" type="application/rss+xml" /><item>
+    <title>Tessera: The Solver</title>
+    <link>https://blog.dawnofthe.dad/posts/tessera/</link>
+    <pubDate>Mon, 07 Dec 2026 20:45:00 -0800</pubDate><author>
+        <name>Andrei</name>
+    </author><guid>https://blog.dawnofthe.dad/posts/tessera/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="/tessera-solver-header.svg" referrerpolicy="no-referrer">
+            </div><p><a href="https://dawnofthe.dad/tessera" target="_blank" rel="noopener noreferrer">Tessera</a> is a daily shape-packing puzzle. Each board starts with a small grid, blocks off cutouts around the edges plus one to three fixed squares inside, and hands you a tray of 3- to 5-square pieces (polyominoes) to rotate, flip, and fit into every open square with no gaps.</p>
+<p>Because the largest board is 7x7, all 49 squares fit inside a single 64-bit integer (<code>uint64</code>) - one bit per square. That lets the Go solver reuse the same <a href="https://blog.dawnofthe.dad/posts/bitmask-propagation/" rel="">bitmask machinery</a> to solve boards, grade daily puzzles, and power live hints.</p>]]></description>
+</item><item>
     <title>All-Different Variants, Revisited</title>
     <link>https://blog.dawnofthe.dad/posts/all-different-variants-revisited/</link>
     <pubDate>Sat, 05 Dec 2026 00:00:00 -0800</pubDate><author>
@@ -107,14 +117,5 @@
 <li><a href="https://blog.dawnofthe.dad/posts/bitmask-propagation/" rel="">Bitmask constraint propagation</a> instead of checking values one by one.</li>
 <li><a href="https://blog.dawnofthe.dad/posts/flattening-search-state/" rel="">Flattening search state</a> from Go maps into dense slices, and speeding up backjumping along the way.</li>
 </ol>]]></description>
-</item><item>
-    <title>Building the Crossword Builder</title>
-    <link>https://blog.dawnofthe.dad/posts/building-the-crossword/</link>
-    <pubDate>Mon, 08 Apr 2024 20:42:30 -0700</pubDate><author>
-        <name>Andrei</name>
-    </author><guid>https://blog.dawnofthe.dad/posts/building-the-crossword/</guid>
-    <description><![CDATA[<div class="featured-image">
-                <img src="/xword.png" referrerpolicy="no-referrer">
-            </div><p>My <a href="https://dawnofthe.dad/crossword" target="_blank" rel="noopener noreferrer">crossword builder</a> is essentially composed of two major parts: the frontend and the backend. The frontend is in JavaScript, while the backend is written in Go. In this post I&rsquo;ll talk about how each side works, and how the two communicate with each other.</p>]]></description>
 </item></channel>
 </rss>

@@ -31,7 +31,7 @@
     var pillsHtml = slides.map(function (s, idx) {
       return '<button type="button" class="stp-pill" data-idx="' + idx + '">' + s.pill + '</button>';
     }).join('');
-    var pillCols = slides.length === 5 ? 'stp-pills-5' : 'stp-pills-4';
+    var pillCols = slides.length === 5 ? 'stp-pills-5' : (slides.length === 2 ? 'stp-pills-2' : 'stp-pills-4');
     return '<div class="stp-head">' +
         '<div class="stp-head-txt">' +
           '<div class="stp-title">' + title + '</div>' +
@@ -129,7 +129,6 @@
     });
   }
 
-  // Top-to-bottom layout: explanatory card ABOVE the visual stage so context always comes first.
   function mountWideDeck(root, title, sub, slides) {
     if (!root) return;
     root.innerHTML = deckHeaderHtml(title, sub, slides) +
@@ -158,11 +157,20 @@
 
   function cellKey(r, c) { return r + ',' + c; }
 
-  function blockerSvg(x, y, s) {
-    var pad = s * 0.27;
-    return '<rect x="' + (x + 1).toFixed(1) + '" y="' + (y + 1).toFixed(1) + '" width="' + (s - 2).toFixed(1) + '" height="' + (s - 2).toFixed(1) + '" rx="3" fill="#373e47" stroke="#6e7681" stroke-width="1"/>' +
-      '<line x1="' + (x + pad).toFixed(1) + '" y1="' + (y + pad).toFixed(1) + '" x2="' + (x + s - pad).toFixed(1) + '" y2="' + (y + s - pad).toFixed(1) + '" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>' +
-      '<line x1="' + (x + s - pad).toFixed(1) + '" y1="' + (y + pad).toFixed(1) + '" x2="' + (x + pad).toFixed(1) + '" y2="' + (y + s - pad).toFixed(1) + '" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>';
+  function blockedCellSvg(x, y, s) {
+    var n = s >= 45 ? 4 : 3;
+    var lines = [];
+    for (var k = 1; k < 2 * n; k++) {
+      var off = (k * s) / n;
+      var x1 = off <= s ? x : x + (off - s);
+      var y1 = off <= s ? y + off : y + s;
+      var x2 = off <= s ? x + off : x + s;
+      var y2 = off <= s ? y : y + (off - s);
+      lines.push('<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>');
+    }
+    return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + s + '" height="' + s + '" fill="var(--stp-blocked-bg)" stroke="none"/>' +
+      '<g stroke="var(--stp-blocked-hatch)" stroke-width="1.3" stroke-opacity="var(--stp-blocked-hatch-op)">' + lines.join('') + '</g>' +
+      '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + s + '" height="' + s + '" fill="none" stroke="var(--stp-blocked-border)" stroke-width="1"/>';
   }
 
   function piecePerimeterSvg(cells, ox, oy, s, stroke, width, dash, extraCls) {
@@ -192,8 +200,7 @@
     return out.join('');
   }
 
-  // Top-down board renderer inside split cards (viewBox 0 0 326 226):
-  // Header + subheader always sit ABOVE the grid; zero bottom footers.
+  // Board renderer inside split cards (viewBox 0 0 326 226)
   function renderGridBoard(opts) {
     var w = opts.w, h = opts.h, s = opts.s || 34;
     var ox = opts.ox !== undefined ? opts.ox : (326 - w * s) / 2;
@@ -214,12 +221,10 @@
       for (var c = 0; c < w; c++) {
         var x = ox + c * s, y = oy + r * s;
         var k = cellKey(r, c);
-        if (cutMap[k]) {
-          out.push('<rect x="' + (x + 1.5).toFixed(1) + '" y="' + (y + 1.5).toFixed(1) + '" width="' + (s - 3).toFixed(1) + '" height="' + (s - 3).toFixed(1) + '" rx="3" fill="var(--stp-sub)" stroke="var(--stp-border)" stroke-width="0.9" stroke-dasharray="2.5 2.5"/>');
-        } else if (blkMap[k]) {
-          out.push(blockerSvg(x, y, s));
+        if (cutMap[k] || blkMap[k]) {
+          out.push(blockedCellSvg(x, y, s));
         } else {
-          out.push('<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + s + '" height="' + s + '" fill="var(--stp-card)" stroke="var(--stp-border)" stroke-width="1"/>');
+          out.push('<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + s + '" height="' + s + '" fill="var(--stp-cell-open)" stroke="var(--stp-border)" stroke-width="1"/>');
         }
       }
     }
@@ -375,8 +380,8 @@
     var s1 = '<div class="stp-split stp-split-2">' +
       splitCard('0 0 326 226', renderGridBoard({
         w: 5, h: 5, s: 33, oy: 48, cutouts: F5_CUT, blockers: F5_BLK,
-        hdr: 'Legal placements covering each square',
-        sub: 'Blue = tight corner (' + corner01 + ') · Amber = interior (' + open11Before + ')',
+        hdr: '5x5 board (options per square)',
+        sub: 'Blue = corner (0,1) · Amber = interior (1,1)',
         highlights: [
           { cells: [[0,1]], color: 'blue', opacity: 0.25, outline: true },
           { cells: [[1,1]], color: 'amber', opacity: 0.16, strokeW: 1.2 }
@@ -384,12 +389,12 @@
         cellLabels: s1Labels
       })) +
       splitCard('0 0 326 226',
-        '<text x="14" y="18" class="stp-g-hdr">Why square variables beat piece variables</text>' +
-        '<text x="14" y="34" class="stp-g-muted">Every piece has 20-36 placements, hiding corner bottlenecks</text>' +
+        '<text x="14" y="18" class="stp-g-hdr">Square-first vs. piece-first</text>' +
+        '<text x="14" y="34" class="stp-g-muted">Every piece still has 24-40 placements across the grid</text>' +
         '<rect x="14" y="46" width="298" height="62" rx="7" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="1.4"/>' +
-        '<text x="26" y="66" class="stp-g-val-blue">Fast-fail heuristic picks corner (0,1) first</text>' +
-        '<text x="26" y="83" class="stp-g-txt">Cutouts cut its options to ' + corner01 + ' (vs. ' + open11Before + ' at (1,1)),</text>' +
-        '<text x="26" y="98" class="stp-g-txt">exposing dead ends twice as fast.</text>' +
+        '<text x="26" y="66" class="stp-g-val-blue">Why corner (0,1) goes first</text>' +
+        '<text x="26" y="83" class="stp-g-txt">Corner (0,1) has ' + corner01 + ' options vs. ' + open11Before + ' at (1,1), so</text>' +
+        '<text x="26" y="98" class="stp-g-txt">dead ends near blocked edges surface early.</text>' +
         '<rect x="14" y="118" width="298" height="94" rx="7" class="stp-g-sub"/>' +
         '<text x="26" y="136" class="stp-g-lbl">5-piece tray (20 squares total, rotated &amp; flipped):</text>' +
         miniPieceSvg([[0,0],[0,1],[0,2],[1,1]], 26, 150, 12, 'green') +
@@ -409,8 +414,8 @@
     var s2 = '<div class="stp-split stp-split-2">' +
       splitCard('0 0 326 226', renderGridBoard({
         w: 5, h: 5, s: 33, oy: 48, cutouts: F5_CUT, blockers: F5_BLK,
-        hdr: 'Choose T4 on corner (0,1)',
-        sub: 'All 4 covered squares lock to 1 option immediately',
+        hdr: 'T4 placed on (0,1)',
+        sub: 'Green = 4 squares covered by T4',
         pieces: [{ cells: P_T4, color: 'green', pop: true }],
         cellLabels: [
           { r: 0, c: 1, txt: '1', cls: 'stp-g-val-green', fs: 10.5 },
@@ -420,17 +425,17 @@
         ]
       })) +
       splitCard('0 0 326 226',
-        '<text x="14" y="18" class="stp-g-hdr">Step 1: Lock the rest of the piece</text>' +
-        '<text x="14" y="34" class="stp-g-muted">One placement covers four square variables at once</text>' +
+        '<text x="14" y="18" class="stp-g-hdr">Before -&gt; after on covered cells</text>' +
+        '<text x="14" y="34" class="stp-g-muted">All competing placements on these cells drop out</text>' +
         '<rect x="14" y="48" width="298" height="92" rx="7" fill="#16a34a" fill-opacity="0.10" stroke="#16a34a" stroke-width="1.4"/>' +
-        '<text x="26" y="70" class="stp-g-val-green" style="font-family:' + MONO + '">(0,1): ' + initCounts[0][1] + ' -&gt; 1 (picked T4)</text>' +
-        '<text x="26" y="88" class="stp-g-txt" style="font-family:' + MONO + '">(0,2): ' + initCounts[0][2] + ' -&gt; 1 (locked to T4)</text>' +
-        '<text x="26" y="106" class="stp-g-txt" style="font-family:' + MONO + '">(0,3): ' + initCounts[0][3] + ' -&gt; 1 (locked to T4)</text>' +
-        '<text x="26" y="124" class="stp-g-txt" style="font-family:' + MONO + '">(1,2): ' + initCounts[1][2] + ' -&gt; 1 (locked to T4)</text>' +
+        '<text x="26" y="70" class="stp-g-val-green" style="font-family:' + MONO + '">(0,1): ' + initCounts[0][1] + ' -&gt; 1   chosen</text>' +
+        '<text x="26" y="88" class="stp-g-txt" style="font-family:' + MONO + '">(0,2): ' + initCounts[0][2] + ' -&gt; 1   sibling cell</text>' +
+        '<text x="26" y="106" class="stp-g-txt" style="font-family:' + MONO + '">(0,3): ' + initCounts[0][3] + ' -&gt; 1   sibling cell</text>' +
+        '<text x="26" y="124" class="stp-g-txt" style="font-family:' + MONO + '">(1,2): ' + initCounts[1][2] + ' -&gt; 1   sibling cell</text>' +
         '<rect x="14" y="152" width="298" height="58" rx="7" class="stp-g-sub"/>' +
         '<text x="26" y="172" class="stp-g-lbl">Automatic chain reaction</text>' +
-        '<text x="26" y="190" class="stp-g-txt">If locking these narrows another square down</text>' +
-        '<text x="26" y="203" class="stp-g-txt">to 1 placement, that placement locks too.</text>'
+        '<text x="26" y="190" class="stp-g-txt">If pruning later leaves any other square with</text>' +
+        '<text x="26" y="203" class="stp-g-txt">just 1 legal option, it locks in the same way.</text>'
       ) +
     '</div>';
 
@@ -450,8 +455,8 @@
     var s3 = '<div class="stp-split stp-split-2">' +
       splitCard('0 0 326 226', renderGridBoard({
         w: 5, h: 5, s: 33, oy: 48, cutouts: F5_CUT, blockers: F5_BLK,
-        hdr: 'Surviving options on open squares',
-        sub: 'Square (1,1) drops from ' + open11Before + ' -&gt; ' + open11After + ' legal placements',
+        hdr: 'Remaining options after T4',
+        sub: 'Amber = neighbor square (1,1)',
         pieces: [{ cells: P_T4, color: 'green', label: 'T4', labelAt: [0, 2] }],
         highlights: [
           { cells: [[1,1]], color: 'amber', opacity: 0.28, outline: true, pop: true }
@@ -459,25 +464,25 @@
         cellLabels: s3Labels
       })) +
       splitCard('0 0 326 226',
-        '<text x="14" y="18" class="stp-g-hdr">Step 2: Prune overlaps &amp; duplicates</text>' +
-        '<text x="14" y="34" class="stp-g-muted">Precomputed bitmasks clear ruled-out placements in word ops</text>' +
+        '<text x="14" y="18" class="stp-g-hdr">Two pruning rules in one pass</text>' +
+        '<text x="14" y="34" class="stp-g-muted">Applied to every uncovered square outside T4</text>' +
         '<rect x="14" y="48" width="298" height="74" rx="7" fill="#d97706" fill-opacity="0.11" stroke="#d97706" stroke-width="1.4"/>' +
-        '<text x="26" y="68" class="stp-g-val-amber">Square (1,1): ' + open11Before + ' -&gt; ' + open11After + ' placements left</text>' +
-        '<text x="26" y="86" class="stp-g-txt">One bitwise OR drops every placement that</text>' +
-        '<text x="26" y="102" class="stp-g-txt">reuses T4 or overlaps any of T4\'s four squares.</text>' +
+        '<text x="26" y="68" class="stp-g-val-amber">Overlap &amp; reuse: (1,1) drops ' + open11Before + ' -&gt; ' + open11After + '</text>' +
+        '<text x="26" y="86" class="stp-g-txt">' + (open11Before - open11After) + ' candidates either reuse T4 or land on one</text>' +
+        '<text x="26" y="102" class="stp-g-txt">of T4\'s four occupied squares.</text>' +
         '<rect x="14" y="134" width="298" height="76" rx="7" fill="#9333ea" fill-opacity="0.10" stroke="#9333ea" stroke-width="1.4"/>' +
-        '<text x="26" y="154" class="stp-g-lbl">Duplicate-shape ordering (L4 #1 vs. L4 #2)</text>' +
-        '<text x="26" y="172" class="stp-g-txt">Identical shapes must land in increasing bitmask</text>' +
-        '<text x="26" y="188" class="stp-g-txt">order, skipping swapped copies of dead ends.</text>'
+        '<text x="26" y="154" class="stp-g-lbl">Duplicate-shape order (L4 #1 vs. L4 #2)</text>' +
+        '<text x="26" y="172" class="stp-g-txt">Identical shapes keep a fixed board order</text>' +
+        '<text x="26" y="188" class="stp-g-txt">(L4 #1 before L4 #2), skipping swapped copies.</text>'
       ) +
     '</div>';
 
-    // Slide 4: Piece liveness & finished cover
+    // Slide 4: Stranded piece check & finished cover
     var s4 = '<div class="stp-split stp-split-2">' +
       splitCard('0 0 326 226', renderGridBoard({
         w: 5, h: 5, s: 33, oy: 48, cutouts: F5_CUT, blockers: F5_BLK,
         hdr: 'Completed 5-piece packing',
-        sub: 'All 20 open squares covered cleanly with zero gaps',
+        sub: 'All 20 open squares covered with zero gaps',
         pieces: [
           { cells: P_T4,   color: 'green',  label: 'T4',   labelAt: [0, 2] },
           { cells: P_L4_1, color: 'blue',   label: 'L4#1', labelAt: [2, 0], delay: 0.15 },
@@ -487,47 +492,47 @@
         ]
       })) +
       splitCard('0 0 326 226',
-        '<text x="14" y="18" class="stp-g-hdr">Step 3: Check piece liveness</text>' +
-        '<text x="14" y="34" class="stp-g-muted">Square variables alone can miss a piece with 0 spots left</text>' +
+        '<text x="14" y="18" class="stp-g-hdr">Two final safeguards</text>' +
+        '<text x="14" y="34" class="stp-g-muted">Checked after overlap pruning on every step</text>' +
         '<rect x="14" y="48" width="298" height="72" rx="7" fill="#16a34a" fill-opacity="0.10" stroke="#16a34a" stroke-width="1.4"/>' +
-        '<text x="26" y="68" class="stp-g-val-green">Every unplaced piece must fit somewhere</text>' +
+        '<text x="26" y="68" class="stp-g-val-green">Example: stranded P5</text>' +
         '<text x="26" y="86" class="stp-g-txt">Even if every open square still fits L3 or L4,</text>' +
-        '<text x="26" y="102" class="stp-g-txt">P5 hitting 0 spots triggers immediate backtrack.</text>' +
+        '<text x="26" y="102" class="stp-g-txt">P5 hitting 0 legal spots forces a backtrack now.</text>' +
         '<rect x="14" y="132" width="298" height="78" rx="7" class="stp-g-sub"/>' +
-        '<text x="26" y="152" class="stp-g-lbl">Solving from a player\'s partial board</text>' +
-        '<text x="26" y="170" class="stp-g-txt">Already-covered squares are removed up front,</text>' +
-        '<text x="26" y="186" class="stp-g-txt">and duplicate ordering turns off so player order</text>' +
-        '<text x="26" y="200" class="stp-g-txt">never causes a false conflict.</text>'
+        '<text x="26" y="152" class="stp-g-lbl">Live hints on partial boards</text>' +
+        '<text x="26" y="170" class="stp-g-txt">Squares you already placed stay fixed up front,</text>' +
+        '<text x="26" y="186" class="stp-g-txt">and identical-shape ordering turns off so your</text>' +
+        '<text x="26" y="200" class="stp-g-txt">order never causes a false conflict.</text>'
       ) +
     '</div>';
 
     mountWideDeck(
       root,
-      'Branching on open squares in 64 bits',
+      'Picking open squares instead of pieces',
       'How choosing one placement on a tight corner locks its squares and prunes conflicts',
       [
         {
           pill: '1. Tight corner',
-          title: '1. Each open square tracks how many placements can cover it',
-          txt: 'Across all rotations and flips of the 5-piece tray, corner square (0,1) only has ' + corner01 + ' legal coverings compared to ' + open11Before + ' in the interior - letting the fast-fail heuristic target tight alcoves first.',
+          title: '1. Count legal placements per open square',
+          txt: 'Instead of asking where each piece can go, the solver counts how many legal placements cover each open square. Tight corners have far fewer options than the interior, so fewest-options search targets them first.',
           html: s1
         },
         {
           pill: '2. Lock piece',
-          title: '2. Choosing T4 on (0,1) locks all four of its squares at once',
-          txt: 'Placing T4 covers (0,1), (0,2), (0,3), and (1,2) together, collapsing all four square variables to 1 choice in a single propagation step.',
+          title: '2. Placing T4 locks its other three squares',
+          txt: 'Once the solver picks T4 for corner (0,1), the other three squares under it cannot pick a different piece - their options collapse to that same placement right away.',
           html: s2
         },
         {
           pill: '3. Prune overlaps',
-          title: '3. Precomputed bitmasks prune overlaps and duplicate swaps',
-          txt: 'On every remaining open square, one bitmask pass removes placements that reuse T4 or touch its four squares - dropping interior square (1,1) from ' + open11Before + ' options down to ' + open11After + '.',
+          title: '3. Clear conflicting placements across the rest of the board',
+          txt: 'Every other open square immediately drops any placement that reuses T4 or overlaps its four squares, using precomputed bitmasks.',
           html: s3
         },
         {
-          pill: '4. Piece liveness',
-          title: '4. Checking unplaced pieces catches stranded shapes early',
-          txt: 'Because variables are squares rather than pieces, every square can keep candidates from small pieces even after P5 runs out of room. Checking that each unplaced piece has at least 1 live spot catches that immediately.',
+          pill: '4. Stranded pieces',
+          title: '4. Verify that every unplaced piece still has a spot',
+          txt: 'Tracking options per square has one blind spot: every empty square can still look fine while a large unplaced piece has nowhere left to fit. A quick piece scan catches that before search goes deeper.',
           html: s4
         }
       ]
@@ -567,15 +572,15 @@
       return out.join('');
     }
 
-    // Slide 1: Split 6x6 board + top-first explanation + remaining tray [4, 4, 5, 5]
+    // Slide 1: Split 6x6 board and remaining tray [4, 4, 5, 5]
     var p1 = '<div class="stp-split stp-split-2">' +
       splitCard('0 0 326 226', renderGridBoard({
         w: 6, h: 6, s: 28, oy: 46, cutouts: F6_CUT, blockers: F6_BLK,
-        hdr: '6x6 board split into two pockets',
-        sub: 'Amber pocket = 6 squares · Bottom region = 12 squares',
+        hdr: '6x6 board split into 6 + 12',
+        sub: 'Amber = isolated 6-square pocket',
         pieces: [
           { cells: G6_L4, color: 'blue', label: 'L4', labelAt: [3, 1] },
-          { cells: G6_P5, color: 'amber', label: 'P5', labelAt: [1, 3] }
+          { cells: G6_P5, color: 'purple', label: 'P5', labelAt: [1, 3] }
         ],
         highlights: [
           { cells: POCKET, color: 'amber', opacity: 0.16, outline: true, dash: '3.5 2.5' }
@@ -586,14 +591,14 @@
         ]
       })) +
       splitCard('0 0 326 226',
-        '<text x="14" y="18" class="stp-g-hdr">Why a minimum-size check misses this</text>' +
-        '<text x="14" y="34" class="stp-g-muted">6 squares is bigger than every remaining piece, yet unfillable</text>' +
+        '<text x="14" y="18" class="stp-g-hdr">Why 6 squares cannot be filled</text>' +
+        '<text x="14" y="34" class="stp-g-muted">18 open squares left across two regions</text>' +
         '<rect x="14" y="46" width="298" height="58" rx="7" fill="#d97706" fill-opacity="0.11" stroke="#d97706" stroke-width="1.3"/>' +
-        '<text x="26" y="66" class="stp-g-val-amber">No subset of {4, 4, 5, 5} adds up to 6</text>' +
+        '<text x="26" y="66" class="stp-g-val-amber">No combination of {4, 4, 5, 5} sums to 6</text>' +
         '<text x="26" y="84" class="stp-g-txt">One piece leaves 1-2 squares empty; two pieces</text>' +
         '<text x="26" y="98" class="stp-g-txt">need at least 8 squares.</text>' +
         '<rect x="14" y="114" width="298" height="98" rx="7" class="stp-g-sub"/>' +
-        '<text x="26" y="132" class="stp-g-lbl">Remaining unplaced pieces (areas 4, 4, 5, 5 = 18 sq):</text>' +
+        '<text x="26" y="132" class="stp-g-lbl">Remaining unplaced pieces (4, 4, 5, 5 = 18 sq):</text>' +
         miniPieceSvg([[0,0],[0,1],[0,2],[1,1]], 28, 146, 13, 'green') +
         '<text x="47" y="198" class="stp-g-val-green" style="font-family:' + MONO + '" text-anchor="middle">4 sq</text>' +
         miniPieceSvg([[0,1],[0,2],[1,0],[1,1]], 96, 146, 13, 'teal') +
@@ -605,48 +610,50 @@
       ) +
     '</div>';
 
-    // Slide 2: Register flood fill
+    // Slide 2: Bit-shift flood fill
     var p2 = '<div class="stp-split stp-split-2">' +
       splitCard('0 0 326 226', renderGridBoard({
         w: 6, h: 6, s: 28, oy: 46, cutouts: F6_CUT, blockers: F6_BLK,
-        hdr: '3-round register flood fill',
-        sub: 'Seed W0 expands across open neighbors to 6 bits',
+        hdr: 'Flood-fill rounds (0 -&gt; 3)',
+        sub: 'Green = squares reached in each shift round',
         pieces: [
-          { cells: G6_L4, color: 'blue', opacity: 0.16 },
-          { cells: G6_P5, color: 'amber', opacity: 0.16 }
+          { cells: G6_L4, color: 'blue', opacity: 0.16, label: 'L4', labelAt: [3, 1] },
+          { cells: G6_P5, color: 'purple', opacity: 0.16, label: 'P5', labelAt: [1, 3] }
         ],
         highlights: [
-          { cells: [[0,1]], color: 'blue', opacity: 0.34, delay: 0.05 },
-          { cells: [[0,2],[1,1]], color: 'blue', opacity: 0.27, delay: 0.32 },
-          { cells: [[1,0],[2,1]], color: 'blue', opacity: 0.21, delay: 0.60 },
-          { cells: [[2,0]], color: 'blue', opacity: 0.16, delay: 0.88 }
+          { cells: [[0,1]], color: 'green', opacity: 0.36, delay: 0.05 },
+          { cells: [[0,2],[1,1]], color: 'green', opacity: 0.28, delay: 0.35 },
+          { cells: [[1,0],[2,1]], color: 'green', opacity: 0.22, delay: 0.65 },
+          { cells: [[2,0]], color: 'green', opacity: 0.16, delay: 0.95 }
         ],
         cellLabels: [
-          { r: 0, c: 1, txt: 'W0', cls: 'stp-g-val-blue', fs: 9.2, delay: 0.05 },
-          { r: 0, c: 2, txt: 'W1', cls: 'stp-g-val-blue', fs: 9.2, delay: 0.32 },
-          { r: 1, c: 1, txt: 'W1', cls: 'stp-g-val-blue', fs: 9.2, delay: 0.32 },
-          { r: 1, c: 0, txt: 'W2', cls: 'stp-g-val-blue', fs: 9.2, delay: 0.60 },
-          { r: 2, c: 1, txt: 'W2', cls: 'stp-g-val-blue', fs: 9.2, delay: 0.60 },
-          { r: 2, c: 0, txt: 'W3', cls: 'stp-g-val-blue', fs: 9.2, delay: 0.88 }
+          { r: 0, c: 1, txt: '0', cls: 'stp-g-val-green', fs: 10, delay: 0.05 },
+          { r: 0, c: 2, txt: '1', cls: 'stp-g-val-green', fs: 10, delay: 0.35 },
+          { r: 1, c: 1, txt: '1', cls: 'stp-g-val-green', fs: 10, delay: 0.35 },
+          { r: 1, c: 0, txt: '2', cls: 'stp-g-val-green', fs: 10, delay: 0.65 },
+          { r: 2, c: 1, txt: '2', cls: 'stp-g-val-green', fs: 10, delay: 0.65 },
+          { r: 2, c: 0, txt: '3', cls: 'stp-g-val-green', fs: 10, delay: 0.95 }
         ]
       })) +
       splitCard('0 0 326 226',
-        '<text x="14" y="18" class="stp-g-hdr">Row-packed uint64 neighbor shifts</text>' +
-        '<text x="14" y="34" class="stp-g-muted">No BFS queue or visited slice needed</text>' +
-        '<rect x="14" y="46" width="298" height="56" rx="7" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="1.3"/>' +
-        '<text x="26" y="65" class="stp-g-val-blue">Edge masks prevent row wrap-around</text>' +
-        '<text x="26" y="82" class="stp-g-txt">Shifting by 1 steps left/right; masking col 0 &amp; col 5</text>' +
-        '<text x="26" y="96" class="stp-g-txt">stops row ends from bleeding into adjacent rows.</text>' +
-        '<rect x="14" y="112" width="298" height="98" rx="7" class="stp-g-sub"/>' +
-        '<text x="24" y="131" class="stp-g-val-blue" style="font-family:' + MONO + ';font-size:8.9px">comp = open &amp; -open       // lowest open bit</text>' +
-        '<text x="24" y="147" class="stp-g-txt" style="font-family:' + MONO + ';font-size:8.9px">next = comp | ((comp &lt;&lt; 1) &amp; notCol0)</text>' +
-        '<text x="24" y="162" class="stp-g-txt" style="font-family:' + MONO + ';font-size:8.9px">            | ((comp &gt;&gt; 1) &amp; notColLast)</text>' +
-        '<text x="24" y="177" class="stp-g-txt" style="font-family:' + MONO + ';font-size:8.9px">            | (comp &lt;&lt; 6) | (comp &gt;&gt; 6)</text>' +
-        '<text x="24" y="196" class="stp-g-val-green" style="font-family:' + MONO + ';font-size:8.9px">comp = next &amp; open        // OnesCount64 = 6</text>'
+        '<text x="14" y="18" class="stp-g-hdr">How bit-shift expansion works</text>' +
+        '<text x="14" y="34" class="stp-g-muted">Repeat until a round adds no new squares</text>' +
+        '<rect x="14" y="44" width="298" height="52" rx="7" fill="#16a34a" fill-opacity="0.10" stroke="#16a34a" stroke-width="1.3"/>' +
+        '<text x="24" y="61" class="stp-g-val-green">1. Shift the current region by ±1 and ±6</text>' +
+        '<text x="24" y="76" class="stp-g-txt">±1 steps left/right (masked so rows never wrap);</text>' +
+        '<text x="24" y="89" class="stp-g-txt">±6 steps up/down on this 6-wide board.</text>' +
+        '<rect x="14" y="102" width="298" height="52" rx="7" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="1.3"/>' +
+        '<text x="24" y="119" class="stp-g-val-blue">2. Intersect with empty squares (next &amp; open)</text>' +
+        '<text x="24" y="134" class="stp-g-txt">Clips out blocked cells and placed pieces (L4, P5)</text>' +
+        '<text x="24" y="147" class="stp-g-txt">so the wave stays strictly inside this pocket.</text>' +
+        '<rect x="14" y="160" width="298" height="54" rx="7" class="stp-g-sub"/>' +
+        '<text x="24" y="177" class="stp-g-lbl">3. Count bits once it stops growing</text>' +
+        '<text x="24" y="193" class="stp-g-val-green" style="font-family:' + MONO + ';font-size:8.7px">0: 1sq -&gt; 1: 3sq -&gt; 2: 5sq -&gt; 3: 6sq (done)</text>' +
+        '<text x="24" y="207" class="stp-g-muted">6 bits set -&gt; pocket size is 6 squares.</text>'
       ) +
     '</div>';
 
-    // Slide 3: Building reach |= reach << a step by step (top-first summary!)
+    // Slide 3: Building reach |= reach << a step by step
     var r0 = 1;
     var r1 = r0 | (r0 << 4);
     var r2 = r1 | (r1 << 4);
@@ -655,11 +662,11 @@
     var p3 = '<div class="stp-split stp-split-2">' +
       splitCard('0 0 326 226', renderGridBoard({
         w: 6, h: 6, s: 28, oy: 46, cutouts: F6_CUT, blockers: F6_BLK,
-        hdr: 'Pocket size to test: 6 squares',
-        sub: 'Must match a set bit in reach to survive',
+        hdr: 'Target pocket: 6 squares',
+        sub: 'Bit 6 must be lit in reach to survive',
         pieces: [
           { cells: G6_L4, color: 'blue', opacity: 0.16 },
-          { cells: G6_P5, color: 'amber', opacity: 0.16 }
+          { cells: G6_P5, color: 'purple', opacity: 0.16 }
         ],
         highlights: [
           { cells: POCKET, color: 'amber', opacity: 0.24, outline: true }
@@ -669,8 +676,8 @@
         ]
       })) +
       splitCard('0 0 326 226',
-        '<text x="12" y="18" class="stp-g-hdr">Folding [4, 4, 5, 5] into reach (bits 0..18)</text>' +
-        '<text x="12" y="34" class="stp-g-muted">Green = reachable sum · Notice 1..3, 6, 7, 11, 12 stay 0</text>' +
+        '<text x="12" y="18" class="stp-g-hdr">Building reach across bits 0..18</text>' +
+        '<text x="12" y="34" class="stp-g-muted">Green = reachable · 1..3, 6, 7, 11, 12 stay 0</text>' +
         '<rect x="12" y="44" width="302" height="28" rx="5" class="stp-g-sub"/>' +
         '<text x="163" y="62" class="stp-g-val-green" style="font-family:' + MONO + ';font-size:9px" text-anchor="middle">reach = 1;  for a in [4,4,5,5]: reach |= reach &lt;&lt; a</text>' +
         bitStripRow(82,  'start', r0, -1, 0.05) +
@@ -681,15 +688,15 @@
       ) +
     '</div>';
 
-    // Slide 4: Bit 6 == 0 -> immediate prune (verdict at TOP, bit strip below)
+    // Slide 4: Bit 6 == 0 -> immediate prune
     var p4 = '<div class="stp-split stp-split-2">' +
       splitCard('0 0 326 226', renderGridBoard({
         w: 6, h: 6, s: 28, oy: 46, cutouts: F6_CUT, blockers: F6_BLK,
-        hdr: 'Dead pocket caught -> backtrack!',
-        sub: '0 search steps wasted inside the 6-square pocket',
+        hdr: 'Pocket flagged as impossible',
+        sub: 'Red = 6-square dead pocket',
         pieces: [
           { cells: G6_L4, color: 'blue', label: 'L4', labelAt: [3, 1] },
-          { cells: G6_P5, color: 'amber', label: 'P5', labelAt: [1, 3] }
+          { cells: G6_P5, color: 'purple', label: 'P5', labelAt: [1, 3] }
         ],
         highlights: [
           { cells: POCKET, color: 'red', opacity: 0.28, outline: true, dash: '4 2.5' }
@@ -699,46 +706,153 @@
         ]
       })) +
       splitCard('0 0 326 226',
-        '<text x="12" y="18" class="stp-g-hdr">Single-instruction pocket test</text>' +
-        '<text x="12" y="34" class="stp-g-muted">Bit 6 is 0 in reach -&gt; branch is impossible</text>' +
+        '<text x="12" y="18" class="stp-g-hdr">Testing bit 6</text>' +
+        '<text x="12" y="34" class="stp-g-muted">Constant-time check per connected pocket</text>' +
         '<rect x="14" y="48" width="298" height="60" rx="7" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>' +
         '<text x="163" y="71" class="stp-g-val-red" style="font-family:' + MONO + ';font-size:10.5px" text-anchor="middle">(reach &amp; (1 &lt;&lt; 6)) == 0</text>' +
-        '<text x="163" y="92" class="stp-g-txt" text-anchor="middle">Wipe current move &amp; backtrack immediately</text>' +
+        '<text x="163" y="92" class="stp-g-txt" text-anchor="middle">Unreachable area -&gt; undo move</text>' +
         bitStripRow(124, 'reach', r4, 6, 0) +
         '<rect x="14" y="156" width="298" height="52" rx="7" class="stp-g-sub"/>' +
         '<text x="163" y="176" class="stp-g-lbl" text-anchor="middle">Catches every impossible multi-piece size</text>' +
-        '<text x="163" y="194" class="stp-g-muted" text-anchor="middle">1, 2, 3, 6, 7, 11, and 12 all fail in one bit test</text>'
+        '<text x="163" y="194" class="stp-g-muted" text-anchor="middle">1, 2, 3, 6, 7, 11, and 12 all fail the same test</text>'
       ) +
     '</div>';
 
     mountWideDeck(
       root,
-      'Bitboard flood fill and subset-sum dead-pocket pruning',
+      'Bit-shift flood fill and reachable-area pocket pruning',
       'Three shift rounds and a 64-bit sum mask catching an unfillable 6-square pocket',
       [
         {
           pill: '1. Split board',
-          title: '1. Two placements wall off a 6-square top-left pocket',
-          txt: 'Four pieces of size [4, 4, 5, 5] remain in the tray. Six squares is larger than every single piece, so a naive minimum-size check misses that this pocket can never be tiled.',
+          title: '1. Two placements wall off a 6-square pocket',
+          txt: 'A minimum-size check only catches holes smaller than your smallest piece. Here the pocket is bigger than every remaining piece, yet still impossible to fill.',
           html: p1
         },
         {
           pill: '2. Flood fill',
-          title: '2. Measuring the pocket in 3 register shift rounds',
-          txt: 'Because the 6x6 grid is packed row by row into a uint64, shifting by 1 steps left/right (with edge masks so rows don\'t wrap) and shifting by 6 steps up/down - finding all 6 squares without a queue.',
+          title: '2. Measure the pocket with a bit-shift flood fill',
+          txt: 'With the 6x6 grid packed row by row into one 64-bit integer, the solver expands a single empty square across the whole pocket in a few bit operations - no queue or visited array needed.',
           html: p2
         },
         {
-          pill: '3. Subset sums',
-          title: '3. Folding remaining piece sizes into a 64-bit sum mask',
-          txt: 'Starting from reach = 1, four shifts (reach |= reach << a) mark every total area that combinations of {4, 4, 5, 5} can form: 0, 4, 5, 8, 9, 10, 13, 14, and 18.',
+          pill: '3. Area sums',
+          title: '3. Compute every reachable area sum in one mask',
+          txt: 'Each unplaced piece shifts every reachable sum upward by its size and ORs it back in, lighting up every total area that any combination of the leftover pieces can form.',
           html: p3
         },
         {
           pill: '4. Prune trap',
-          title: '4. One bit check proves the pocket is impossible and backtracks',
-          txt: 'Testing bit 6 of reach returns 0, pruning the entire branch before search wastes a single move trying to pack pieces inside the 6-square pocket.',
+          title: '4. One bit check cuts off the dead branch',
+          txt: 'Because bit 6 is 0 in reach, the solver backtracks immediately without trying a single placement inside the trapped pocket.',
           html: p4
+        }
+      ]
+    );
+  }
+
+  // =========================================================================
+  // DECK 3: Shape Dead Ends and Forced Moves in Hints (#tessera-deck-hints)
+  // =========================================================================
+  function mountHintDeck(root) {
+    if (!root) return;
+
+    var P_P5_BAD = [[2,3],[3,2],[3,3],[4,2],[4,3]];
+    var STRIP_1X3 = [[2,1],[3,1],[4,1]];
+
+    // Slide 1: Area matches (3 & 4), yet neither remaining piece can cover 1x3
+    var h1 = '<div class="stp-split stp-split-2">' +
+      splitCard('0 0 326 226', renderGridBoard({
+        w: 5, h: 5, s: 33, oy: 48, cutouts: F5_CUT, blockers: F5_BLK,
+        hdr: '3 placed · 2 gaps left',
+        sub: 'Red = 1x3 strip · White = 4sq L-gap',
+        pieces: [
+          { cells: P_T4,     color: 'green', label: 'T4',   labelAt: [0, 2] },
+          { cells: P_L4_1,   color: 'blue',  label: 'L4#1', labelAt: [2, 0] },
+          { cells: P_P5_BAD, color: 'amber', label: 'P5',   labelAt: [3.5, 2.5] }
+        ],
+        highlights: [
+          { cells: STRIP_1X3, color: 'red', opacity: 0.24, outline: true, dash: '3.5 2.5' }
+        ],
+        cellLabels: [
+          { r: 3, c: 1, txt: '1x3', cls: 'stp-g-val-red', fs: 8.8 },
+          { r: 2, c: 4, txt: '4sq', cls: 'stp-g-muted', fs: 8.8 }
+        ]
+      })) +
+      splitCard('0 0 326 226',
+        '<text x="14" y="18" class="stp-g-hdr">Remaining unplaced pieces</text>' +
+        '<text x="14" y="34" class="stp-g-muted">Both sizes match the gaps, yet neither fits 1x3</text>' +
+        '<rect x="14" y="44" width="298" height="94" rx="7" class="stp-g-sub"/>' +
+        '<line x1="163" y1="54" x2="163" y2="128" stroke="var(--stp-border)" stroke-width="1"/>' +
+        miniPieceSvg([[0,0],[1,0],[1,1]], 26, 58, 13, 'teal') +
+        '<text x="64" y="69" class="stp-g-lbl" style="font-family:' + MONO + '">L3 (3 sq)</text>' +
+        '<text x="64" y="83" class="stp-g-txt">Bent shape</text>' +
+        '<text x="26" y="104" class="stp-g-txt">Cannot fit a straight</text>' +
+        '<text x="26" y="118" class="stp-g-txt">1x3 strip.</text>' +
+        miniPieceSvg([[0,0],[1,0],[2,0],[2,1]], 174, 54, 11, 'purple') +
+        '<text x="206" y="69" class="stp-g-lbl" style="font-family:' + MONO + '">L4#2 (4 sq)</text>' +
+        '<text x="206" y="83" class="stp-g-txt">Too large</text>' +
+        '<text x="174" y="104" class="stp-g-txt">Needs 4 squares -</text>' +
+        '<text x="174" y="118" class="stp-g-txt">cannot fit in 1x3.</text>' +
+        '<rect x="14" y="148" width="298" height="64" rx="7" fill="#d97706" fill-opacity="0.11" stroke="#d97706" stroke-width="1.3"/>' +
+        '<text x="26" y="168" class="stp-g-val-amber">Hint: Lift P5</text>' +
+        '<text x="26" y="186" class="stp-g-txt">Testing single-piece removals finds that lifting P5</text>' +
+        '<text x="26" y="200" class="stp-g-txt">restores a valid finish while keeping T4 &amp; L4#1.</text>'
+      ) +
+    '</div>';
+
+    // Slide 2: Forced move check with all 3 unplaced pieces shown
+    var h2 = '<div class="stp-split stp-split-2">' +
+      splitCard('0 0 326 226', renderGridBoard({
+        w: 5, h: 5, s: 33, oy: 48, cutouts: F5_CUT, blockers: F5_BLK,
+        hdr: '2 placed · P5 tested on right edge',
+        sub: 'Dashed amber = candidate P5 · Bottom = 7 open sq',
+        pieces: [
+          { cells: P_T4,   color: 'green', label: 'T4',   labelAt: [0, 2] },
+          { cells: P_L4_1, color: 'blue',  label: 'L4#1', labelAt: [2, 0] },
+          { cells: P_P5,   color: 'amber', ghost: true, label: 'P5', labelAt: [1.5, 3.5] }
+        ],
+        cellLabels: [
+          { r: 3, c: 2, txt: '7sq', cls: 'stp-g-muted', fs: 8.8 }
+        ]
+      })) +
+      splitCard('0 0 326 226',
+        '<text x="14" y="18" class="stp-g-hdr">Remaining pieces &amp; forced-move test</text>' +
+        '<text x="14" y="34" class="stp-g-muted">All 3 unplaced pieces left in the tray</text>' +
+        '<rect x="14" y="44" width="298" height="84" rx="7" class="stp-g-sub"/>' +
+        '<line x1="112" y1="52" x2="112" y2="120" stroke="var(--stp-border)" stroke-width="1"/>' +
+        miniPieceSvg([[0,0],[0,1],[1,0],[1,1],[2,1]], 49, 54, 11, 'amber') +
+        '<text x="60" y="102" class="stp-g-val-amber" style="font-family:' + MONO + '" text-anchor="middle">P5 (5 sq)</text>' +
+        '<text x="60" y="116" class="stp-g-muted" text-anchor="middle">13 open spots</text>' +
+        miniPieceSvg([[0,0],[1,0],[2,0],[2,1]], 152, 54, 11, 'purple') +
+        '<text x="163" y="102" class="stp-g-lbl" style="font-family:' + MONO + '" text-anchor="middle">L4#2 (4 sq)</text>' +
+        miniPieceSvg([[0,0],[0,1],[1,1]], 246, 60, 12, 'teal') +
+        '<text x="258" y="102" class="stp-g-lbl" style="font-family:' + MONO + '" text-anchor="middle">L3 (3 sq)</text>' +
+        '<text x="212" y="117" class="stp-g-muted" text-anchor="middle">2 ways to pack the bottom 7sq</text>' +
+        '<rect x="14" y="138" width="298" height="74" rx="7" fill="#16a34a" fill-opacity="0.10" stroke="#16a34a" stroke-width="1.3"/>' +
+        '<text x="26" y="158" class="stp-g-val-green">Forbid right-edge P5 -&gt; 0 valid finishes</text>' +
+        '<text x="26" y="176" class="stp-g-txt">Re-solving with that single spot blocked finds no</text>' +
+        '<text x="26" y="190" class="stp-g-txt">way to complete the board, proving P5 must land</text>' +
+        '<text x="26" y="204" class="stp-g-txt">here in every solution.</text>'
+      ) +
+    '</div>';
+
+    mountWideDeck(
+      root,
+      'Shape dead ends and forced moves in hints',
+      'Two cases where full search goes beyond simple area checks and single completions',
+      [
+        {
+          pill: '1. Geometry dead end',
+          title: '1. Area checks pass, yet the shapes cannot fit',
+          txt: 'Both empty gaps match the remaining piece sizes (3 and 4 squares), so area checks stay quiet - but the full solver spots the shape mismatch and rescues the board.',
+          html: h1
+        },
+        {
+          pill: '2. Forced move',
+          title: '2. Proving a move is forced across every solution',
+          txt: 'Boards often have multiple valid finishes, so a hint checks whether a candidate piece lands in the exact same spot in all of them.',
+          html: h2
         }
       ]
     );
@@ -746,4 +860,5 @@
 
   mountCspDeck(document.getElementById('tessera-deck-csp'));
   mountPocketDeck(document.getElementById('tessera-deck-pocket'));
+  mountHintDeck(document.getElementById('tessera-deck-hints'));
 })();

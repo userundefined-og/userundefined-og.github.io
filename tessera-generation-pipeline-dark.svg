@@ -5,19 +5,23 @@
     </marker>
   </defs>
   <rect x="2" y="2" width="776" height="308" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-  <text x="22" y="28" font-size="15" font-weight="700" fill="#e6edf3">Backward Tiling and Playout Tail Calibration</text>
-  <text x="22" y="47" font-size="12" fill="#8b949e">Boards are carved first and tiled backward into a guaranteed-solvable tray, then filtered for unlucky-start spikes</text>
+  <text x="22" y="28" font-size="15" font-weight="700" fill="#e6edf3">Carving, Backward Tiling, and Difficulty Grading</text>
+  <text x="22" y="47" font-size="12" fill="#8b949e">Boards are carved first and tiled backward into a guaranteed-solvable tray, then checked for unlucky opening traps</text>
 
   <rect x="20" y="66" width="208" height="230" rx="8" fill="#21262d" stroke="#30363d" stroke-width="1.3"/>
   <text x="32" y="88" font-size="12" font-weight="700" fill="#e6edf3">1. Carve Connected Frame</text>
   <text x="32" y="106" font-size="10" fill="#c9d1d9">Cut edge corners and place 1-3</text>
   <text x="32" y="120" font-size="10" fill="#c9d1d9">spaced blockers while keeping</text>
   <text x="32" y="134" font-size="10" fill="#8b949e">all open squares connected.</text>
-  <rect x="55.5" y="153.5" width="25.0" height="25.0" rx="3" fill="#161b22" stroke="#30363d" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+  <rect x="54.0" y="152.0" width="28.0" height="28.0" fill="#0d1117" stroke="none"/>
+  <g stroke="#586678" stroke-width="1.3" stroke-opacity="0.72"><line x1="54.0" y1="161.3" x2="63.3" y2="152.0"/><line x1="54.0" y1="170.7" x2="72.7" y2="152.0"/><line x1="54.0" y1="180.0" x2="82.0" y2="152.0"/><line x1="63.3" y1="180.0" x2="82.0" y2="161.3"/><line x1="72.7" y1="180.0" x2="82.0" y2="170.7"/></g>
+  <rect x="54.0" y="152.0" width="28.0" height="28.0" fill="none" stroke="#444f5e" stroke-width="1"/>
   <rect x="82.0" y="152.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="110.0" y="152.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="138.0" y="152.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
-  <rect x="167.5" y="153.5" width="25.0" height="25.0" rx="3" fill="#161b22" stroke="#30363d" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+  <rect x="166.0" y="152.0" width="28.0" height="28.0" fill="#0d1117" stroke="none"/>
+  <g stroke="#586678" stroke-width="1.3" stroke-opacity="0.72"><line x1="166.0" y1="161.3" x2="175.3" y2="152.0"/><line x1="166.0" y1="170.7" x2="184.7" y2="152.0"/><line x1="166.0" y1="180.0" x2="194.0" y2="152.0"/><line x1="175.3" y1="180.0" x2="194.0" y2="161.3"/><line x1="184.7" y1="180.0" x2="194.0" y2="170.7"/></g>
+  <rect x="166.0" y="152.0" width="28.0" height="28.0" fill="none" stroke="#444f5e" stroke-width="1"/>
   <rect x="54.0" y="180.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="82.0" y="180.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="110.0" y="180.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
@@ -25,9 +29,9 @@
   <rect x="166.0" y="180.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="54.0" y="208.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="82.0" y="208.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
-  <rect x="111.0" y="209.0" width="26.0" height="26.0" rx="3" fill="#30363d" stroke="#6e7681" stroke-width="1.2"/>
-  <line x1="117.8" y1="215.8" x2="130.2" y2="228.2" stroke="#ffffff" stroke-opacity="0.48" stroke-width="1.8" stroke-linecap="round"/>
-  <line x1="130.2" y1="215.8" x2="117.8" y2="228.2" stroke="#ffffff" stroke-opacity="0.48" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="110.0" y="208.0" width="28.0" height="28.0" fill="#0d1117" stroke="none"/>
+  <g stroke="#586678" stroke-width="1.3" stroke-opacity="0.72"><line x1="110.0" y1="217.3" x2="119.3" y2="208.0"/><line x1="110.0" y1="226.7" x2="128.7" y2="208.0"/><line x1="110.0" y1="236.0" x2="138.0" y2="208.0"/><line x1="119.3" y1="236.0" x2="138.0" y2="217.3"/><line x1="128.7" y1="236.0" x2="138.0" y2="226.7"/></g>
+  <rect x="110.0" y="208.0" width="28.0" height="28.0" fill="none" stroke="#444f5e" stroke-width="1"/>
   <rect x="138.0" y="208.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="166.0" y="208.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="54.0" y="236.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
@@ -35,11 +39,15 @@
   <rect x="110.0" y="236.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="138.0" y="236.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="166.0" y="236.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
-  <rect x="55.5" y="265.5" width="25.0" height="25.0" rx="3" fill="#161b22" stroke="#30363d" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+  <rect x="54.0" y="264.0" width="28.0" height="28.0" fill="#0d1117" stroke="none"/>
+  <g stroke="#586678" stroke-width="1.3" stroke-opacity="0.72"><line x1="54.0" y1="273.3" x2="63.3" y2="264.0"/><line x1="54.0" y1="282.7" x2="72.7" y2="264.0"/><line x1="54.0" y1="292.0" x2="82.0" y2="264.0"/><line x1="63.3" y1="292.0" x2="82.0" y2="273.3"/><line x1="72.7" y1="292.0" x2="82.0" y2="282.7"/></g>
+  <rect x="54.0" y="264.0" width="28.0" height="28.0" fill="none" stroke="#444f5e" stroke-width="1"/>
   <rect x="82.0" y="264.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="110.0" y="264.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="138.0" y="264.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
-  <rect x="167.5" y="265.5" width="25.0" height="25.0" rx="3" fill="#161b22" stroke="#30363d" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+  <rect x="166.0" y="264.0" width="28.0" height="28.0" fill="#0d1117" stroke="none"/>
+  <g stroke="#586678" stroke-width="1.3" stroke-opacity="0.72"><line x1="166.0" y1="273.3" x2="175.3" y2="264.0"/><line x1="166.0" y1="282.7" x2="184.7" y2="264.0"/><line x1="166.0" y1="292.0" x2="194.0" y2="264.0"/><line x1="175.3" y1="292.0" x2="194.0" y2="273.3"/><line x1="184.7" y1="292.0" x2="194.0" y2="282.7"/></g>
+  <rect x="166.0" y="264.0" width="28.0" height="28.0" fill="none" stroke="#444f5e" stroke-width="1"/>
 
   <line x1="228" y1="181" x2="256" y2="181" stroke="#8b949e" stroke-width="1.6" marker-end="url(#arrowGray)"/>
 
@@ -48,11 +56,15 @@
   <text x="272" y="106" font-size="10" fill="#c9d1d9">Pack the blank grid with 3- to</text>
   <text x="272" y="120" font-size="10" fill="#c9d1d9">5-square shapes (&lt;=2 per shape)</text>
   <text x="272" y="134" font-size="10" fill="#8b949e">so the tray is guaranteed to fit.</text>
-  <rect x="303.5" y="153.5" width="25.0" height="25.0" rx="3" fill="#161b22" stroke="#30363d" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+  <rect x="302.0" y="152.0" width="28.0" height="28.0" fill="#0d1117" stroke="none"/>
+  <g stroke="#586678" stroke-width="1.3" stroke-opacity="0.72"><line x1="302.0" y1="161.3" x2="311.3" y2="152.0"/><line x1="302.0" y1="170.7" x2="320.7" y2="152.0"/><line x1="302.0" y1="180.0" x2="330.0" y2="152.0"/><line x1="311.3" y1="180.0" x2="330.0" y2="161.3"/><line x1="320.7" y1="180.0" x2="330.0" y2="170.7"/></g>
+  <rect x="302.0" y="152.0" width="28.0" height="28.0" fill="none" stroke="#444f5e" stroke-width="1"/>
   <rect x="330.0" y="152.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="358.0" y="152.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="386.0" y="152.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
-  <rect x="415.5" y="153.5" width="25.0" height="25.0" rx="3" fill="#161b22" stroke="#30363d" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+  <rect x="414.0" y="152.0" width="28.0" height="28.0" fill="#0d1117" stroke="none"/>
+  <g stroke="#586678" stroke-width="1.3" stroke-opacity="0.72"><line x1="414.0" y1="161.3" x2="423.3" y2="152.0"/><line x1="414.0" y1="170.7" x2="432.7" y2="152.0"/><line x1="414.0" y1="180.0" x2="442.0" y2="152.0"/><line x1="423.3" y1="180.0" x2="442.0" y2="161.3"/><line x1="432.7" y1="180.0" x2="442.0" y2="170.7"/></g>
+  <rect x="414.0" y="152.0" width="28.0" height="28.0" fill="none" stroke="#444f5e" stroke-width="1"/>
   <rect x="302.0" y="180.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="330.0" y="180.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="358.0" y="180.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
@@ -60,9 +72,9 @@
   <rect x="414.0" y="180.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="302.0" y="208.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="330.0" y="208.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
-  <rect x="359.0" y="209.0" width="26.0" height="26.0" rx="3" fill="#30363d" stroke="#6e7681" stroke-width="1.2"/>
-  <line x1="365.8" y1="215.8" x2="378.2" y2="228.2" stroke="#ffffff" stroke-opacity="0.48" stroke-width="1.8" stroke-linecap="round"/>
-  <line x1="378.2" y1="215.8" x2="365.8" y2="228.2" stroke="#ffffff" stroke-opacity="0.48" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="358.0" y="208.0" width="28.0" height="28.0" fill="#0d1117" stroke="none"/>
+  <g stroke="#586678" stroke-width="1.3" stroke-opacity="0.72"><line x1="358.0" y1="217.3" x2="367.3" y2="208.0"/><line x1="358.0" y1="226.7" x2="376.7" y2="208.0"/><line x1="358.0" y1="236.0" x2="386.0" y2="208.0"/><line x1="367.3" y1="236.0" x2="386.0" y2="217.3"/><line x1="376.7" y1="236.0" x2="386.0" y2="226.7"/></g>
+  <rect x="358.0" y="208.0" width="28.0" height="28.0" fill="none" stroke="#444f5e" stroke-width="1"/>
   <rect x="386.0" y="208.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="414.0" y="208.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="302.0" y="236.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
@@ -70,11 +82,15 @@
   <rect x="358.0" y="236.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="386.0" y="236.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="414.0" y="236.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
-  <rect x="303.5" y="265.5" width="25.0" height="25.0" rx="3" fill="#161b22" stroke="#30363d" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+  <rect x="302.0" y="264.0" width="28.0" height="28.0" fill="#0d1117" stroke="none"/>
+  <g stroke="#586678" stroke-width="1.3" stroke-opacity="0.72"><line x1="302.0" y1="273.3" x2="311.3" y2="264.0"/><line x1="302.0" y1="282.7" x2="320.7" y2="264.0"/><line x1="302.0" y1="292.0" x2="330.0" y2="264.0"/><line x1="311.3" y1="292.0" x2="330.0" y2="273.3"/><line x1="320.7" y1="292.0" x2="330.0" y2="282.7"/></g>
+  <rect x="302.0" y="264.0" width="28.0" height="28.0" fill="none" stroke="#444f5e" stroke-width="1"/>
   <rect x="330.0" y="264.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="358.0" y="264.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
   <rect x="386.0" y="264.0" width="28.0" height="28.0" fill="#21262d" stroke="#30363d" stroke-width="1"/>
-  <rect x="415.5" y="265.5" width="25.0" height="25.0" rx="3" fill="#161b22" stroke="#30363d" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+  <rect x="414.0" y="264.0" width="28.0" height="28.0" fill="#0d1117" stroke="none"/>
+  <g stroke="#586678" stroke-width="1.3" stroke-opacity="0.72"><line x1="414.0" y1="273.3" x2="423.3" y2="264.0"/><line x1="414.0" y1="282.7" x2="432.7" y2="264.0"/><line x1="414.0" y1="292.0" x2="442.0" y2="264.0"/><line x1="423.3" y1="292.0" x2="442.0" y2="273.3"/><line x1="432.7" y1="292.0" x2="442.0" y2="282.7"/></g>
+  <rect x="414.0" y="264.0" width="28.0" height="28.0" fill="none" stroke="#444f5e" stroke-width="1"/>
   <rect x="330.5" y="152.5" width="27.0" height="27.0" fill="#12261e" stroke="#3fb950" stroke-opacity="0.3" stroke-width="0.9"/>
   <rect x="358.5" y="152.5" width="27.0" height="27.0" fill="#12261e" stroke="#3fb950" stroke-opacity="0.3" stroke-width="0.9"/>
   <rect x="386.5" y="152.5" width="27.0" height="27.0" fill="#12261e" stroke="#3fb950" stroke-opacity="0.3" stroke-width="0.9"/>
@@ -147,20 +163,20 @@
   <line x1="484" y1="181" x2="512" y2="181" stroke="#8b949e" stroke-width="1.6" marker-end="url(#arrowGray)"/>
 
   <rect x="516" y="66" width="244" height="230" rx="8" fill="#21262d" stroke="#3fb950" stroke-width="1.4"/>
-  <text x="528" y="88" font-size="12" font-weight="700" fill="#7ee787">3. Cap Unlucky-Start Tail</text>
-  <text x="528" y="106" font-size="10" fill="#c9d1d9">13 corner-first playout runs score</text>
-  <text x="528" y="120" font-size="10" fill="#c9d1d9">both median and 85th-percentile</text>
+  <text x="528" y="88" font-size="12" font-weight="700" fill="#7ee787">3. Filter Unlucky Starts</text>
+  <text x="528" y="106" font-size="10" fill="#c9d1d9">Simulated corner-first runs score</text>
+  <text x="528" y="120" font-size="10" fill="#c9d1d9">typical (median) and 85th-pct</text>
   <text x="528" y="134" font-size="10" fill="#8b949e">backtracks (allowing &gt;1 solution):</text>
 
   <rect x="528" y="150" width="220" height="64" rx="6" fill="#12261e" stroke="#3fb950" stroke-width="1.2"/>
   <text x="538" y="168" font-size="10.2" font-weight="700" fill="#7ee787">Accepted Easy candidate</text>
-  <text x="538" y="183" font-size="9.3" fill="#c9d1d9">Median 3 backtracks · p85 = 6</text>
+  <text x="538" y="183" font-size="9.3" fill="#c9d1d9">Median 3 backtracks · 85th pct = 6</text>
   <rect x="538" y="192" width="54" height="10" rx="3" fill="#3fb950"/>
   <rect x="592" y="192" width="44" height="10" rx="3" fill="#3fb950" fill-opacity="0.4"/>
 
   <rect x="528" y="222" width="220" height="64" rx="6" fill="#311719" stroke="#f85149" stroke-width="1.2"/>
   <text x="538" y="240" font-size="10.2" font-weight="700" fill="#ffa198">Rejected trap board</text>
-  <text x="538" y="255" font-size="9.3" fill="#c9d1d9">Median 4 · unlucky start spikes p85 = 29</text>
+  <text x="538" y="255" font-size="9.3" fill="#c9d1d9">Median 4 · 85th pct spikes to 29</text>
   <rect x="538" y="264" width="60" height="10" rx="3" fill="#d29922"/>
   <rect x="598" y="264" width="138" height="10" rx="3" fill="#f85149"/>
 </svg>

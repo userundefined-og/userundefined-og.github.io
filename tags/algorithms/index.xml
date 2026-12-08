@@ -3,7 +3,17 @@
         <title>Algorithms - Tag - Blog of the Dad</title>
         <link>https://blog.dawnofthe.dad/tags/algorithms/</link>
         <description>Algorithms - Tag - Blog of the Dad</description>
-        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Sat, 05 Dec 2026 00:00:00 -0800</lastBuildDate><atom:link href="https://blog.dawnofthe.dad/tags/algorithms/" rel="self" type="application/rss+xml" /><item>
+        <generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Mon, 07 Dec 2026 20:45:00 -0800</lastBuildDate><atom:link href="https://blog.dawnofthe.dad/tags/algorithms/" rel="self" type="application/rss+xml" /><item>
+    <title>Tessera: The Solver</title>
+    <link>https://blog.dawnofthe.dad/posts/tessera/</link>
+    <pubDate>Mon, 07 Dec 2026 20:45:00 -0800</pubDate><author>
+        <name>Andrei</name>
+    </author><guid>https://blog.dawnofthe.dad/posts/tessera/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="/tessera-solver-header.svg" referrerpolicy="no-referrer">
+            </div><p><a href="https://dawnofthe.dad/tessera" target="_blank" rel="noopener noreferrer">Tessera</a> is a daily shape-packing puzzle. Each board starts with a small grid, blocks off cutouts around the edges plus one to three fixed squares inside, and hands you a tray of 3- to 5-square pieces (polyominoes) to rotate, flip, and fit into every open square with no gaps.</p>
+<p>Because the largest board is 7x7, all 49 squares fit inside a single 64-bit integer (<code>uint64</code>) - one bit per square. That lets the Go solver reuse the same <a href="https://blog.dawnofthe.dad/posts/bitmask-propagation/" rel="">bitmask machinery</a> to solve boards, grade daily puzzles, and power live hints.</p>]]></description>
+</item><item>
     <title>All-Different Variants, Revisited</title>
     <link>https://blog.dawnofthe.dad/posts/all-different-variants-revisited/</link>
     <pubDate>Sat, 05 Dec 2026 00:00:00 -0800</pubDate><author>
@@ -112,13 +122,5 @@
 <li>how constraint propagation helps eliminate parts of the search space that will not contain solutions.</li>
 </ul>
 <p>In this post I will look at how modeling the problem itself can have a significant influence on how quickly the solver is able to find a solution. In particular, I&rsquo;ll talk about different ways of implementing the <em>all-different</em> constraint, and look at the various implementations&rsquo; performance characteristics.</p>]]></description>
-</item><item>
-    <title>Heuristics</title>
-    <link>https://blog.dawnofthe.dad/posts/heuristics/</link>
-    <pubDate>Thu, 07 Sep 2023 17:23:19 -0700</pubDate><author>
-        <name>Andrei</name>
-    </author><guid>https://blog.dawnofthe.dad/posts/heuristics/</guid>
-    <description><![CDATA[<p>Constructive search needs to explore an exponentially large search space. In order to have any hope to find a solution, or prove that none exist, it is crucial that this exploration is done in a smart way. Problems that constructive search is applied to are NP-complete, so we don&rsquo;t have an exact way of making smart decisions about this exploration. Instead, we rely on heuristics to make <em>generally good</em> decisions, that will hopefully help us either find a solution, or prove that one does not exist quickly.</p>
-<p>There are two categories of these heuristics - variable ordering heuristics, and value ordering heuristics. Let&rsquo;s take a closer look at how they work.</p>]]></description>
 </item></channel>
 </rss>

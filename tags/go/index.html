@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noodp" /><title>Go - Tag - Blog of the Dad</title><meta name="Description" content="Technical website about dawnofthe.dad and the like"><meta property="og:url" content="https://blog.dawnofthe.dad/tags/go/">
+    <meta name="robots" content="noodp" ><title>Go - Tag - Blog of the Dad</title><meta name="Description" content="Technical website about dawnofthe.dad and the like"><meta property="og:url" content="https://blog.dawnofthe.dad/tags/go/">
 	<meta property="og:site_name" content="Blog of the Dad">
 	<meta property="og:title" content="Go">
 	<meta property="og:description" content="Technical website about dawnofthe.dad and the like">
@@ -25,50 +25,82 @@
 
 <link rel="canonical" href="https://blog.dawnofthe.dad/tags/go/" ><link rel="alternate" href="/tags/go/index.xml" type="application/rss+xml" title="Blog of the Dad">
     <link rel="feed" href="/tags/go/index.xml" type="application/rss+xml" title="Blog of the Dad">
-<link rel="stylesheet" href="/css/main.min.1671b71ed33262189a8bdb923c4a5e59f7851f725a0a5977fef0747b1699fb5b.css" integrity="sha256-FnG3HtMyYhiai9uSPEpeWfeFH3JaCll3/vB0exaZ&#43;1s="><link rel="stylesheet" href="/css/style.min.6af95518ed8d560e05726856b304851aee2c7358e7abce4b7789d5734beeecd2.css" integrity="sha256-avlVGO2NVg4FcmhWswSFGu4sc1jnq85Ld4nVc0vu7NI="></head>
+<link rel="stylesheet" href="/css/main.min.a21bc52cd252d156bccef38f38cb6d798b7cbcbea602e38de0ab6b65a5b05122.css"><link rel="stylesheet" href="/css/style.min.082945f3d93b55bc331d5f651250fa5c4410139ea398e767de1f2527044c0025.css"></head>
 
-<body data-instant-intensity="viewport" ><script type="text/javascript">
-        function setTheme(theme) {
-          document.body.setAttribute('theme', theme); 
-          document.documentElement.className = theme;
-          document.documentElement.style.setProperty('color-scheme', theme === 'light' ? 'light' : 'dark');
-          if (theme === 'light') {
-            document.documentElement.classList.remove('tw-dark')
-          } else {
-            document.documentElement.classList.add('tw-dark')
-          }
-          window.theme = theme;   
-          window.isDark = window.theme !== 'light' 
+
+<body data-instant-intensity="viewport" class="tw:flex tw:min-h-screen tw:flex-col"><script>
+    function setTheme(theme) {
+        var resolved = theme === 'light' ? 'light' : 'dark';
+        document.body.setAttribute('theme', resolved);
+        var root = document.documentElement;
+        root.classList.remove('light', 'dark');
+        root.classList.add(resolved);
+        root.style.setProperty('color-scheme', resolved);
+        window.theme = resolved;
+        window.isDark = resolved !== 'light';
+    }
+    function getSavedTheme() {
+        try {
+            return window.localStorage ? localStorage.getItem('theme') : null;
+        } catch (e) {
+            return null;
         }
-        function saveTheme(theme) {window.localStorage && localStorage.setItem('theme', theme);}
-        function getMeta(metaName) {const metas = document.getElementsByTagName('meta'); for (let i = 0; i < metas.length; i++) if (metas[i].getAttribute('name') === metaName) return metas[i]; return '';}
-        function syncThemeFromStorage() {
-            if (window.localStorage && localStorage.getItem('theme')) {
-                let theme = localStorage.getItem('theme');
-                if (theme === 'light' || theme === 'dark') {
-                    setTheme(theme);
-                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    setTheme('dark');
-                } else {
-                    setTheme('light');
-                }
-            } else {
-                if ('' === 'light' || '' === 'dark')
-                    setTheme(''), saveTheme('');
-                else saveTheme('auto'), window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? setTheme('dark') : setTheme('light');
-            }
-            let metaColors = {'light': '#f8f8f8','dark': '#161b22'};
-            let themeMeta = getMeta('theme-color');
-            if (themeMeta) themeMeta.content = metaColors[document.body.getAttribute('theme')];
+    }
+    function saveTheme(theme) {
+        try {
+            if (window.localStorage) localStorage.setItem('theme', theme);
+        } catch (e) {}
+    }
+    function getMeta(metaName) {
+        var metas = document.getElementsByTagName('meta');
+        for (var i = 0; i < metas.length; i++) {
+            if (metas[i].getAttribute('name') === metaName) return metas[i];
         }
-        syncThemeFromStorage();
-        window.switchThemeEventSet = new Set();
-        document.addEventListener('prerenderingchange', syncThemeFromStorage);
-        window.addEventListener('pageshow', function (e) { if (e.persisted) syncThemeFromStorage(); });
-        window.addEventListener('storage', function (e) { if (e.key === 'theme') syncThemeFromStorage(); });
-    </script>
-    <div id="back-to-top"></div>
-    <div id="mask"></div><div class="wrapper"><header class="desktop tw:print:hidden!" id="header-desktop">
+        return null;
+    }
+    function resolvePreferredTheme(pref) {
+        if (pref === 'light' || pref === 'dark') return pref;
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function syncThemeFromStorage(notify) {
+        var saved = getSavedTheme();
+        if (saved) {
+            setTheme(resolvePreferredTheme(saved));
+        } else if ('' === 'light' || '' === 'dark') {
+            setTheme('');
+            saveTheme('');
+        } else {
+            saveTheme('auto');
+            setTheme(resolvePreferredTheme('auto'));
+        }
+        var metaColors = { light: '#f8f8f8', dark: '#161b22' };
+        var themeMeta = getMeta('theme-color');
+        if (themeMeta) themeMeta.content = metaColors[window.theme] || metaColors.light;
+        if (notify && window.switchThemeEventSet) {
+            window.switchThemeEventSet.forEach(function (cb) {
+                try { cb(); } catch (e) {}
+            });
+        }
+    }
+    window.switchThemeEventSet = new Set();
+    syncThemeFromStorage(false);
+    document.addEventListener('prerenderingchange', function () { syncThemeFromStorage(true); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) syncThemeFromStorage(true); });
+    window.addEventListener('storage', function (e) {
+        if (e.key === 'theme' || e.key === null) syncThemeFromStorage(true);
+    });
+    if (window.matchMedia) {
+        var darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+        var onPrefChange = function () {
+            var saved = getSavedTheme();
+            if (!saved || saved === 'auto') syncThemeFromStorage(true);
+        };
+        if (darkMq.addEventListener) darkMq.addEventListener('change', onPrefChange);
+        else if (darkMq.addListener) darkMq.addListener(onPrefChange);
+    }
+</script>
+<div id="back-to-top"></div>
+    <div id="mask"></div><header class="desktop tw:print:hidden!" id="header-desktop">
     <div class="header-wrapper">
         <div class="header-title">
             <a href="/" title="Blog of the Dad"><img class="tw:inline tw:align-text-bottom tw:mr-1" src="/android-chrome-192x192.png" alt="Blog of the Dad" height="32" width="32">Blog of the Dad</a>
@@ -104,8 +136,7 @@
 </div>
 <div class="search-dropdown mobile">
     <div id="search-dropdown-mobile"></div>
-</div><main class="main">
-            <div class="container"><div class="page archive"><h2 class="single-title"><svg class="icon"
+</div><main class="tw:mx-4 tw:flex-1"><div class="page archive"><h2 class="single-title"><svg class="icon"
     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M0 252.118V48C0 21.49 21.49 0 48 0h204.118a48 48 0 0 1 33.941 14.059l211.882 211.882c18.745 18.745 18.745 49.137 0 67.882L293.823 497.941c-18.745 18.745-49.137 18.745-67.882 0L14.059 286.059A48 48 0 0 1 0 252.118zM112 64c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48-21.49-48-48-48z"/></svg>&nbsp;Go</h2><h3 class="group-title">2026</h3><div class="archive-item">
                             <a href="/posts/tessera/" class="archive-item-link">Tessera: The Solver</a>
                             <span class="archive-item-date">12-07</span>
@@ -144,52 +175,42 @@
                     <span class="page-link">
                         <a href="/tags/go/page/2/">2</a>
                     </span>
-                </li></ul></div></div>
-        </main><footer class="footer">
+                </li></ul></div></main><footer class="footer">
         <div class="footer-container"><div class="footer-line"><svg class="icon"
     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 448c-110.532 0-200-89.451-200-200 0-110.531 89.451-200 200-200 110.532 0 200 89.451 200 200 0 110.532-89.451 200-200 200zm107.351-101.064c-9.614 9.712-45.53 41.396-104.065 41.396-82.43 0-140.484-61.425-140.484-141.567 0-79.152 60.275-139.401 139.762-139.401 55.531 0 88.738 26.62 97.593 34.779a11.965 11.965 0 0 1 1.936 15.322l-18.155 28.113c-3.841 5.95-11.966 7.282-17.499 2.921-8.595-6.776-31.814-22.538-61.708-22.538-48.303 0-77.916 35.33-77.916 80.082 0 41.589 26.888 83.692 78.277 83.692 32.657 0 56.843-19.039 65.726-27.225 5.27-4.857 13.596-4.039 17.82 1.738l19.865 27.17a11.947 11.947 0 0 1-1.152 15.518z"/></svg>2026<span class="author">&nbsp;<a href="/" target="_blank" rel="noopener noreferrer">Andrei</a></span></div>
             <div class="footer-line"></div>
             <div class="footer-line">
             </div>
-        </div></footer></div>
-
-    <div id="fixed-buttons" class="print:!tw-hidden"><a href="#back-to-top" id="back-to-top-button" class="fixed-button tw-transition-opacity tw-opacity-0" title="Back to Top">
-            <svg class="icon"
+        </div></footer><div class="tw:print:hidden! tw:flex tw:flex-col tw:fixed tw:right-4 tw:bottom-4 tw:gap-2"><a href="#back-to-top" id="back-to-top-button" class="tw:transition-opacity tw:opacity-0 tw:block tw:bg-bgColor-secondary tw:rounded-full" style="padding: 0.6rem; line-height: 1.3rem; font-size: 1rem;" title="Back to Top">
+      <svg class="icon"
     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M34.9 289.5l-22.2-22.2c-9.4-9.4-9.4-24.6 0-33.9L207 39c9.4-9.4 24.6-9.4 33.9 0l194.3 194.3c9.4 9.4 9.4 24.6 0 33.9L413 289.4c-9.5 9.5-25 9.3-34.3-.4L264 168.6V456c0 13.3-10.7 24-24 24h-32c-13.3 0-24-10.7-24-24V168.6L69.2 289.1c-9.3 9.8-24.8 10-34.3.4z"/></svg>
-        </a></div><link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="/lib/lightgallery/lightgallery.min.b38ee65d6456beb2d034bf554505f4ca47e421548b7cd26e8a7805fd2673b6c3.css" integrity="sha256-s47mXWRWvrLQNL9VRQX0ykfkIVSLfNJuingF/SZztsM=">
-        <noscript><link rel="stylesheet" href="/lib/lightgallery/lightgallery.min.b38ee65d6456beb2d034bf554505f4ca47e421548b7cd26e8a7805fd2673b6c3.css" integrity="sha256-s47mXWRWvrLQNL9VRQX0ykfkIVSLfNJuingF/SZztsM="></noscript>
+  </a>
+
+  </div>
+<link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="/lib/lightgallery/lightgallery.min.b38ee65d6456beb2d034bf554505f4ca47e421548b7cd26e8a7805fd2673b6c3.css">
+        <noscript><link rel="stylesheet" href="/lib/lightgallery/lightgallery.min.b38ee65d6456beb2d034bf554505f4ca47e421548b7cd26e8a7805fd2673b6c3.css"></noscript>
 <script>window.config={"lightGallery":{"actualSize":false,"exThumbImage":"data-thumbnail","hideBarsDelay":2000,"selector":".lightgallery","speed":400,"thumbContHeight":80,"thumbWidth":80,"thumbnail":true}};</script><script
-    src="/lib/lightgallery/lightgallery.min.0c4d9db673dd19489cfa134ab15ef8b9237ae72aaa65d8490d55658442b3a2d3.js"
-    
-      integrity="sha256-DE2dtnPdGUic&#43;hNKsV74uSN65yqqZdhJDVVlhEKzotM="
+    src="/lib/lightgallery/lightgallery.min.e1c797df44ba6ba4cbc5c52eabbf2300e8a4865abe4ed52f91830bf1fd2bb76e.js"
     
       defer
     
   ></script><script
-    src="/lib/lightgallery/lg-thumbnail.min.72ceb0f87691041e9e0bea2f2468b9aa3ed544e8f7f6dc9f76d8c8f997699e41.js"
-    
-      integrity="sha256-cs6w&#43;HaRBB6eC&#43;ovJGi5qj7VROj39tyfdtjI&#43;ZdpnkE="
+    src="/lib/lightgallery/lg-thumbnail.min.c7fedc31b278580c1ee0065d9186510ff245bb983987b9f05315cb2488045c4f.js"
     
       defer
     
   ></script><script
-    src="/lib/lightgallery/lg-zoom.min.5b0e82e9a1ae0b52d07a52da1eb4640da77eb3ca7e78c3a428c1f3b712858d3c.js"
-    
-      integrity="sha256-Ww6C6aGuC1LQelLaHrRkDad&#43;s8p&#43;eMOkKMHztxKFjTw="
+    src="/lib/lightgallery/lg-zoom.min.0470e1215c4c9a64efce50c5969b898d6553eba697bd31a5e1663ad8ab48374c.js"
     
       defer
     
   ></script><script
-    src="/js/lightgallery-theme.591b6489465858b97715d34122fdbcff871b733a222e184fdcd666b5fbf65a6a.js"
-    
-      integrity="sha256-WRtkiUZYWLl3FdNBIv28/4cbczoiLhhP3NZmtfv2Wmo="
+    src="/js/lightgallery-theme.88a91c692175254a5f216567b210162b4c058786b0c1b15095f58e6a0fdc8b34.js"
     
       defer
     
   ></script><script
     src="/js/theme.min.ca9105559e0155ed1edbba0b04f0cea5c75e07d6a430fc1ee170f2912bec7531.js"
-    
-      integrity="sha256-ypEFVZ4BVe0e27oLBPDOpcdeB9akMPwe4XDykSvsdTE="
     
       defer
     
@@ -199,17 +220,18 @@
         </script><script
     src="https://www.googletagmanager.com/gtag/js?id=G-WS2FCBYJLF"
     async
-  ></script><script type="speculationrules">
-        {
-          "prerender": [
-            {
-              "where": { "href_matches": "/*" },
-              "eagerness": "moderate"
-            }
-          ]
-        }
-    </script>
-      
+  ></script>
+
+<script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": { "href_matches": "/*" },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+</script>
 </body>
 
 </html>

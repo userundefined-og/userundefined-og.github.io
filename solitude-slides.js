@@ -50,6 +50,56 @@
     var pills = Array.prototype.slice.call(root.querySelectorAll('.stp-pill'));
     root.setAttribute('data-lightbox-widget', 'true');
 
+    var slotSelectors = [
+      '.stp-wide-stage',
+      '.stp-caption-card',
+      '.stp-body',
+      '.stp-map-wrap',
+      '.stp-map-legend',
+      '.stp-side',
+      '.stp-story',
+      '.stp-chart-hdr',
+      '.stp-chart-card'
+    ];
+    var lastW = -1;
+    var lastLb = false;
+    var lastLbVh = 0;
+
+    function lockHeights(force) {
+      var w = Math.round(root.clientWidth);
+      var lb = root.classList.contains('is-lightbox');
+      var vh = lb ? window.innerHeight : 0;
+      if (!w) return;
+      if (!force && w === lastW && lb === lastLb && vh === lastLbVh) return;
+      lastW = w;
+      lastLb = lb;
+      lastLbVh = vh;
+
+      var slots = [];
+      slotSelectors.forEach(function (sel) {
+        var el = root.querySelector(sel);
+        if (el) {
+          el.style.minHeight = '';
+          slots.push({ el: el, max: 0 });
+        }
+      });
+      if (!slots.length) return;
+
+      for (var i = 0; i < count; i++) {
+        renderSlide(i, pills);
+        for (var j = 0; j < slots.length; j++) {
+          var h = slots[j].el.offsetHeight;
+          if (h > slots[j].max) slots[j].max = h;
+        }
+      }
+      renderSlide(cur, pills);
+      for (var k = 0; k < slots.length; k++) {
+        if (slots[k].max > 0) {
+          slots[k].el.style.minHeight = (slots[k].max + 1) + 'px';
+        }
+      }
+    }
+
     root.querySelector('.stp-prev').addEventListener('click', function () {
       cur = (cur + count - 1) % count;
       renderSlide(cur, pills);
@@ -70,6 +120,24 @@
     });
 
     renderSlide(0, pills);
+    lockHeights(true);
+
+    root.addEventListener('stp:relayout', function () {
+      lockHeights(true);
+    });
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(function () {
+        lockHeights(false);
+      }).observe(root);
+    }
+    window.addEventListener('resize', function () {
+      lockHeights(false);
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        lockHeights(true);
+      });
+    }
   }
 
   function syncPills(pills, idx) {
@@ -494,23 +562,23 @@
 
     function svgRimAndWash() {
       return '<div class="stp-split stp-split-2">' +
-        splitCard('0 0 320 176',
+        splitCard('0 0 320 184',
           '<text x="160" y="20" class="stp-g-hdr" text-anchor="middle">Pass 1: Board rim &amp; 1.016x seam fill</text>' +
-          '<polygon points="' + hexPts(160, 104, 54, 0.86) + '" fill="#856a4b" opacity="0.85"/>' +
-          '<polygon points="' + hexPts(160, 92, 55, 0.86) + '" class="stp-hex stp-hex-grass"/>' +
-          '<text x="160" y="88" class="stp-g-lbl" text-anchor="middle">1.016x solid fill</text>' +
-          '<text x="160" y="103" class="stp-g-txt" text-anchor="middle">hides border gaps</text>' +
-          '<text x="160" y="164" class="stp-g-muted" text-anchor="middle">Shifted earthen/ocean rim gives tiles thickness</text>'
+          '<polygon points="' + hexPts(160, 108, 54, 0.86) + '" fill="#856a4b" opacity="0.85"/>' +
+          '<polygon points="' + hexPts(160, 96, 55, 0.86) + '" class="stp-hex stp-hex-grass"/>' +
+          '<text x="160" y="92" class="stp-g-lbl" text-anchor="middle">1.016x solid fill</text>' +
+          '<text x="160" y="107" class="stp-g-txt" text-anchor="middle">hides border gaps</text>' +
+          '<text x="160" y="170" class="stp-g-muted" text-anchor="middle">Shifted earthen/ocean rim gives tiles thickness</text>'
         ) +
-        splitCard('0 0 320 176',
+        splitCard('0 0 320 184',
           '<text x="160" y="20" class="stp-g-hdr" text-anchor="middle">Pass 2: Tilted ground (0.88y) + wide wash</text>' +
-          '<polygon points="' + hexPts(116, 84, 31, 0.88) + '" class="stp-hex stp-hex-grass"/>' +
-          '<polygon points="' + hexPts(163, 108, 31, 0.88) + '" class="stp-hex stp-hex-grass"/>' +
-          '<polygon points="' + hexPts(163, 60, 31, 0.88) + '" class="stp-hex stp-hex-sand"/>' +
-          '<polygon points="' + hexPts(210, 84, 31, 0.88) + '" class="stp-hex stp-hex-grass"/>' +
-          '<ellipse cx="163" cy="86" rx="70" ry="38" fill="#498b4c" fill-opacity="0.18" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4 3"/>' +
-          '<text x="160" y="148" class="stp-g-val-green" text-anchor="middle">2.6x-3.8x color washes (~10% opacity)</text>' +
-          '<text x="160" y="164" class="stp-g-muted" text-anchor="middle">Drift across borders; shift to frost blues in winter</text>'
+          '<polygon points="' + hexPts(116, 88, 31, 0.88) + '" class="stp-hex stp-hex-grass"/>' +
+          '<polygon points="' + hexPts(163, 112, 31, 0.88) + '" class="stp-hex stp-hex-grass"/>' +
+          '<polygon points="' + hexPts(163, 64, 31, 0.88) + '" class="stp-hex stp-hex-sand"/>' +
+          '<polygon points="' + hexPts(210, 88, 31, 0.88) + '" class="stp-hex stp-hex-grass"/>' +
+          '<ellipse cx="163" cy="90" rx="70" ry="38" fill="#498b4c" fill-opacity="0.18" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+          '<text x="160" y="154" class="stp-g-val-green" text-anchor="middle">2.6x-3.8x color washes (~10% opacity)</text>' +
+          '<text x="160" y="170" class="stp-g-muted" text-anchor="middle">Drift across borders; shift to frost blues in winter</text>'
         ) +
       '</div>';
     }
@@ -562,47 +630,47 @@
         }).join(' ');
       }
       return '<div class="stp-split stp-split-2">' +
-        splitCard('0 0 320 176',
-          '<text x="160" y="22" class="stp-g-val-red" text-anchor="middle">Full 6-edge outline (cuts tall sprites)</text>' +
-          '<polygon points="' + hexPts(160, 106, 44, 0.86) + '" class="stp-hex stp-hex-grass"/>' +
-          '<rect x="143" y="80" width="34" height="22" rx="2" class="stp-cabin-wall"/>' +
-          '<polygon points="136,80 160,48 184,80" class="stp-cabin-roof"/>' +
-          '<polygon points="' + hexPts(160, 106, 42, 0.86) + '" fill="none" stroke="#dc2626" stroke-width="2.8"/>' +
-          '<text x="160" y="164" class="stp-g-txt" text-anchor="middle">Top edge (verts[4] -&gt; verts[5]) cuts through roof</text>'
+        splitCard('0 0 320 184',
+          '<text x="160" y="20" class="stp-g-val-red" text-anchor="middle">Full 6-edge outline (cuts tall sprites)</text>' +
+          '<polygon points="' + hexPts(160, 110, 44, 0.86) + '" class="stp-hex stp-hex-grass"/>' +
+          '<rect x="143" y="84" width="34" height="22" rx="2" class="stp-cabin-wall"/>' +
+          '<polygon points="136,84 160,52 184,84" class="stp-cabin-roof"/>' +
+          '<polygon points="' + hexPts(160, 110, 42, 0.86) + '" fill="none" stroke="#dc2626" stroke-width="2.8"/>' +
+          '<text x="160" y="170" class="stp-g-txt" text-anchor="middle">Top edge (verts[4] -&gt; verts[5]) cuts through roof</text>'
         ) +
-        splitCard('0 0 320 176',
-          '<text x="160" y="22" class="stp-g-val-green" text-anchor="middle">Pass 4: 5-edge bottom outline</text>' +
-          '<polygon points="' + hexPts(160, 106, 44, 0.86) + '" class="stp-hex stp-hex-grass"/>' +
-          '<rect x="143" y="80" width="34" height="22" rx="2" class="stp-cabin-wall"/>' +
-          '<polygon points="136,80 160,48 184,80" class="stp-cabin-roof"/>' +
-          '<polyline points="' + cradlePts(160, 106, 42, 0.86) + '" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
-          '<text x="160" y="164" class="stp-g-txt" text-anchor="middle">Skips top edge; rounded ends hug the grass</text>'
+        splitCard('0 0 320 184',
+          '<text x="160" y="20" class="stp-g-val-green" text-anchor="middle">Pass 4: 5-edge bottom outline</text>' +
+          '<polygon points="' + hexPts(160, 110, 44, 0.86) + '" class="stp-hex stp-hex-grass"/>' +
+          '<rect x="143" y="84" width="34" height="22" rx="2" class="stp-cabin-wall"/>' +
+          '<polygon points="136,84 160,52 184,84" class="stp-cabin-roof"/>' +
+          '<polyline points="' + cradlePts(160, 110, 42, 0.86) + '" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<text x="160" y="170" class="stp-g-txt" text-anchor="middle">Skips top edge; rounded ends hug the grass</text>'
         ) +
       '</div>';
     }
 
     function svgGlazeAndAtlases() {
       return '<div class="stp-split stp-split-2">' +
-        splitCard('0 0 320 176',
+        splitCard('0 0 320 184',
           '<text x="160" y="20" class="stp-g-hdr" text-anchor="middle">Pass 5: Weather &amp; seasonal tints</text>' +
-          '<polygon points="' + hexPts(116, 94, 34, 0.86) + '" class="stp-hex stp-hex-grass"/>' +
-          '<polygon points="' + hexPts(168, 118, 34, 0.86) + '" class="stp-hex stp-hex-grass"/>' +
-          '<polygon points="' + hexPts(168, 70, 34, 0.86) + '" class="stp-hex stp-hex-sand"/>' +
-          '<line x1="54" y1="48" x2="124" y2="66" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 6"/>' +
-          '<line x1="72" y1="124" x2="142" y2="142" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 6"/>' +
-          '<line x1="184" y1="46" x2="254" y2="64" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 6"/>' +
-          '<text x="160" y="164" class="stp-g-txt" text-anchor="middle">Wind gusts, rain ripples, hint pins &amp; dusk fade</text>'
+          '<polygon points="' + hexPts(116, 98, 34, 0.86) + '" class="stp-hex stp-hex-grass"/>' +
+          '<polygon points="' + hexPts(168, 122, 34, 0.86) + '" class="stp-hex stp-hex-grass"/>' +
+          '<polygon points="' + hexPts(168, 74, 34, 0.86) + '" class="stp-hex stp-hex-sand"/>' +
+          '<line x1="54" y1="52" x2="124" y2="70" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 6"/>' +
+          '<line x1="72" y1="128" x2="142" y2="146" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 6"/>' +
+          '<line x1="184" y1="50" x2="254" y2="68" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 6"/>' +
+          '<text x="160" y="170" class="stp-g-txt" text-anchor="middle">Wind gusts, rain ripples, hint pins &amp; dusk fade</text>'
         ) +
-        splitCard('0 0 320 176',
+        splitCard('0 0 320 184',
           '<text x="160" y="20" class="stp-g-hdr" text-anchor="middle">Packing 103 sprites (-91% download)</text>' +
-          '<text x="16" y="52" class="stp-g-lbl">Before: 139 loose PNGs (36 unused)</text>' +
-          '<rect x="16" y="60" width="288" height="22" rx="4" fill="#dc2626" fill-opacity="0.2" stroke="#dc2626" stroke-width="1.2"/>' +
-          '<text x="296" y="75" class="stp-g-val-red" text-anchor="end">8,240 KB · 139 reqs</text>' +
-          '<text x="16" y="108" class="stp-g-lbl">After: 3 padded WebP sprite sheets</text>' +
-          '<rect x="16" y="116" width="32" height="22" rx="4" fill="#16a34a" fill-opacity="0.28" stroke="#16a34a" stroke-width="1.4"/>' +
-          '<text x="58" y="131" class="stp-g-val-green">779 KB · 3 preloaded reqs</text>' +
-          '<text x="16" y="154" class="stp-g-muted">Terrain &amp; fog (328 KB) · Upright props (341 KB)</text>' +
-          '<text x="16" y="168" class="stp-g-muted">Flora + player (111 KB) · 4px cell padding</text>'
+          '<text x="16" y="54" class="stp-g-lbl">Before: 139 loose PNGs (36 unused)</text>' +
+          '<rect x="16" y="62" width="288" height="22" rx="4" fill="#dc2626" fill-opacity="0.2" stroke="#dc2626" stroke-width="1.2"/>' +
+          '<text x="296" y="77" class="stp-g-val-red" text-anchor="end">8,240 KB · 139 reqs</text>' +
+          '<text x="16" y="112" class="stp-g-lbl">After: 3 padded WebP sprite sheets</text>' +
+          '<rect x="16" y="120" width="32" height="22" rx="4" fill="#16a34a" fill-opacity="0.28" stroke="#16a34a" stroke-width="1.4"/>' +
+          '<text x="58" y="135" class="stp-g-val-green">779 KB · 3 preloaded reqs</text>' +
+          '<text x="16" y="158" class="stp-g-muted">Terrain &amp; fog (328 KB) · Upright props (341 KB)</text>' +
+          '<text x="16" y="173" class="stp-g-muted">Flora + player (111 KB) · 4px cell padding</text>'
         ) +
       '</div>';
     }
@@ -1133,42 +1201,42 @@
         var x = 14 + (d - 1) * 10.4;
         var isCsp = (d === 1 || d === 8 || d === 15);
         var inWin = (d >= 8 && d <= 10);
-        ticks += '<rect x="' + x.toFixed(1) + '" y="80" width="8.6" height="22" rx="2" fill="' +
+        ticks += '<rect x="' + x.toFixed(1) + '" y="96" width="8.6" height="24" rx="2" fill="' +
           (inWin ? '#16a34a' : isCsp ? '#2563eb' : 'none') + '" fill-opacity="' + (inWin ? '0.24' : isCsp ? '0.2' : '0') +
           '" stroke="' + (inWin ? '#16a34a' : isCsp ? '#2563eb' : '#94a3b8') + '" stroke-width="' + (inWin || isCsp ? '1.3' : '0.8') + '"/>' +
           (d === 1 || d === 8 || d === 15 || d === 22 || d === 28
-            ? '<text x="' + (x + 4.3).toFixed(1) + '" y="116" class="stp-c-lbl" text-anchor="middle">D' + d + '</text>'
+            ? '<text x="' + (x + 4.3).toFixed(1) + '" y="136" class="stp-c-lbl" text-anchor="middle">D' + d + '</text>'
             : '');
       }
       return '<div class="stp-split stp-split-2">' +
-        splitCard('0 0 320 176',
-          '<text x="14" y="20" class="stp-g-hdr">Outer loop: Charter CSP ("where")</text>' +
-          '<rect x="14" y="34" width="96" height="22" rx="4" class="stp-g-sub"/><text x="62" y="48.5" class="stp-g-val-blue" text-anchor="middle">D1: solve layout</text>' +
-          '<line x1="18.3" y1="56" x2="18.3" y2="80" stroke="#2563eb" stroke-width="1.4"/>' +
-          '<rect x="122" y="34" width="174" height="22" rx="4" class="stp-g-sub"/><text x="209" y="48.5" class="stp-g-val-blue" text-anchor="middle">D8 &amp; D15: re-solve layout</text>' +
-          '<line x1="91.1" y1="68" x2="91.1" y2="80" stroke="#2563eb" stroke-width="1.4"/>' +
-          '<line x1="163.9" y1="68" x2="163.9" y2="80" stroke="#2563eb" stroke-width="1.4"/>' +
-          '<line x1="91.1" y1="68" x2="209" y2="68" stroke="#2563eb" stroke-width="1.4"/>' +
-          '<line x1="209" y1="56" x2="209" y2="68" stroke="#2563eb" stroke-width="1.4"/>' +
+        splitCard('0 0 320 206',
+          '<text x="14" y="19" class="stp-g-hdr">Outer loop: Charter CSP ("where")</text>' +
+          '<rect x="14" y="42" width="96" height="24" rx="4" class="stp-g-sub"/><text x="62" y="57.5" class="stp-g-val-blue" text-anchor="middle">D1: solve layout</text>' +
+          '<line x1="18.3" y1="66" x2="18.3" y2="96" stroke="#2563eb" stroke-width="1.4"/>' +
+          '<rect x="122" y="42" width="174" height="24" rx="4" class="stp-g-sub"/><text x="209" y="57.5" class="stp-g-val-blue" text-anchor="middle">D8 &amp; D15: re-solve layout</text>' +
+          '<line x1="91.1" y1="81" x2="91.1" y2="96" stroke="#2563eb" stroke-width="1.4"/>' +
+          '<line x1="163.9" y1="81" x2="163.9" y2="96" stroke="#2563eb" stroke-width="1.4"/>' +
+          '<line x1="91.1" y1="81" x2="209" y2="81" stroke="#2563eb" stroke-width="1.4"/>' +
+          '<line x1="209" y1="66" x2="209" y2="81" stroke="#2563eb" stroke-width="1.4"/>' +
           ticks +
-          '<text x="160" y="142" class="stp-g-txt" text-anchor="middle">Oracle re-solves targets at D8/D15 around placed builds;</text>' +
-          '<text x="160" y="158" class="stp-g-muted" text-anchor="middle">Strategist re-solves each time 6+ fog tiles clear</text>'
+          '<text x="160" y="168" class="stp-g-txt" text-anchor="middle">Oracle re-solves targets at D8/D15 around placed builds;</text>' +
+          '<text x="160" y="186" class="stp-g-muted" text-anchor="middle">Strategist re-solves each time 6+ fog tiles clear</text>'
         ) +
-        splitCard('0 0 320 176',
-          '<text x="14" y="20" class="stp-g-hdr">Inner loop: rolling beam ("when")</text>' +
-          '<rect x="14" y="36" width="56" height="26" rx="4" fill="#16a34a" fill-opacity="0.18" stroke="#16a34a" stroke-width="1.4"/>' +
-          '<text x="42" y="52.5" class="stp-g-val-green" text-anchor="middle">D8</text>' +
-          '<rect x="76" y="36" width="56" height="26" rx="4" fill="#16a34a" fill-opacity="0.18" stroke="#16a34a" stroke-width="1.4"/>' +
-          '<text x="104" y="52.5" class="stp-g-val-green" text-anchor="middle">D9</text>' +
-          '<rect x="138" y="36" width="56" height="26" rx="4" fill="#16a34a" fill-opacity="0.18" stroke="#16a34a" stroke-width="1.4"/>' +
-          '<text x="166" y="52.5" class="stp-g-val-green" text-anchor="middle">D10</text>' +
-          '<text x="252" y="52.5" class="stp-g-muted" text-anchor="middle">play D8 -&gt; slide</text>' +
-          '<rect x="14" y="76" width="292" height="38" rx="5" class="stp-g-sub"/>' +
-          '<text x="24" y="93" class="stp-g-val-green">Oracle: 3-day window, W = 12 (~1s / opening)</text>' +
-          '<text x="24" y="107" class="stp-g-muted">Simulates walk + act moves and nightly camp meals</text>' +
-          '<rect x="14" y="122" width="292" height="38" rx="5" class="stp-g-sub"/>' +
-          '<text x="24" y="139" class="stp-g-val-amber">Strategist: 2-day window, W = 6 (~0.5s total)</text>' +
-          '<text x="24" y="153" class="stp-g-muted">Plans strictly over revealed tiles and known weather</text>'
+        splitCard('0 0 320 206',
+          '<text x="14" y="19" class="stp-g-hdr">Inner loop: rolling beam ("when")</text>' +
+          '<rect x="14" y="42" width="56" height="28" rx="4" fill="#16a34a" fill-opacity="0.18" stroke="#16a34a" stroke-width="1.4"/>' +
+          '<text x="42" y="59.5" class="stp-g-val-green" text-anchor="middle">D8</text>' +
+          '<rect x="76" y="42" width="56" height="28" rx="4" fill="#16a34a" fill-opacity="0.18" stroke="#16a34a" stroke-width="1.4"/>' +
+          '<text x="104" y="59.5" class="stp-g-val-green" text-anchor="middle">D9</text>' +
+          '<rect x="138" y="42" width="56" height="28" rx="4" fill="#16a34a" fill-opacity="0.18" stroke="#16a34a" stroke-width="1.4"/>' +
+          '<text x="166" y="59.5" class="stp-g-val-green" text-anchor="middle">D10</text>' +
+          '<text x="252" y="59.5" class="stp-g-muted" text-anchor="middle">play D8 -&gt; slide</text>' +
+          '<rect x="14" y="88" width="292" height="44" rx="5" class="stp-g-sub"/>' +
+          '<text x="24" y="107" class="stp-g-val-green">Oracle: 3-day window, W = 12 (~1s / opening)</text>' +
+          '<text x="24" y="123" class="stp-g-muted">Simulates walk + act moves and nightly camp meals</text>' +
+          '<rect x="14" y="144" width="292" height="44" rx="5" class="stp-g-sub"/>' +
+          '<text x="24" y="163" class="stp-g-val-amber">Strategist: 2-day window, W = 6 (~0.5s total)</text>' +
+          '<text x="24" y="179" class="stp-g-muted">Plans strictly over revealed tiles and known weather</text>'
         ) +
       '</div>';
     }
@@ -1177,7 +1245,7 @@
       var realGrid = '', maskGrid = '';
       for (var c = 0; c < 4; c++) {
         for (var r = 0; r < 2; r++) {
-          var rx = 34 + c * 28, ry = 72 + r * 30 + (c % 2 ? 14 : 0);
+          var rx = 34 + c * 28, ry = 76 + r * 30 + (c % 2 ? 14 : 0);
           var mx = 192 + c * 28, my = ry;
           var vis = (c === 0 && r === 1);
           realGrid += '<polygon points="' + hexPts(rx, ry, 14) + '" class="stp-hex stp-hex-forest"/>' +
@@ -1187,35 +1255,35 @@
         }
       }
       return '<div class="stp-split stp-split-2">' +
-        splitCard('0 0 320 194',
-          '<text x="14" y="20" class="stp-g-hdr">Strategist: scrubbing hidden fog</text>' +
-          '<text x="74" y="45" class="stp-g-lbl" text-anchor="middle">Real (40 pines)</text>' +
+        splitCard('0 0 320 206',
+          '<text x="14" y="19" class="stp-g-hdr">Strategist: scrubbing hidden fog</text>' +
+          '<text x="74" y="48" class="stp-g-lbl" text-anchor="middle">Real (40 pines)</text>' +
           realGrid +
-          '<line x1="143" y1="94" x2="165" y2="94" stroke="#64748b" stroke-width="1.6" stroke-linecap="round"/>' +
-          '<polyline fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" points="160,89.5 165.5,94 160,98.5"/>' +
-          '<text x="234" y="45" class="stp-g-lbl" text-anchor="middle">Masked (grass)</text>' +
+          '<line x1="143" y1="98" x2="165" y2="98" stroke="#64748b" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<polyline fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" points="160,93.5 165.5,98 160,102.5"/>' +
+          '<text x="234" y="48" class="stp-g-lbl" text-anchor="middle">Masked (grass)</text>' +
           maskGrid +
-          '<rect x="14" y="140" width="292" height="44" rx="6" class="stp-g-sub"/>' +
-          '<text x="160" y="158" class="stp-g-lbl" text-anchor="middle">Tracks only player\'s own felled/planted count</text>' +
-          '<text x="160" y="174" class="stp-g-txt" text-anchor="middle">Avoids fake -36 clear-cut panic on Turn 1</text>'
+          '<rect x="14" y="148" width="292" height="46" rx="6" class="stp-g-sub"/>' +
+          '<text x="160" y="167" class="stp-g-lbl" text-anchor="middle">Tracks only player\'s own felled/planted count</text>' +
+          '<text x="160" y="184" class="stp-g-txt" text-anchor="middle">Avoids fake -36 clear-cut panic on Turn 1</text>'
         ) +
-        splitCard('0 0 320 194',
-          '<text x="12" y="20" class="stp-g-hdr">Oracle: trying both opening plans</text>' +
-          '<rect x="8" y="88" width="44" height="26" rx="5" class="stp-g-sub"/>' +
-          '<text x="30" y="105" class="stp-g-lbl" text-anchor="middle">Day 1</text>' +
-          '<path d="M 52 96 L 72 58 L 80 58" fill="none" stroke="#2563eb" stroke-width="1.8"/>' +
-          '<rect x="80" y="36" width="122" height="44" rx="6" class="stp-g-sub"/>' +
-          '<text x="141" y="54" class="stp-g-val-blue" text-anchor="middle">Inland camp</text>' +
-          '<text x="141" y="70" class="stp-g-txt" text-anchor="middle">3-wood upgrade in place</text>' +
-          '<path d="M 52 106 L 72 144 L 80 144" fill="none" stroke="#16a34a" stroke-width="1.8"/>' +
-          '<rect x="80" y="122" width="122" height="44" rx="6" class="stp-g-sub"/>' +
-          '<text x="141" y="140" class="stp-g-val-green" text-anchor="middle">Beach camp</text>' +
-          '<text x="141" y="156" class="stp-g-txt" text-anchor="middle">D1 camp + 5-wood road</text>' +
-          '<path d="M 202 58 L 214 58 L 214 81" fill="none" stroke="#2563eb" stroke-width="1.6"/>' +
-          '<path d="M 202 144 L 214 144 L 214 121" fill="none" stroke="#16a34a" stroke-width="1.6"/>' +
-          '<rect x="206" y="81" width="106" height="40" rx="5" class="stp-g-sub"/>' +
-          '<text x="259" y="98" class="stp-g-lbl" text-anchor="middle">Pick the</text>' +
-          '<text x="259" y="112" class="stp-g-lbl" text-anchor="middle">winning one</text>'
+        splitCard('0 0 320 206',
+          '<text x="12" y="19" class="stp-g-hdr">Oracle: trying both opening plans</text>' +
+          '<rect x="8" y="94" width="44" height="26" rx="5" class="stp-g-sub"/>' +
+          '<text x="30" y="111" class="stp-g-lbl" text-anchor="middle">Day 1</text>' +
+          '<path d="M 52 102 L 72 64 L 80 64" fill="none" stroke="#2563eb" stroke-width="1.8"/>' +
+          '<rect x="80" y="42" width="122" height="44" rx="6" class="stp-g-sub"/>' +
+          '<text x="141" y="60" class="stp-g-val-blue" text-anchor="middle">Inland camp</text>' +
+          '<text x="141" y="76" class="stp-g-txt" text-anchor="middle">3-wood upgrade in place</text>' +
+          '<path d="M 52 112 L 72 150 L 80 150" fill="none" stroke="#16a34a" stroke-width="1.8"/>' +
+          '<rect x="80" y="128" width="122" height="44" rx="6" class="stp-g-sub"/>' +
+          '<text x="141" y="146" class="stp-g-val-green" text-anchor="middle">Beach camp</text>' +
+          '<text x="141" y="162" class="stp-g-txt" text-anchor="middle">D1 camp + 5-wood road</text>' +
+          '<path d="M 202 64 L 214 64 L 214 87" fill="none" stroke="#2563eb" stroke-width="1.6"/>' +
+          '<path d="M 202 150 L 214 150 L 214 127" fill="none" stroke="#16a34a" stroke-width="1.6"/>' +
+          '<rect x="206" y="87" width="106" height="40" rx="5" class="stp-g-sub"/>' +
+          '<text x="259" y="104" class="stp-g-lbl" text-anchor="middle">Pick the</text>' +
+          '<text x="259" y="118" class="stp-g-lbl" text-anchor="middle">winning one</text>'
         ) +
       '</div>';
     }
@@ -1255,7 +1323,7 @@
 
     function graphicBerryRoads() {
       // Left card: Dec 7 Easy 28-day score trajectories (v3 vs v4 for Strategist & Oracle)
-      var lx0 = 32, lx1 = 250, ly0 = 178, ly1 = 42;
+      var lx0 = 32, lx1 = 250, ly0 = 182, ly1 = 44;
       function lx(i) { return (lx0 + (i / 27) * (lx1 - lx0)).toFixed(1); }
       function ly(v) { return (ly0 - (v / 3000) * (ly0 - ly1)).toFixed(1); }
       function lpoly(arr) { return arr.map(function (v, i) { return lx(i) + ',' + ly(v); }).join(' '); }
@@ -1265,11 +1333,11 @@
           '<text x="' + (lx0 - 4) + '" y="' + (+y + 3) + '" class="stp-c-lbl" text-anchor="end">' + (v === 0 ? '0' : (v / 1000) + 'k') + '</text>';
       }).join('');
       var lDays = [0, 7, 14, 21, 27].map(function (d) {
-        return '<text x="' + lx(d) + '" y="191" class="stp-c-lbl" text-anchor="middle">D' + (d + 1) + '</text>';
+        return '<text x="' + lx(d) + '" y="196" class="stp-c-lbl" text-anchor="middle">D' + (d + 1) + '</text>';
       }).join('');
       var leftSvg =
-        '<text x="12" y="18" class="stp-g-hdr">Dec 7 Easy: v3 (dashed) -&gt; v4 (solid)</text>' +
-        '<text x="12" y="31" class="stp-g-muted">Strategist +493 (7-&gt;10/12) · Oracle +64 (12/12)</text>' +
+        '<text x="12" y="19" class="stp-g-hdr">Dec 7 Easy: v3 (dashed) -&gt; v4 (solid)</text>' +
+        '<text x="12" y="32" class="stp-g-muted">Strategist +493 (7-&gt;10/12) · Oracle +64 (12/12)</text>' +
         lGrid + lDays +
         '<polyline fill="none" stroke="#94a3b8" stroke-width="1.35" stroke-dasharray="3 2.5" points="' + lpoly(D7E_V3_ORC) + '"/>' +
         '<polyline fill="none" stroke="#d97706" stroke-width="1.35" stroke-dasharray="3 2.5" stroke-opacity="0.7" points="' + lpoly(D7E_V3_STR) + '"/>' +
@@ -1285,14 +1353,14 @@
         '<text x="' + (lx1 + 5) + '" y="' + (+ly(1545) + 3) + '" class="stp-c-lbl">1,545 v3</text>';
 
       // Right card: 21 daily seeds (Dec 4 - Dec 10, E·M·H): v3 -> v4 (Strategist & Oracle)
-      var rx0 = 32, rx1 = 310, ry0 = 178, ry1 = 42;
+      var rx0 = 32, rx1 = 310, ry0 = 182, ry1 = 44;
       function rx(i) { return (rx0 + (i + 0.5) * ((rx1 - rx0) / 21)).toFixed(1); }
       function ry(v) { return (ry0 - ((v - 1400) / 1600) * (ry0 - ry1)).toFixed(1); }
       var rDates = ['12/4','12/5','12/6','12/7','12/8','12/9','12/10'];
       var rGroups = rDates.map(function (dt, g) {
         var gx = rx0 + (g * 3 + 1.5) * ((rx1 - rx0) / 21);
         var sep = g > 0 ? '<line x1="' + (rx0 + g * 3 * ((rx1 - rx0) / 21)).toFixed(1) + '" y1="' + ry1 + '" x2="' + (rx0 + g * 3 * ((rx1 - rx0) / 21)).toFixed(1) + '" y2="' + ry0 + '" class="stp-c-grid"/>' : '';
-        return sep + '<text x="' + gx.toFixed(1) + '" y="191" class="' + (g === 3 ? 'stp-g-num-amber' : 'stp-c-lbl') + '" text-anchor="middle">' + dt + '</text>';
+        return sep + '<text x="' + gx.toFixed(1) + '" y="196" class="' + (g === 3 ? 'stp-g-num-amber' : 'stp-c-lbl') + '" text-anchor="middle">' + dt + '</text>';
       }).join('');
       var d7x = rx0 + 9 * ((rx1 - rx0) / 21);
       var d7Band = '<rect x="' + d7x.toFixed(1) + '" y="' + ry1 + '" width="' + ((rx1 - rx0) / 21).toFixed(1) + '" height="' + (ry0 - ry1) + '" fill="#d97706" fill-opacity="0.11"/>';
@@ -1312,15 +1380,15 @@
           '<text x="' + (rx0 - 4) + '" y="' + (+y + 3) + '" class="stp-c-lbl" text-anchor="end">' + (v / 1000).toFixed(1) + 'k</text>';
       }).join('');
       var rightSvg =
-        '<text x="12" y="18" class="stp-g-hdr">21 seeds (Dec 4 - Dec 10, E·M·H): v3 -&gt; v4</text>' +
-        '<text x="12" y="31" class="stp-g-muted">Strat 2,082 -&gt; 2,294 (+212) · Orc 2,676 -&gt; 2,728 (17/21)</text>' +
+        '<text x="12" y="19" class="stp-g-hdr">21 seeds (Dec 4 - Dec 10, E·M·H): v3 -&gt; v4</text>' +
+        '<text x="12" y="32" class="stp-g-muted">Strat 2,082 -&gt; 2,294 (+212) · Orc 2,676 -&gt; 2,728 (17/21)</text>' +
         d7Band +
         '<line x1="' + rx0 + '" y1="' + ry0 + '" x2="' + rx1 + '" y2="' + ry0 + '" class="stp-c-axis"/>' +
         rGrid + rGroups + rSegs;
 
       return '<div class="stp-split stp-split-2">' +
-        splitCard('0 0 320 200', leftSvg) +
-        splitCard('0 0 320 200', rightSvg) +
+        splitCard('0 0 320 206', leftSvg) +
+        splitCard('0 0 320 206', rightSvg) +
       '</div>';
     }
 

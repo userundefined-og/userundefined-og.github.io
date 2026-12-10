@@ -38,7 +38,6 @@
           '<div class="stp-sub">' + sub + '</div>' +
         '</div>' +
         '<div class="stp-controls">' +
-          '<button type="button" class="stp-btn stp-play" aria-pressed="false" aria-label="Play walkthrough">&#9654; Play</button>' +
           '<button type="button" class="stp-btn stp-prev" aria-label="Previous slide">&#9664;</button>' +
           '<button type="button" class="stp-btn stp-next" aria-label="Next slide">&#9654;</button>' +
           zoomBtnHtml() +
@@ -49,59 +48,69 @@
 
   function wireDeckControls(root, count, renderSlide) {
     var cur = 0;
-    var timer = null;
     var pills = Array.prototype.slice.call(root.querySelectorAll('.stp-pill'));
-    var playBtn = root.querySelector('.stp-play');
     root.setAttribute('data-lightbox-widget', 'true');
 
-    function stopPlay() {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-      if (playBtn) {
-        playBtn.setAttribute('aria-pressed', 'false');
-        playBtn.innerHTML = '&#9654; Play';
-      }
-    }
+    var slotSelectors = [
+      '.stp-wide-stage',
+      '.stp-caption-card',
+      '.stp-body',
+      '.stp-map-wrap',
+      '.stp-map-legend',
+      '.stp-side',
+      '.stp-story',
+      '.stp-chart-hdr',
+      '.stp-chart-card'
+    ];
+    var lastW = -1;
+    var lastLb = false;
+    var lastLbVh = 0;
 
-    function togglePlay() {
-      if (timer) {
-        stopPlay();
-        return;
-      }
-      if (playBtn) {
-        playBtn.setAttribute('aria-pressed', 'true');
-        playBtn.innerHTML = '&#10074;&#10074; Pause';
-      }
-      cur = (cur + 1) % count;
-      renderSlide(cur, pills);
-      timer = setInterval(function () {
-        if (!document.body.contains(root)) {
-          stopPlay();
-          return;
+    function lockHeights(force) {
+      var w = Math.round(root.clientWidth);
+      var lb = root.classList.contains('is-lightbox');
+      var vh = lb ? window.innerHeight : 0;
+      if (!w) return;
+      if (!force && w === lastW && lb === lastLb && vh === lastLbVh) return;
+      lastW = w;
+      lastLb = lb;
+      lastLbVh = vh;
+
+      var slots = [];
+      slotSelectors.forEach(function (sel) {
+        var el = root.querySelector(sel);
+        if (el) {
+          el.style.minHeight = '';
+          slots.push({ el: el, max: 0 });
         }
-        cur = (cur + 1) % count;
-        renderSlide(cur, pills);
-      }, 2500);
+      });
+      if (!slots.length) return;
+
+      for (var i = 0; i < count; i++) {
+        renderSlide(i, pills);
+        for (var j = 0; j < slots.length; j++) {
+          var h = slots[j].el.offsetHeight;
+          if (h > slots[j].max) slots[j].max = h;
+        }
+      }
+      renderSlide(cur, pills);
+      for (var k = 0; k < slots.length; k++) {
+        if (slots[k].max > 0) {
+          slots[k].el.style.minHeight = (slots[k].max + 1) + 'px';
+        }
+      }
     }
 
-    if (playBtn) {
-      playBtn.addEventListener('click', togglePlay);
-    }
     root.querySelector('.stp-prev').addEventListener('click', function () {
-      stopPlay();
       cur = (cur + count - 1) % count;
       renderSlide(cur, pills);
     });
     root.querySelector('.stp-next').addEventListener('click', function () {
-      stopPlay();
       cur = (cur + 1) % count;
       renderSlide(cur, pills);
     });
     pills.forEach(function (btn, idx) {
       btn.addEventListener('click', function () {
-        stopPlay();
         cur = idx;
         renderSlide(cur, pills);
       });
@@ -109,18 +118,34 @@
     root.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        stopPlay();
         cur = (cur + 1) % count;
         renderSlide(cur, pills);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        stopPlay();
         cur = (cur + count - 1) % count;
         renderSlide(cur, pills);
       }
     });
 
     renderSlide(0, pills);
+    lockHeights(true);
+
+    root.addEventListener('stp:relayout', function () {
+      lockHeights(true);
+    });
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(function () {
+        lockHeights(false);
+      }).observe(root);
+    }
+    window.addEventListener('resize', function () {
+      lockHeights(false);
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        lockHeights(true);
+      });
+    }
   }
 
   function syncPills(pills, idx) {

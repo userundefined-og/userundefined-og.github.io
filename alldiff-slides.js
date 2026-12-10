@@ -40,6 +40,56 @@
     var pills = Array.prototype.slice.call(root.querySelectorAll('.stp-pill'));
     root.setAttribute('data-lightbox-widget', 'true');
 
+    var slotSelectors = [
+      '.stp-wide-stage',
+      '.stp-caption-card',
+      '.stp-body',
+      '.stp-map-wrap',
+      '.stp-map-legend',
+      '.stp-side',
+      '.stp-story',
+      '.stp-chart-hdr',
+      '.stp-chart-card'
+    ];
+    var lastW = -1;
+    var lastLb = false;
+    var lastLbVh = 0;
+
+    function lockHeights(force) {
+      var w = Math.round(root.clientWidth);
+      var lb = root.classList.contains('is-lightbox');
+      var vh = lb ? window.innerHeight : 0;
+      if (!w) return;
+      if (!force && w === lastW && lb === lastLb && vh === lastLbVh) return;
+      lastW = w;
+      lastLb = lb;
+      lastLbVh = vh;
+
+      var slots = [];
+      slotSelectors.forEach(function (sel) {
+        var el = root.querySelector(sel);
+        if (el) {
+          el.style.minHeight = '';
+          slots.push({ el: el, max: 0 });
+        }
+      });
+      if (!slots.length) return;
+
+      for (var i = 0; i < count; i++) {
+        renderSlide(i, pills);
+        for (var j = 0; j < slots.length; j++) {
+          var h = slots[j].el.offsetHeight;
+          if (h > slots[j].max) slots[j].max = h;
+        }
+      }
+      renderSlide(cur, pills);
+      for (var k = 0; k < slots.length; k++) {
+        if (slots[k].max > 0) {
+          slots[k].el.style.minHeight = (slots[k].max + 1) + 'px';
+        }
+      }
+    }
+
     root.querySelector('.stp-prev').addEventListener('click', function () {
       cur = (cur + count - 1) % count;
       renderSlide(cur, pills);
@@ -60,6 +110,24 @@
     });
 
     renderSlide(0, pills);
+    lockHeights(true);
+
+    root.addEventListener('stp:relayout', function () {
+      lockHeights(true);
+    });
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(function () {
+        lockHeights(false);
+      }).observe(root);
+    }
+    window.addEventListener('resize', function () {
+      lockHeights(false);
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        lockHeights(true);
+      });
+    }
   }
 
   function syncPills(pills, idx) {
